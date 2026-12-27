@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Visual Pipeline Builder — Chain text steps | Pig Pen</title>
+  <meta name="description" content="Drag text-processing steps into a pipeline, inspect each node, and save or load JSON recipes.">
+  <link rel="canonical" href="https://angadsinghkataria.github.io/PigPen/tools/pipeline-builder/">
+  <meta property="og:title" content="Visual Pipeline Builder — Chain text steps | Pig Pen">
+  <meta property="og:description" content="Drag text-processing steps into a pipeline, inspect each node, and save or load JSON recipes.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://angadsinghkataria.github.io/PigPen/tools/pipeline-builder/">
+  <meta property="og:image" content="https://angadsinghkataria.github.io/PigPen/assets/art/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Visual Pipeline Builder — Chain text steps | Pig Pen">
+  <meta name="twitter:description" content="Drag text-processing steps into a pipeline, inspect each node, and save or load JSON recipes.">
+  <meta name="twitter:image" content="https://angadsinghkataria.github.io/PigPen/assets/art/og-card.png">
+  <link rel="icon" href="../../assets/art/pig-seal.webp" type="image/webp">
+  <link rel="stylesheet" href="../../assets/css/pigpen.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Visual Pipeline Builder","url":"https://angadsinghkataria.github.io/PigPen/tools/pipeline-builder/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","description":"Drag text-processing steps into a pipeline, inspect each node, and save or load JSON recipes.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"Frolicking Piggy"},"publisher":{"@type":"Organization","name":"Frolicking Piggy"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does Visual Pipeline Builder do?","acceptedAnswer":{"@type":"Answer","text":"The Pipeline Builder lets you chain steps like trim, replace, and JSON pretty-print, and peek at every stage. Drag text-processing steps into a pipeline, inspect each node, and save or load JSON recipes."}},{"@type":"Question","name":"How do I use Visual Pipeline Builder?","acceptedAnswer":{"@type":"Answer","text":"Add steps such as trim and json-pretty, load a preset, and inspect each node. Then copy or download the result."}},{"@type":"Question","name":"When is Visual Pipeline Builder useful?","acceptedAnswer":{"@type":"Answer","text":"Visual Pipeline Builder helps when you need this exact job: Drag text-processing steps into a pipeline, inspect each node, and save or load JSON recipes."}},{"@type":"Question","name":"Does Visual Pipeline Builder upload my text?","acceptedAnswer":{"@type":"Answer","text":"No. Visual Pipeline Builder runs only in your browser, so the words stay on this device."}},{"@type":"Question","name":"Can I try Visual Pipeline Builder with example text?","acceptedAnswer":{"@type":"Answer","text":"Yes. Try a sample loads example text for Visual Pipeline Builder, then the result updates."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pig Pen","item":"https://angadsinghkataria.github.io/PigPen/"},{"@type":"ListItem","position":2,"name":"Visual Pipeline Builder","item":"https://angadsinghkataria.github.io/PigPen/tools/pipeline-builder/"}]}]}</script>
+</head>
+<body data-tool="pipeline-builder" data-sample="  {&quot;barn&quot;:&quot;north&quot;}  ">
+  <div class="scroll-ink" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="paper-grain" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand" href="../../index.html"><img src="../../assets/art/pig-seal.webp" alt=""> PIG PEN</a>
+    <nav class="nav-links" aria-label="Studio navigation">
+      <a href="../../index.html">All tools</a>
+      <a href="../../index.html#catalog">Catalog</a>
+      <a href="../../index.html#about">About</a>
+      <span class="kbd" title="Press / to search">/</span>
+    </nav>
+  </header>
+  
+  <main id="main">
+    <article>
+      <header class="tool-mast reveal ink-band">
+        <span class="mast-ornament tl" aria-hidden="true"></span>
+        <span class="mast-ornament tr" aria-hidden="true"></span>
+        <span class="mast-ornament bl" aria-hidden="true"></span>
+        <span class="mast-ornament br" aria-hidden="true"></span>
+        <span class="crop-mark tl" aria-hidden="true"></span><span class="crop-mark tr" aria-hidden="true"></span><span class="crop-mark bl" aria-hidden="true"></span><span class="crop-mark br" aria-hidden="true"></span><svg class="filigree tl" viewBox="0 0 42 42" aria-hidden="true"><path d="M3 22c7-16 15 12 24-1 5-7 9 3 12-1" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/><path d="M8 6c1 9-6 12 5 18" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="9" cy="9" r="1.35" fill="currentColor"/></svg><svg class="filigree tr" viewBox="0 0 42 42" aria-hidden="true"><path d="M3 22c7-16 15 12 24-1 5-7 9 3 12-1" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/><path d="M8 6c1 9-6 12 5 18" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="9" cy="9" r="1.35" fill="currentColor"/></svg><svg class="filigree bl" viewBox="0 0 42 42" aria-hidden="true"><path d="M3 22c7-16 15 12 24-1 5-7 9 3 12-1" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/><path d="M8 6c1 9-6 12 5 18" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="9" cy="9" r="1.35" fill="currentColor"/></svg><svg class="filigree br" viewBox="0 0 42 42" aria-hidden="true"><path d="M3 22c7-16 15 12 24-1 5-7 9 3 12-1" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/><path d="M8 6c1 9-6 12 5 18" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="9" cy="9" r="1.35" fill="currentColor"/></svg>
+        <div>
+          <p class="crumb ribbon"><a href="../../index.html">Pig Pen</a> / Power Ink Tools / Visual Pipeline Builder</p>
+          <p class="badge ink-stamp">Power Ink Tools</p>
+          <div class="title-frame">
+            <svg class="title-flourish left" viewBox="0 0 54 28" aria-hidden="true"><path d="M50 16c-10-12-18 10-28-2-6-8-12 4-18 1" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+            <h1>Visual Pipeline Builder</h1>
+            <svg class="title-flourish right" viewBox="0 0 54 28" aria-hidden="true"><path d="M4 16c10-12 18 10 28-2 6-8 12 4 18 1" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+          </div>
+          <svg class="flourish-underline" viewBox="0 0 280 28" aria-hidden="true">
+            <path class="flourish-draw" d="M6 18c28-16 48 10 78-2 26-10 42 8 70-1 24-8 40 9 68-2 18-7 36 6 52 1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <p class="lede">Drag text-processing steps into a pipeline, inspect each node, and save or load JSON recipes.</p>
+        </div>
+        <div class="tool-pig framed-pig">
+          <img class="ink-art" src="../../assets/art/tools/pipeline-builder.webp" alt="Pig illustration for Visual Pipeline Builder">
+          <svg class="ink-flourish" viewBox="0 0 220 48" aria-hidden="true">
+            <path class="flourish-draw" d="M6 28c22-16 36 12 58-2 20-12 34 10 54-2 18-10 32 8 50-1 16-8 28 6 42 1" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </header>
+      <section class="workbench reveal press-frame">
+        <span class="crop-mark tl" aria-hidden="true"></span><span class="crop-mark tr" aria-hidden="true"></span><span class="crop-mark bl" aria-hidden="true"></span><span class="crop-mark br" aria-hidden="true"></span><svg class="filigree tl" viewBox="0 0 42 42" aria-hidden="true"><path d="M3 22c7-16 15 12 24-1 5-7 9 3 12-1" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/><path d="M8 6c1 9-6 12 5 18" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="9" cy="9" r="1.35" fill="currentColor"/></svg><svg class="filigree tr" viewBox="0 0 42 42" aria-hidden="true"><path d="M3 22c7-16 15 12 24-1 5-7 9 3 12-1" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/><path d="M8 6c1 9-6 12 5 18" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="9" cy="9" r="1.35" fill="currentColor"/></svg><svg class="filigree bl" viewBox="0 0 42 42" aria-hidden="true"><path d="M3 22c7-16 15 12 24-1 5-7 9 3 12-1" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/><path d="M8 6c1 9-6 12 5 18" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="9" cy="9" r="1.35" fill="currentColor"/></svg><svg class="filigree br" viewBox="0 0 42 42" aria-hidden="true"><path d="M3 22c7-16 15 12 24-1 5-7 9 3 12-1" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/><path d="M8 6c1 9-6 12 5 18" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="9" cy="9" r="1.35" fill="currentColor"/></svg>
+        <div class="workbench-toolbar press-head">
+          <h2>Workbench</h2>
+          <p>Paste, try a sample, and copy the result. Everything stays on this device.</p>
+        </div>
+        <div class="command-bar actions">
+          <button type="button" id="btn-sample" class="primary"><span aria-hidden="true">✦</span> Try a sample</button>
+          <button type="button" id="btn-copy"><span aria-hidden="true">⧉</span> Copy</button>
+          <button type="button" id="btn-download"><span aria-hidden="true">↓</span> Download</button>
+          <button type="button" id="btn-clear"><span aria-hidden="true">⌫</span> Clear</button>
+          <button type="button" id="btn-preset">Load preset</button><button type="button" id="btn-export-pipe">Export JSON</button><button type="button" id="btn-import-pipe">Import JSON</button>
+        </div>
+        <div class="workbench-special"><h2>Pipeline steps</h2><div id="pipeline-palette" class="actions">
+      <button type="button" data-op="trim">trim</button><button type="button" data-op="dedupe-lines">dedupe-lines</button><button type="button" data-op="sort-lines">sort-lines</button><button type="button" data-op="uppercase">uppercase</button><button type="button" data-op="lowercase">lowercase</button><button type="button" data-op="json-pretty">json-pretty</button><button type="button" data-op="csv-to-json">csv-to-json</button><button type="button" data-op="base64-encode">base64-encode</button><button type="button" data-op="strip-html">strip-html</button><button type="button" data-op="regex-replace">regex-replace</button>
+    </div><div id="pipeline-canvas" class="pipeline-canvas" aria-label="Pipeline canvas"></div></div>
+        <div class="tool-options"></div>
+        <div class="tool-layout">
+          <label class="paper-pane input-pane">
+            <span class="plate-head">Manuscript · Input</span>
+            <span class="pane-badge" id="input-badge">0 chars · 0 lines</span>
+            <textarea id="input" spellcheck="false">  {&quot;barn&quot;:&quot;north&quot;}  </textarea>
+            <span class="plate-foot" id="input-ticker">Archival sheet · 0 chars · 0 lines</span>
+          </label>
+          <label class="paper-pane output-pane">
+            <span class="plate-head">Proof plate · Result</span>
+            <button type="button" class="pane-copy" id="btn-copy-mini">Copy</button>
+            <span class="pane-badge" id="output-badge">0 chars</span>
+            <textarea id="output" readonly></textarea>
+            <span class="plate-foot" id="output-ticker">Ink proof · 0 chars</span>
+          </label>
+        </div>
+        
+        
+        <p class="live-feedback" id="live-feedback" aria-live="polite">Ready when you are.</p>
+        <div class="stats-grid" id="stats"></div>
+        <div class="charts-panel" id="charts" hidden></div>
+        <div id="extra"></div>
+      </section>
+      <section class="guide-band reveal">
+        <div>
+          <section class="quick-answer"><span class="crop-mark tl" aria-hidden="true"></span><span class="crop-mark tr" aria-hidden="true"></span><span class="crop-mark bl" aria-hidden="true"></span><span class="crop-mark br" aria-hidden="true"></span><svg class="filigree tl" viewBox="0 0 42 42" aria-hidden="true"><path d="M3 22c7-16 15 12 24-1 5-7 9 3 12-1" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/><path d="M8 6c1 9-6 12 5 18" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="9" cy="9" r="1.35" fill="currentColor"/></svg><svg class="filigree tr" viewBox="0 0 42 42" aria-hidden="true"><path d="M3 22c7-16 15 12 24-1 5-7 9 3 12-1" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/><path d="M8 6c1 9-6 12 5 18" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="9" cy="9" r="1.35" fill="currentColor"/></svg><svg class="filigree bl" viewBox="0 0 42 42" aria-hidden="true"><path d="M3 22c7-16 15 12 24-1 5-7 9 3 12-1" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/><path d="M8 6c1 9-6 12 5 18" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="9" cy="9" r="1.35" fill="currentColor"/></svg><svg class="filigree br" viewBox="0 0 42 42" aria-hidden="true"><path d="M3 22c7-16 15 12 24-1 5-7 9 3 12-1" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/><path d="M8 6c1 9-6 12 5 18" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="9" cy="9" r="1.35" fill="currentColor"/></svg><p class="fleuron" aria-hidden="true">❦</p><h2>Quick Answer</h2><p>The Pipeline Builder lets you chain steps like trim, replace, and JSON pretty-print, and peek at every stage.</p></section>
+          <section class="how-to framed-guide"><h2>How to use it</h2><ol><li>Paste your own text into Visual Pipeline Builder, or tap Try a sample.</li><li>Add steps such as trim and json-pretty, load a preset, and inspect each node.</li><li>Read the live Visual Pipeline Builder result, then Copy or Download it.</li></ol></section>
+        </div>
+        <div>
+          <section class="faq framed-guide"><h2>FAQ</h2><details><summary>What does Visual Pipeline Builder do?</summary><p>The Pipeline Builder lets you chain steps like trim, replace, and JSON pretty-print, and peek at every stage. Drag text-processing steps into a pipeline, inspect each node, and save or load JSON recipes.</p></details><details><summary>How do I use Visual Pipeline Builder?</summary><p>Add steps such as trim and json-pretty, load a preset, and inspect each node. Then copy or download the result.</p></details><details><summary>When is Visual Pipeline Builder useful?</summary><p>Visual Pipeline Builder helps when you need this exact job: Drag text-processing steps into a pipeline, inspect each node, and save or load JSON recipes.</p></details><details><summary>Does Visual Pipeline Builder upload my text?</summary><p>No. Visual Pipeline Builder runs only in your browser, so the words stay on this device.</p></details><details><summary>Can I try Visual Pipeline Builder with example text?</summary><p>Yes. Try a sample loads example text for Visual Pipeline Builder, then the result updates.</p></details></section>
+          <section class="related framed-guide"><h2>Related tools</h2><div class="related-grid"><a class="related-card" href="../batch-processor/index.html"><span class="card-medallion"><img src="../../assets/art/tools/batch-processor.webp" alt="" loading="lazy" decoding="async"></span><span>Multi-File Batch Text Processor</span></a><a class="related-card" href="../json-formatter/index.html"><span class="card-medallion"><img src="../../assets/art/tools/json-formatter.webp" alt="" loading="lazy" decoding="async"></span><span>JSON Formatter / Validator</span></a><a class="related-card" href="../find-and-replace/index.html"><span class="card-medallion"><img src="../../assets/art/tools/find-and-replace.webp" alt="" loading="lazy" decoding="async"></span><span>Find and Replace</span></a></div></section>
+        </div>
+      </section>
+    </article>
+  </main>
+  <script type="module" src="../../assets/js/tool.js"></script>
+  <footer class="site-footer ink-colophon">
+    <div class="colophon-inner">
+      <img class="flourish ink-divider reveal" src="../../assets/svg/ink-flourish.svg" alt="">
+      <p class="colophon-kicker">Press colophon</p>
+      <p>Pig Pen is a free, private text studio from the Frolicking Piggy team. Every tool runs in your browser with no accounts and no uploads.</p>
+    </div>
+  </footer>
+  <script src="../../assets/js/motion.js"></script>
+  
+</body>
+</html>

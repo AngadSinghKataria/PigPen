@@ -1,0 +1,278 @@
+import { spawn } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import net from 'node:net';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const artifacts = '/opt/cursor/artifacts';
+fs.mkdirSync(artifacts, { recursive: true });
+
+function wait(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+function getFreePort() {
+  return new Promise((resolve, reject) => {
+    const s = net.createServer();
+    s.listen(0, '127.0.0.1', () => {
+      const { port } = s.address();
+      s.close(() => resolve(port));
+    });
+    s.on('error', reject);
+  });
+}
+
+async function cdp(wsUrl) {
+  const ws = new WebSocket(wsUrl);
+  await new Promise((res, rej) => { ws.onopen = res; ws.onerror = rej; });
+  let id = 0;
+  const pending = new Map();
+  const events = [];
+  ws.onmessage = (ev) => {
+    const msg = JSON.parse(ev.data);
+    if (msg.id && pending.has(msg.id)) {
+      const { resolve, reject } = pending.get(msg.id);
+      pending.delete(msg.id);
+      if (msg.error) reject(new Error(msg.error.message));
+      else resolve(msg.result);
+    } else if (msg.method) {
+      events.push(msg);
+    }
+  };
+  const send = (method, params = {}) => new Promise((resolve, reject) => {
+    const next = ++id;
+    pending.set(next, { resolve, reject });
+    ws.send(JSON.stringify({ id: next, method, params }));
+  });
+  return { send, events, close: () => ws.close() };
+}
+
+async function main() {
+  const httpPort = 4173;
+  const debugPort = await getFreePort();
+  const server = spawn('python3', ['-m', 'http.server', String(httpPort)], { cwd: root, stdio: 'ignore' });
+  const chrome = spawn('/usr/local/bin/google-chrome', [
+    '--headless=new', '--disable-gpu', '--no-sandbox', '--disable-dev-shm-usage',
+    `--remote-debugging-port=${debugPort}`, 'about:blank'
+  ], { stdio: 'ignore' });
+
+  const errors = [];
+  try {
+    await wait(800);
+    const version = await fetch(`http://127.0.0.1:${debugPort}/json/version`).then(r => r.json());
+    const browser = await cdp(version.webSocketDebuggerUrl);
+    const { targetId } = await browser.send('Target.createTarget', { url: 'about:blank' });
+    const targets = await fetch(`http://127.0.0.1:${debugPort}/json/list`).then(r => r.json());
+    const pageInfo = targets.find(t => t.id === targetId) || targets.find(t => t.type === 'page');
+    const page = await cdp(pageInfo.webSocketDebuggerUrl);
+    await page.send('Runtime.enable');
+    await page.send('Page.enable');
+    await page.send('DOM.enable');
+    await page.send('CSS.enable');
+    await page.send('Console.enable').catch(() => {});
+
+    const collectErrors = () => {
+      for (const ev of page.events) {
+        if (ev.method === 'Runtime.exceptionThrown') {
+          errors.push(ev.params.exceptionDetails?.text || 'exception');
+        }
+        if (ev.method === 'Runtime.consoleAPICalled' && ev.params.type === 'error') {
+          errors.push((ev.params.args || []).map(a => a.value || a.description).join(' '));
+        }
+      }
+      page.events.length = 0;
+    };
+
+    async function goto(url) {
+      await page.send('Page.navigate', { url });
+      await wait(700);
+      await evalExpr(`document.fonts ? document.fonts.ready.then(() => true) : true`).catch(() => {});
+      await evalExpr(`(async () => {
+        const imgs = [...document.images];
+        for (const img of imgs) {
+          img.loading = 'eager';
+          if (!img.complete) await new Promise(res => { img.onload = img.onerror = () => res(true); });
+        }
+        return true;
+      })()`).catch(() => {});
+      collectErrors();
+    }
+    async function evalExpr(expression) {
+      const r = await page.send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true });
+      if (r.exceptionDetails) throw new Error(r.exceptionDetails.text);
+      return r.result?.value;
+    }
+    async function paintPage() {
+      await evalExpr(`(async () => {
+        const imgs = [...document.images];
+        for (const img of imgs) {
+          img.loading = 'eager';
+          if (!img.complete) await new Promise(res => { img.onload = img.onerror = () => res(true); });
+        }
+        const height = document.documentElement.scrollHeight;
+        for (let y = 0; y < height; y += 640) {
+          window.scrollTo(0, y);
+          await new Promise(r => setTimeout(r, 40));
+        }
+        window.scrollTo(0, 0);
+        return true;
+      })()`);
+    }
+    async function screenshot(file, width, height, fullPage = false) {
+      await page.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: width < 500 });
+      await wait(200);
+      if (fullPage) await paintPage();
+      const shot = await page.send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: fullPage });
+      fs.writeFileSync(path.join(artifacts, file), Buffer.from(shot.data, 'base64'));
+    }
+
+    await page.send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false });
+    await goto(`http://127.0.0.1:${httpPort}/index.html`);
+    const title = await evalExpr('document.title');
+    if (!/Pig Pen/.test(title)) throw new Error('Homepage title missing');
+    const homeImgs = await evalExpr(`[...document.images].every(img => img.complete && img.naturalWidth > 0)`);
+    if (!homeImgs) throw new Error('Homepage images failed to load');
+    const fontsOk = await evalExpr(`document.fonts.check('700 32px "Grenze Gotisch"') && document.fonts.check('700 20px Almendra') && document.fonts.check('400 16px Lora')`);
+    if (!fontsOk) throw new Error('Self-hosted fonts did not load');
+    const creditOk = await evalExpr(`document.body.innerText.includes('Frolicking Piggy')`);
+    if (!creditOk) throw new Error('Frolicking Piggy credit missing');
+    const uniqueCards = await evalExpr(`new Set([...document.querySelectorAll('.tool-card .card-pig')].map(img => img.getAttribute('src'))).size`);
+    if (uniqueCards !== 72) throw new Error('Homepage tool thumbnails are not unique: ' + uniqueCards);
+    const motionReady = await evalExpr(`typeof window.PigPenMotion === 'object' && document.querySelector('.scroll-ink') !== null`);
+    if (!motionReady) throw new Error('Motion runtime missing');
+    await wait(400);
+    const heroVisible = await evalExpr(`getComputedStyle(document.querySelector('.hero-studio')).opacity !== '0'`);
+    if (!heroVisible) throw new Error('Hero stayed hidden after reveal');
+    await screenshot('homepage-hero.png', 1280, 900, false);
+
+    const hoverBox = await evalExpr(`(() => { const el = document.querySelector('.pill[data-category="count"]'); const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; })()`);
+    await page.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: hoverBox.x, y: hoverBox.y });
+    await wait(280);
+    const pillHover = await evalExpr(`getComputedStyle(document.querySelector('.pill[data-category="count"]')).transform`);
+    if (!pillHover || pillHover === 'none') throw new Error('Pill hover transform missing');
+    await screenshot('homepage-hover-pill.png', 1280, 900, false);
+    await page.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 8, y: 8 });
+
+    await evalExpr(`document.querySelectorAll('.reveal').forEach(el => el.classList.add('is-in'))`);
+    await screenshot('homepage-desktop.png', 1280, 900, true);
+    await screenshot('homepage-mobile.png', 390, 844, false);
+    const homeOverflow = await evalExpr(`document.documentElement.scrollWidth > document.documentElement.clientWidth + 1`);
+    if (homeOverflow) throw new Error('Homepage mobile layout overflowed');
+
+    await page.send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false });
+    await evalExpr(`document.getElementById('tool-search').value='pipeline'; document.getElementById('tool-search').dispatchEvent(new Event('input'));`);
+    await wait(150);
+    const visiblePainted = await evalExpr(`[...document.querySelectorAll('.tool-card')].filter(c => getComputedStyle(c).display !== 'none').length`);
+    if (visiblePainted !== 1) throw new Error('Homepage search did not visually hide non-matching cards; painted=' + visiblePainted);
+    const countText = await evalExpr(`document.getElementById('visible-count').textContent`);
+    if (!/1 tool ready/.test(countText)) throw new Error('Homepage count text mismatch: ' + countText);
+    await screenshot('homepage-filtered.png', 1280, 900, true);
+
+    await evalExpr(`document.getElementById('tool-search').value=''; document.getElementById('tool-search').dispatchEvent(new Event('input')); document.querySelector('.pill[data-category="power"]').click();`);
+    await wait(150);
+    const powerPainted = await evalExpr(`[...document.querySelectorAll('.tool-card')].filter(c => getComputedStyle(c).display !== 'none').length`);
+    if (powerPainted !== 7) throw new Error('Category filter failed; painted=' + powerPainted);
+
+    await evalExpr(`document.querySelector('.pill[data-category="all"]').click(); document.querySelectorAll('.reveal').forEach(el => el.classList.add('is-in'));`);
+    await wait(120);
+    await evalExpr(`[...document.querySelectorAll('.tool-card')].find(c => !c.hidden).scrollIntoView({ block: 'center' })`);
+    await wait(200);
+    const { root } = await page.send('DOM.getDocument');
+    const { nodeId } = await page.send('DOM.querySelector', { nodeId: root.nodeId, selector: '.tool-card' });
+    await page.send('CSS.forcePseudoState', { nodeId, forcedPseudoClasses: ['hover'] });
+    await wait(280);
+    const cardHover = await evalExpr(`(() => { const el = [...document.querySelectorAll('.tool-card')].find(c => !c.hidden); return { match: el.matches(':hover'), shadow: getComputedStyle(el).boxShadow, bg: getComputedStyle(el).backgroundColor, bracket: getComputedStyle(el.querySelector('.card-bracket')).opacity }; })()`);
+    if (!cardHover.match || !/[6-8]px [6-8]px 0/.test(cardHover.shadow)) throw new Error('Card hover state missing: ' + JSON.stringify(cardHover));
+    await screenshot('homepage-hover-card.png', 1280, 900, false);
+    await page.send('CSS.forcePseudoState', { nodeId, forcedPseudoClasses: [] });
+
+    const checks = [
+      ['word-counter', `document.getElementById('btn-sample').click(); document.getElementById('output').value.includes('Words')`],
+      ['case-converter', `document.getElementById('btn-sample').click(); document.getElementById('output').value.includes('PIG')`],
+      ['unformatter', `document.getElementById('btn-sample').click(); document.getElementById('output').value.includes('PigPen')`],
+      ['schema-inferencer', `document.getElementById('btn-sample').click(); document.getElementById('output').value.includes('properties')`],
+      ['pipeline-builder', `document.getElementById('btn-preset').click(); document.getElementById('output').value.length > 0`],
+      ['three-way-diff', `document.getElementById('btn-sample').click(); document.getElementById('output').value.length > 0`],
+      ['batch-processor', `document.getElementById('dropzone') !== null`],
+      ['json-formatter', `document.getElementById('btn-sample').click(); document.getElementById('output').value.includes('barn')`],
+      ['pii-redactor', `document.getElementById('btn-sample').click(); !document.getElementById('output').value.includes('pip@example.test')`]
+    ];
+
+    for (const [slug, expr] of checks) {
+      await goto(`http://127.0.0.1:${httpPort}/tools/${slug}/index.html`);
+      const ok = await evalExpr(expr);
+      if (!ok) throw new Error(`Interactive check failed for ${slug}`);
+      const imgsOk = await evalExpr(`[...document.images].every(img => img.complete && img.naturalWidth > 0)`);
+      if (!imgsOk) throw new Error(`Images failed to load on ${slug}`);
+      const workbenchFirst = await evalExpr(`(() => { const w = document.querySelector('.workbench'); const q = document.querySelector('.quick-answer'); return w && q && (w.compareDocumentPosition(q) & Node.DOCUMENT_POSITION_FOLLOWING); })()`);
+      if (!workbenchFirst) throw new Error(`Workbench is not above Quick Answer on ${slug}`);
+    }
+
+    await goto(`http://127.0.0.1:${httpPort}/tools/word-counter/index.html`);
+    await evalExpr(`document.getElementById('btn-sample').click()`);
+    const sampleFlash = await evalExpr(`document.getElementById('btn-sample').classList.contains('ink-confirm')`);
+    if (!sampleFlash) throw new Error('Sample button confirmation animation missing');
+    const chartsReady = await evalExpr(`document.querySelectorAll('#charts .ink-chart').length >= 3`);
+    if (!chartsReady) throw new Error('Word Counter charts missing');
+    const toolArt = await evalExpr(`document.querySelector('.tool-mast img.ink-art')?.getAttribute('src')`);
+    if (!String(toolArt || '').includes('tools/word-counter.webp')) throw new Error('Word Counter unique art missing');
+    await evalExpr(`document.querySelectorAll('.reveal').forEach(el => el.classList.add('is-in'))`);
+    await screenshot('classic-tool.png', 1280, 900, true);
+    await evalExpr(`document.querySelector('.related')?.scrollIntoView({ block: 'center' })`);
+    await wait(200);
+    await screenshot('classic-tool-related.png', 1280, 900, false);
+    await screenshot('classic-tool-mobile.png', 390, 844, true);
+    const overflow = await evalExpr(`document.documentElement.scrollWidth > document.documentElement.clientWidth + 1`);
+    if (overflow) throw new Error('Word Counter mobile layout overflowed');
+
+    await page.send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false });
+    await goto(`http://127.0.0.1:${httpPort}/tools/readability-score/index.html`);
+    await evalExpr(`document.getElementById('btn-sample').click()`);
+    const gaugeReady = await evalExpr(`document.querySelector('#charts .ink-gauge') !== null`);
+    if (!gaugeReady) throw new Error('Readability gauge missing');
+    await evalExpr(`document.querySelectorAll('.reveal').forEach(el => el.classList.add('is-in'))`);
+    await screenshot('readability-tool.png', 1280, 900, true);
+    await screenshot('readability-tool-mobile.png', 390, 844, true);
+    await page.send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false });
+
+    await goto(`http://127.0.0.1:${httpPort}/tools/pipeline-builder/index.html`);
+    await evalExpr(`document.getElementById('btn-preset').click()`);
+    await wait(150);
+    const nodeCount = await evalExpr(`document.querySelectorAll('.pipe-node').length`);
+    const arrowCount = await evalExpr(`document.querySelectorAll('.pipe-arrow').length`);
+    if (nodeCount !== 2 || arrowCount !== 1) throw new Error('Pipeline nodes/arrows missing');
+    const relatedOk = await evalExpr(`[...document.querySelectorAll('.related-card img')].every(img => img.complete && img.naturalWidth > 0)`);
+    if (!relatedOk) throw new Error('Related tool thumbnails failed to load');
+    await evalExpr(`document.querySelectorAll('.reveal').forEach(el => el.classList.add('is-in'))`);
+    await wait(200);
+    await screenshot('pipeline-builder.png', 1280, 900, true);
+    await screenshot('pipeline-builder-mobile.png', 390, 844, true);
+
+    await goto(`http://127.0.0.1:${httpPort}/tools/unformatter/index.html`);
+    await evalExpr(`document.getElementById('btn-sample').click()`);
+    await evalExpr(`document.querySelectorAll('.reveal').forEach(el => el.classList.add('is-in'))`);
+    await screenshot('unformatter-tool.png', 1280, 900);
+
+    await page.send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false });
+    await goto(`http://127.0.0.1:${httpPort}/tools/morse-code/index.html`);
+    await evalExpr(`document.querySelectorAll('.reveal').forEach(el => el.classList.add('is-in'))`);
+    await screenshot('morse-code-tool.png', 1280, 900);
+
+    collectErrors();
+    const realErrors = errors.filter(e => e && !/favicon|SpeechRecognition|speechSynthesis/i.test(e));
+    if (realErrors.length) {
+      console.error(realErrors);
+      throw new Error('Console/page errors found');
+    }
+    console.log('Browser verification passed.');
+    page.close();
+    browser.close();
+  } finally {
+    chrome.kill();
+    server.kill();
+  }
+}
+
+main().catch(err => {
+  console.error(err);
+  process.exit(1);
+});
