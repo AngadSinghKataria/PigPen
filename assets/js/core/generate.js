@@ -58,7 +58,7 @@ export function generateLoremIpsum({
       if (!barnMode && startWithClassic && p === 0 && s === 0) {
         sentences.push('Lorem ipsum dolor sit amet, consectetur adipiscing elit.');
       } else if (barnMode && startWithClassic && p === 0 && s === 0) {
-        sentences.push('Oink ipsum snout amet, curly-tail calligraphy and cozy barn naps.');
+        sentences.push('Oink ipsum snout amet, curly-tail doodles and cozy barn naps.');
       } else {
         sentences.push(sentenceFrom(words, rng));
       }

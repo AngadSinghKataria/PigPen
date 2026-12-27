@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 360" role="img" aria-labelledby="heroPigTitle heroPigDesc">
-  <title id="heroPigTitle">Ornate calligraphy pig</title>
-  <desc id="heroPigDesc">A charcoal ink-wash pig framed by sweeping calligraphic flourishes, with blinking eyes and a curling tail.</desc>
+  <title id="heroPigTitle">Ornate ink pig</title>
+  <desc id="heroPigDesc">A charcoal ink-wash pig framed by sweeping ink flourishes, with blinking eyes and a curling tail.</desc>
   <defs>
     <linearGradient id="wash" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#f7f7f7"/>

@@ -85,11 +85,6 @@ function layout({ depth, title, description, canonical, jsonLd, body, current = 
       <span class="kbd" title="Press / to search">/</span>
     </nav>
   </header>
-  <div class="colophon-strip">
-    <span>Broadsheet No. 72</span>
-    <span>The Frolicking Piggy team</span>
-    <span>Private ink studio · no uploads</span>
-  </div>
   ${body}
   <footer class="site-footer ink-colophon">
     <div class="colophon-inner">
@@ -217,7 +212,7 @@ function toolPage(tool) {
           <p class="lede">${esc(tool.description)}</p>
         </div>
         <div class="tool-pig framed-pig">
-          <img class="ink-art" src="../../assets/art/${toolArt(tool.slug)}" alt="Calligraphic pig for ${esc(tool.name)}">
+          <img class="ink-art" src="../../assets/art/${toolArt(tool.slug)}" alt="Pig illustration for ${esc(tool.name)}">
           <svg class="ink-flourish" viewBox="0 0 220 48" aria-hidden="true">
             <path class="flourish-draw" d="M6 28c22-16 36 12 58-2 20-12 34 10 54-2 18-10 32 8 50-1 16-8 28 6 42 1" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
           </svg>
@@ -313,7 +308,7 @@ function homePage() {
     const count = TOOLS.filter(t => t.category === cat.id).length;
     return `<section class="folio-chapter reveal" data-category="${cat.id}">
       <header class="folio-head ink-divider">
-        <img src="./assets/art/${artFor(cat.id)}" alt="Calligraphic pig for ${esc(cat.name)}">
+        <img src="./assets/art/${artFor(cat.id)}" alt="Pig illustration for ${esc(cat.name)}">
         <div><h2>${esc(cat.name)}</h2>${chapterRule()}<p>${esc(cat.blurb)}</p></div>
         <span class="chapter-count" aria-label="${count} tools">${count}</span>
       </header>
@@ -337,10 +332,10 @@ function homePage() {
           <path class="flourish-draw" d="M6 18c28-16 48 10 78-2 26-10 42 8 70-1 24-8 40 9 68-2 18-7 36 6 52 1" fill="none" stroke="#111" stroke-width="1.6" stroke-linecap="round"/>
           <circle class="ink-dot" cx="268" cy="16" r="2.2" fill="#111"/>
         </svg>
-        <p class="lede">A quiet calligraphy desk for words. Count, clean, convert, and play with text in your browser — no accounts, no uploads, just paper, ink, and a pig drawn with a real pen.</p>
+        <p class="lede">A quiet workspace for words. Count, clean, convert, and play with text right in your browser — no accounts, no uploads, just a simple desk for everyday writing.</p>
       </div>
       <div class="hero-pig">
-        <img class="ink-art ink-float" src="./assets/art/pig-hero.webp" alt="Calligraphic pig standing on ornamental ink flourishes">
+        <img class="ink-art ink-float" src="./assets/art/pig-hero.webp" alt="Pig standing among ornamental ink flourishes">
         <svg class="ink-flourish" viewBox="0 0 420 80" aria-hidden="true">
           <path class="flourish-draw" d="M8 48c40-28 70 22 112-4 38-24 62 18 104-6 40-22 68 16 110-4 32-16 58 12 78 2" fill="none" stroke="#2b2b30" stroke-width="1.5" stroke-linecap="round"/>
           <circle class="ink-dot" cx="36" cy="52" r="2.4" fill="#2b2b30"/>
@@ -386,7 +381,7 @@ function homePage() {
   return layout({
     depth: 0,
     title: 'Pig Pen — Private ink-studio text tools in your browser',
-    description: 'Pig Pen is a free, client-side collection of 72 text tools with a monochrome calligraphy pig theme. No backend, no uploads.',
+    description: 'Pig Pen is a free, private collection of 72 text tools that run in your browser. No backend, no uploads.',
     canonical: `${SITE}/`,
     jsonLd,
     current: 'home',

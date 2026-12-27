@@ -90,9 +90,21 @@ test('each tool page has unique SEO, JSON-LD, and catalog listing', () => {
   assert.match(home, /press-sheet/);
   assert.match(home, /chapter-count/);
   assert.match(home, /ink-colophon/);
+  assert.equal(home.includes('colophon-strip'), false);
+  assert.equal(home.includes('Broadsheet No. 72'), false);
+  assert.match(home, /From the Frolicking Piggy team/);
+  assert.equal(read('tools/word-counter/index.html').includes('colophon-strip'), false);
   assert.match(read('assets/css/pigpen.css'), /feTurbulence/);
   assert.match(read('tools/word-counter/index.html'), /press-frame/);
   assert.match(read('tools/word-counter/index.html'), /plate-head/);
+});
+
+test('built pages never mention calligraphy in copy or metadata', () => {
+  const pages = ['index.html', ...TOOLS.map(tool => `tools/${tool.slug}/index.html`)];
+  for (const rel of pages) {
+    const html = read(rel);
+    assert.equal(/calligraph/i.test(html), false, `${rel} still mentions calligraphy`);
+  }
 });
 
 test('every tool and category uses a unique existing illustration', () => {
