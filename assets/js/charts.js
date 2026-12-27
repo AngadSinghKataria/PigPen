@@ -42,7 +42,10 @@ export function barChart(title, items, { caption = '', unit = '' } = {}) {
     return wrap;
   }
   const max = maxOf(items);
-  const svg = svgEl('svg', { viewBox: `0 0 ${Math.max(220, items.length * 46)} 150`, role: 'img', 'aria-label': title });
+  const width = Math.max(220, items.length * 46);
+  const svg = svgEl('svg', { viewBox: `0 0 ${width} 150`, role: 'img', 'aria-label': title });
+  svg.append(svgEl('line', { x1: 8, y1: 112, x2: width - 8, y2: 112, stroke: '#111', 'stroke-width': 1.2, class: 'ink-axis' }));
+  svg.append(svgEl('line', { x1: 8, y1: 16, x2: 8, y2: 112, stroke: '#111', 'stroke-width': 1.2, class: 'ink-axis' }));
   items.forEach((item, i) => {
     const h = Math.round((Number(item.value) || 0) / max * 96);
     const x = 16 + i * 46;
@@ -208,6 +211,7 @@ export function sparkline(title, values, { caption = '' } = {}) {
     return `${x},${y}`;
   }).join(' ');
   const svg = svgEl('svg', { viewBox: `0 0 ${w} ${h}`, role: 'img', 'aria-label': title, class: 'ink-spark' });
+  svg.append(svgEl('line', { x1: 4, y1: h - 6, x2: w - 4, y2: h - 6, stroke: '#111', 'stroke-width': 1.1, class: 'ink-axis' }));
   svg.append(svgEl('polyline', { points: pts, fill: 'none', stroke: '#0b0b0c', 'stroke-width': 2, class: 'ink-spark-line' }));
   wrap.append(svg);
   return wrap;

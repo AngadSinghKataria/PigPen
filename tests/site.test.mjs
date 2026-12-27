@@ -86,6 +86,13 @@ test('each tool page has unique SEO, JSON-LD, and catalog listing', () => {
   assert.match(home, /og:image/);
   assert.match(home, /Frolicking Piggy/);
   assert.match(home, /"Frolicking Piggy"/);
+  assert.match(home, /paper-grain/);
+  assert.match(home, /press-sheet/);
+  assert.match(home, /chapter-count/);
+  assert.match(home, /ink-colophon/);
+  assert.match(read('assets/css/pigpen.css'), /feTurbulence/);
+  assert.match(read('tools/word-counter/index.html'), /press-frame/);
+  assert.match(read('tools/word-counter/index.html'), /plate-head/);
 });
 
 test('every tool and category uses a unique existing illustration', () => {

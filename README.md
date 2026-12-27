@@ -2,7 +2,7 @@
 
 Pig Pen is a free, private text studio with **72 browser-only tools**, built by the Frolicking Piggy team. Every page is plain HTML, CSS, and JavaScript. There is no backend, no account, and no upload.
 
-The look is an editorial ink studio: rag-paper surfaces, sumi-black rules, and museum-grade monochrome calligraphy pig art.
+The look is a monochrome printshop: archival paper grain, engraved double-rule frames, deep-ink broadsheet bands, and museum-grade calligraphy pig art.
 
 ## What you can do
 

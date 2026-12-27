@@ -101,9 +101,26 @@ async function main() {
       if (r.exceptionDetails) throw new Error(r.exceptionDetails.text);
       return r.result?.value;
     }
+    async function paintPage() {
+      await evalExpr(`(async () => {
+        const imgs = [...document.images];
+        for (const img of imgs) {
+          img.loading = 'eager';
+          if (!img.complete) await new Promise(res => { img.onload = img.onerror = () => res(true); });
+        }
+        const height = document.documentElement.scrollHeight;
+        for (let y = 0; y < height; y += 640) {
+          window.scrollTo(0, y);
+          await new Promise(r => setTimeout(r, 40));
+        }
+        window.scrollTo(0, 0);
+        return true;
+      })()`);
+    }
     async function screenshot(file, width, height, fullPage = false) {
       await page.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: width < 500 });
       await wait(200);
+      if (fullPage) await paintPage();
       const shot = await page.send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: fullPage });
       fs.writeFileSync(path.join(artifacts, file), Buffer.from(shot.data, 'base64'));
     }
@@ -164,7 +181,7 @@ async function main() {
     await page.send('CSS.forcePseudoState', { nodeId, forcedPseudoClasses: ['hover'] });
     await wait(280);
     const cardHover = await evalExpr(`(() => { const el = [...document.querySelectorAll('.tool-card')].find(c => !c.hidden); return { match: el.matches(':hover'), shadow: getComputedStyle(el).boxShadow, bg: getComputedStyle(el).backgroundColor, bracket: getComputedStyle(el.querySelector('.card-bracket')).opacity }; })()`);
-    if (!cardHover.match || !/6px 6px 0/.test(cardHover.shadow)) throw new Error('Card hover state missing: ' + JSON.stringify(cardHover));
+    if (!cardHover.match || !/[6-8]px [6-8]px 0/.test(cardHover.shadow)) throw new Error('Card hover state missing: ' + JSON.stringify(cardHover));
     await screenshot('homepage-hover-card.png', 1280, 900, false);
     await page.send('CSS.forcePseudoState', { nodeId, forcedPseudoClasses: [] });
 
@@ -200,6 +217,9 @@ async function main() {
     if (!String(toolArt || '').includes('tools/word-counter.webp')) throw new Error('Word Counter unique art missing');
     await evalExpr(`document.querySelectorAll('.reveal').forEach(el => el.classList.add('is-in'))`);
     await screenshot('classic-tool.png', 1280, 900, true);
+    await evalExpr(`document.querySelector('.related')?.scrollIntoView({ block: 'center' })`);
+    await wait(200);
+    await screenshot('classic-tool-related.png', 1280, 900, false);
     await screenshot('classic-tool-mobile.png', 390, 844, true);
     const overflow = await evalExpr(`document.documentElement.scrollWidth > document.documentElement.clientWidth + 1`);
     if (overflow) throw new Error('Word Counter mobile layout overflowed');
@@ -211,6 +231,8 @@ async function main() {
     if (!gaugeReady) throw new Error('Readability gauge missing');
     await evalExpr(`document.querySelectorAll('.reveal').forEach(el => el.classList.add('is-in'))`);
     await screenshot('readability-tool.png', 1280, 900, true);
+    await screenshot('readability-tool-mobile.png', 390, 844, true);
+    await page.send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false });
 
     await goto(`http://127.0.0.1:${httpPort}/tools/pipeline-builder/index.html`);
     await evalExpr(`document.getElementById('btn-preset').click()`);

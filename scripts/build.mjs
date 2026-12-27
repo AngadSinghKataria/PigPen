@@ -28,6 +28,18 @@ const CATEGORY_ART = {
 const CREDIT = 'Pig Pen is a free, private text studio from the Frolicking Piggy team. Every tool runs in your browser with no accounts and no uploads.';
 const ORG = { '@type': 'Organization', name: 'Frolicking Piggy' };
 
+function filigree(pos) {
+  return `<svg class="filigree ${pos}" viewBox="0 0 42 42" aria-hidden="true"><path d="M3 22c7-16 15 12 24-1 5-7 9 3 12-1" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/><path d="M8 6c1 9-6 12 5 18" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="9" cy="9" r="1.35" fill="currentColor"/></svg>`;
+}
+
+function cropMarks() {
+  return `<span class="crop-mark tl" aria-hidden="true"></span><span class="crop-mark tr" aria-hidden="true"></span><span class="crop-mark bl" aria-hidden="true"></span><span class="crop-mark br" aria-hidden="true"></span>${filigree('tl')}${filigree('tr')}${filigree('bl')}${filigree('br')}`;
+}
+
+function chapterRule() {
+  return `<svg class="chapter-rule" viewBox="0 0 280 18" aria-hidden="true"><path d="M4 10c28-8 46 8 74-1 26-8 42 7 70-1 24-7 42 8 68-1 18-6 36 5 56 1" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>`;
+}
+
 function artFor(category) {
   return CATEGORY_ART[category] || 'pig-hero.webp';
 }
@@ -63,6 +75,7 @@ function layout({ depth, title, description, canonical, jsonLd, body, current = 
 <body>
   <div class="scroll-ink" aria-hidden="true"></div>
   <a class="skip-link" href="#main">Skip to content</a>
+  <div class="paper-grain" aria-hidden="true"></div>
   <header class="site-header">
     <a class="brand" href="${prefix}index.html"><img src="${prefix}assets/art/pig-seal.webp" alt=""> PIG PEN</a>
     <nav class="nav-links" aria-label="Studio navigation">
@@ -72,10 +85,18 @@ function layout({ depth, title, description, canonical, jsonLd, body, current = 
       <span class="kbd" title="Press / to search">/</span>
     </nav>
   </header>
+  <div class="colophon-strip">
+    <span>Broadsheet No. 72</span>
+    <span>The Frolicking Piggy team</span>
+    <span>Private ink studio · no uploads</span>
+  </div>
   ${body}
-  <footer class="site-footer">
-    <img class="flourish ink-divider reveal" src="${prefix}assets/svg/ink-flourish.svg" alt="">
-    <p>${CREDIT}</p>
+  <footer class="site-footer ink-colophon">
+    <div class="colophon-inner">
+      <img class="flourish ink-divider reveal" src="${prefix}assets/svg/ink-flourish.svg" alt="">
+      <p class="colophon-kicker">Press colophon</p>
+      <p>${CREDIT}</p>
+    </div>
   </footer>
   <script src="${prefix}assets/js/motion.js"></script>
   ${current === 'home' ? '<script src="./assets/js/home.js"></script>' : ''}
@@ -176,51 +197,64 @@ function toolPage(tool) {
   const body = `
   <main id="main">
     <article>
-      <header class="tool-mast reveal">
+      <header class="tool-mast reveal ink-band">
         <span class="mast-ornament tl" aria-hidden="true"></span>
         <span class="mast-ornament tr" aria-hidden="true"></span>
         <span class="mast-ornament bl" aria-hidden="true"></span>
         <span class="mast-ornament br" aria-hidden="true"></span>
+        ${cropMarks()}
         <div>
-          <p class="crumb"><a href="../../index.html">Pig Pen</a> / ${esc(cat?.name || '')} / ${esc(tool.name)}</p>
+          <p class="crumb ribbon"><a href="../../index.html">Pig Pen</a> / ${esc(cat?.name || '')} / ${esc(tool.name)}</p>
           <p class="badge ink-stamp">${esc(cat?.name || '')}</p>
-          <h1>${esc(tool.name)}</h1>
+          <div class="title-frame">
+            <svg class="title-flourish left" viewBox="0 0 54 28" aria-hidden="true"><path d="M50 16c-10-12-18 10-28-2-6-8-12 4-18 1" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+            <h1>${esc(tool.name)}</h1>
+            <svg class="title-flourish right" viewBox="0 0 54 28" aria-hidden="true"><path d="M4 16c10-12 18 10 28-2 6-8 12 4 18 1" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+          </div>
+          <svg class="flourish-underline" viewBox="0 0 280 28" aria-hidden="true">
+            <path class="flourish-draw" d="M6 18c28-16 48 10 78-2 26-10 42 8 70-1 24-8 40 9 68-2 18-7 36 6 52 1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
           <p class="lede">${esc(tool.description)}</p>
         </div>
-        <div class="tool-pig">
+        <div class="tool-pig framed-pig">
           <img class="ink-art" src="../../assets/art/${toolArt(tool.slug)}" alt="Calligraphic pig for ${esc(tool.name)}">
           <svg class="ink-flourish" viewBox="0 0 220 48" aria-hidden="true">
-            <path class="flourish-draw" d="M6 28c22-16 36 12 58-2 20-12 34 10 54-2 18-10 32 8 50-1 16-8 28 6 42 1" fill="none" stroke="#2b2b30" stroke-width="1.4" stroke-linecap="round"/>
+            <path class="flourish-draw" d="M6 28c22-16 36 12 58-2 20-12 34 10 54-2 18-10 32 8 50-1 16-8 28 6 42 1" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
           </svg>
         </div>
       </header>
-      <section class="workbench reveal">
-        <div class="workbench-toolbar">
+      <section class="workbench reveal press-frame">
+        ${cropMarks()}
+        <div class="workbench-toolbar press-head">
           <h2>Workbench</h2>
           <p>Paste, try a sample, and copy the result. Everything stays on this device.</p>
+        </div>
+        <div class="command-bar actions">
+          <button type="button" id="btn-sample" class="primary"><span aria-hidden="true">✦</span> Try a sample</button>
+          <button type="button" id="btn-copy"><span aria-hidden="true">⧉</span> Copy</button>
+          <button type="button" id="btn-download"><span aria-hidden="true">↓</span> Download</button>
+          <button type="button" id="btn-clear"><span aria-hidden="true">⌫</span> Clear</button>
+          ${extraButtons}
         </div>
         ${special.join('\n')}
         <div class="tool-options">${optionControls(tool)}</div>
         <div class="tool-layout">
-          <label class="paper-pane input-pane">Your text
+          <label class="paper-pane input-pane">
+            <span class="plate-head">Manuscript · Input</span>
             <span class="pane-badge" id="input-badge">0 chars · 0 lines</span>
             <textarea id="input" spellcheck="false">${esc(tool.sample || '')}</textarea>
+            <span class="plate-foot" id="input-ticker">Archival sheet · 0 chars · 0 lines</span>
           </label>
-          <label class="paper-pane output-pane">Result
+          <label class="paper-pane output-pane">
+            <span class="plate-head">Proof plate · Result</span>
             <button type="button" class="pane-copy" id="btn-copy-mini">Copy</button>
             <span class="pane-badge" id="output-badge">0 chars</span>
             <textarea id="output" readonly></textarea>
+            <span class="plate-foot" id="output-ticker">Ink proof · 0 chars</span>
           </label>
         </div>
         ${twoInputs ? `<label class="paper-pane">${tool.slug === 'three-way-diff' ? 'Left / edited text' : 'Second text'}<textarea id="input-b"></textarea></label>` : ''}
         ${threeInputs ? `<label class="paper-pane">Right / other edit<textarea id="input-c"></textarea></label>` : ''}
-        <div class="command-bar actions">
-          <button type="button" id="btn-sample" class="primary">Try a sample</button>
-          <button type="button" id="btn-copy">Copy</button>
-          <button type="button" id="btn-download">Download</button>
-          <button type="button" id="btn-clear">Clear</button>
-          ${extraButtons}
-        </div>
         <p class="live-feedback" id="live-feedback" aria-live="polite">Ready when you are.</p>
         <div class="stats-grid" id="stats"></div>
         <div class="charts-panel" id="charts" hidden></div>
@@ -228,12 +262,12 @@ function toolPage(tool) {
       </section>
       <section class="guide-band reveal">
         <div>
-          <section class="quick-answer"><h2>Quick Answer</h2><p>${esc(tool.quick)}</p></section>
-          <section class="how-to"><h2>How to use it</h2><ol>${tool.howTo.map(s => `<li>${esc(s)}</li>`).join('')}</ol></section>
+          <section class="quick-answer">${cropMarks()}<p class="fleuron" aria-hidden="true">❦</p><h2>Quick Answer</h2><p>${esc(tool.quick)}</p></section>
+          <section class="how-to framed-guide"><h2>How to use it</h2><ol>${tool.howTo.map(s => `<li>${esc(s)}</li>`).join('')}</ol></section>
         </div>
         <div>
-          <section class="faq"><h2>FAQ</h2>${tool.faqs.map(f => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('')}</section>
-          <section class="related"><h2>Related tools</h2><div class="related-grid">${related.map(t => `<a class="related-card" href="../${t.slug}/index.html"><img src="../../assets/art/${toolArt(t.slug)}" alt="" loading="lazy" decoding="async"><span>${esc(t.name)}</span></a>`).join('')}</div></section>
+          <section class="faq framed-guide"><h2>FAQ</h2>${tool.faqs.map(f => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('')}</section>
+          <section class="related framed-guide"><h2>Related tools</h2><div class="related-grid">${related.map(t => `<a class="related-card" href="../${t.slug}/index.html"><span class="card-medallion"><img src="../../assets/art/${toolArt(t.slug)}" alt="" loading="lazy" decoding="async"></span><span>${esc(t.name)}</span></a>`).join('')}</div></section>
         </div>
       </section>
     </article>
@@ -269,27 +303,36 @@ function homePage() {
         <span class="card-bracket tr" aria-hidden="true"></span>
         <span class="card-bracket bl" aria-hidden="true"></span>
         <span class="card-bracket br" aria-hidden="true"></span>
-        <img class="card-pig" src="./assets/art/${toolArt(t.slug)}" alt="" loading="lazy" decoding="async">
+        <span class="card-medallion"><img class="card-pig" src="./assets/art/${toolArt(t.slug)}" alt="" loading="lazy" decoding="async"></span>
         <span class="badge">${esc(cat.name)}</span>
         <h2>${esc(t.name)}</h2>
         <p>${esc(t.quick)}</p>
+        <span class="card-open">Open</span>
         <span class="card-nib" aria-hidden="true">✒</span>
       </a>`).join('');
+    const count = TOOLS.filter(t => t.category === cat.id).length;
     return `<section class="folio-chapter reveal" data-category="${cat.id}">
       <header class="folio-head ink-divider">
         <img src="./assets/art/${artFor(cat.id)}" alt="Calligraphic pig for ${esc(cat.name)}">
-        <div><h2>${esc(cat.name)}</h2><p>${esc(cat.blurb)}</p></div>
+        <div><h2>${esc(cat.name)}</h2>${chapterRule()}<p>${esc(cat.blurb)}</p></div>
+        <span class="chapter-count" aria-label="${count} tools">${count}</span>
       </header>
       <div class="catalog">${cards}</div>
     </section>`;
   }).join('');
   const body = `
   <main id="main">
-    <section class="hero-studio reveal">
+    <section class="hero-studio reveal press-sheet">
+      ${cropMarks()}
       <div>
         <p class="kicker">Ink studio · private text tools</p>
         <p class="studio-credit">From the Frolicking Piggy team</p>
-        <h1>Pig <em>Pen</em></h1>
+        <p class="stamp-row"><span class="ink-stamp">72 tools</span><span class="ink-stamp">No uploads</span><span class="ink-stamp">Runs offline</span></p>
+        <div class="title-frame">
+          <svg class="title-flourish left" viewBox="0 0 54 28" aria-hidden="true"><path d="M50 16c-10-12-18 10-28-2-6-8-12 4-18 1" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+          <h1>Pig <em>Pen</em></h1>
+          <svg class="title-flourish right" viewBox="0 0 54 28" aria-hidden="true"><path d="M4 16c10-12 18 10 28-2 6-8 12 4 18 1" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+        </div>
         <svg class="flourish-underline" viewBox="0 0 280 28" aria-hidden="true">
           <path class="flourish-draw" d="M6 18c28-16 48 10 78-2 26-10 42 8 70-1 24-8 40 9 68-2 18-7 36 6 52 1" fill="none" stroke="#111" stroke-width="1.6" stroke-linecap="round"/>
           <circle class="ink-dot" cx="268" cy="16" r="2.2" fill="#111"/>
@@ -304,15 +347,15 @@ function homePage() {
           <circle class="ink-dot" cx="392" cy="46" r="1.8" fill="#2b2b30"/>
         </svg>
       </div>
-      <div class="hero-search" id="catalog">
+      <div class="hero-search press-console" id="catalog">
         <label class="kicker" for="tool-search">Search the catalog</label>
         <div class="search-ink">
           <input id="tool-search" type="search" placeholder="Search ${TOOLS.length} text tools..." autocomplete="off">
           <span class="search-ink-line" aria-hidden="true"></span>
         </div>
-        <div class="category-pills">
-          <button class="pill" type="button" data-category="all" aria-pressed="true">All</button>
-          ${CATEGORIES.map(c => `<button class="pill" type="button" data-category="${c.id}" aria-pressed="false">${esc(c.name)}</button>`).join('')}
+        <div class="category-pills" aria-label="Category jump crests">
+          <button class="pill crest" type="button" data-category="all" aria-pressed="true"><span class="crest-mark" aria-hidden="true">✦</span> All</button>
+          ${CATEGORIES.map(c => `<button class="pill crest" type="button" data-category="${c.id}" aria-pressed="false"><span class="crest-mark" aria-hidden="true">❦</span> ${esc(c.name)}</button>`).join('')}
         </div>
         <div class="search-meta">
           <p id="visible-count" class="live-feedback">${TOOLS.length} tools ready</p>
@@ -334,7 +377,7 @@ function homePage() {
       </a>`).join('')}
     </section>
     <section class="folio" aria-label="Tool catalog">${chapters}</section>
-    <section class="about-folio reveal" id="about">
+    <section class="about-folio reveal ink-band" id="about">
       <h2>Made for curious people</h2>
       <p>Built by the Frolicking Piggy team. Pig Pen is a friendly ink desk for words. You can count a story, tidy a list, or turn a spreadsheet into JSON. Everything happens on your own computer or tablet. Nothing is uploaded, and you do not need an account.</p>
       <p>Younger readers can tap Try a sample, watch the answer appear, and copy it. Grown-up helpers get the same clear buttons, plus extra tools for patterns, files, and hiding private details.</p>

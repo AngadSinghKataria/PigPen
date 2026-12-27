@@ -22,6 +22,7 @@
 <body>
   <div class="scroll-ink" aria-hidden="true"></div>
   <a class="skip-link" href="#main">Skip to content</a>
+  <div class="paper-grain" aria-hidden="true"></div>
   <header class="site-header">
     <a class="brand" href="./index.html"><img src="./assets/art/pig-seal.webp" alt=""> PIG PEN</a>
     <nav class="nav-links" aria-label="Studio navigation">
@@ -31,13 +32,24 @@
       <span class="kbd" title="Press / to search">/</span>
     </nav>
   </header>
+  <div class="colophon-strip">
+    <span>Broadsheet No. 72</span>
+    <span>The Frolicking Piggy team</span>
+    <span>Private ink studio · no uploads</span>
+  </div>
   
   <main id="main">
-    <section class="hero-studio reveal">
+    <section class="hero-studio reveal press-sheet">
+      <span class="crop-mark tl" aria-hidden="true"></span><span class="crop-mark tr" aria-hidden="true"></span><span class="crop-mark bl" aria-hidden="true"></span><span class="crop-mark br" aria-hidden="true"></span><svg class="filigree tl" viewBox="0 0 42 42" aria-hidden="true"><path d="M3 22c7-16 15 12 24-1 5-7 9 3 12-1" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/><path d="M8 6c1 9-6 12 5 18" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="9" cy="9" r="1.35" fill="currentColor"/></svg><svg class="filigree tr" viewBox="0 0 42 42" aria-hidden="true"><path d="M3 22c7-16 15 12 24-1 5-7 9 3 12-1" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/><path d="M8 6c1 9-6 12 5 18" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="9" cy="9" r="1.35" fill="currentColor"/></svg><svg class="filigree bl" viewBox="0 0 42 42" aria-hidden="true"><path d="M3 22c7-16 15 12 24-1 5-7 9 3 12-1" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/><path d="M8 6c1 9-6 12 5 18" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="9" cy="9" r="1.35" fill="currentColor"/></svg><svg class="filigree br" viewBox="0 0 42 42" aria-hidden="true"><path d="M3 22c7-16 15 12 24-1 5-7 9 3 12-1" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/><path d="M8 6c1 9-6 12 5 18" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="9" cy="9" r="1.35" fill="currentColor"/></svg>
       <div>
         <p class="kicker">Ink studio · private text tools</p>
         <p class="studio-credit">From the Frolicking Piggy team</p>
-        <h1>Pig <em>Pen</em></h1>
+        <p class="stamp-row"><span class="ink-stamp">72 tools</span><span class="ink-stamp">No uploads</span><span class="ink-stamp">Runs offline</span></p>
+        <div class="title-frame">
+          <svg class="title-flourish left" viewBox="0 0 54 28" aria-hidden="true"><path d="M50 16c-10-12-18 10-28-2-6-8-12 4-18 1" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+          <h1>Pig <em>Pen</em></h1>
+          <svg class="title-flourish right" viewBox="0 0 54 28" aria-hidden="true"><path d="M4 16c10-12 18 10 28-2 6-8 12 4 18 1" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+        </div>
         <svg class="flourish-underline" viewBox="0 0 280 28" aria-hidden="true">
           <path class="flourish-draw" d="M6 18c28-16 48 10 78-2 26-10 42 8 70-1 24-8 40 9 68-2 18-7 36 6 52 1" fill="none" stroke="#111" stroke-width="1.6" stroke-linecap="round"/>
           <circle class="ink-dot" cx="268" cy="16" r="2.2" fill="#111"/>
@@ -52,15 +64,15 @@
           <circle class="ink-dot" cx="392" cy="46" r="1.8" fill="#2b2b30"/>
         </svg>
       </div>
-      <div class="hero-search" id="catalog">
+      <div class="hero-search press-console" id="catalog">
         <label class="kicker" for="tool-search">Search the catalog</label>
         <div class="search-ink">
           <input id="tool-search" type="search" placeholder="Search 72 text tools..." autocomplete="off">
           <span class="search-ink-line" aria-hidden="true"></span>
         </div>
-        <div class="category-pills">
-          <button class="pill" type="button" data-category="all" aria-pressed="true">All</button>
-          <button class="pill" type="button" data-category="count" aria-pressed="false">Count &amp; Measure</button><button class="pill" type="button" data-category="style" aria-pressed="false">Style &amp; Play</button><button class="pill" type="button" data-category="clean" aria-pressed="false">Clean &amp; Lines</button><button class="pill" type="button" data-category="extract" aria-pressed="false">Find &amp; Extract</button><button class="pill" type="button" data-category="convert" aria-pressed="false">Convert &amp; Encode</button><button class="pill" type="button" data-category="format" aria-pressed="false">Format &amp; Markup</button><button class="pill" type="button" data-category="generate" aria-pressed="false">Make &amp; Speak</button><button class="pill" type="button" data-category="power" aria-pressed="false">Power Ink Tools</button>
+        <div class="category-pills" aria-label="Category jump crests">
+          <button class="pill crest" type="button" data-category="all" aria-pressed="true"><span class="crest-mark" aria-hidden="true">✦</span> All</button>
+          <button class="pill crest" type="button" data-category="count" aria-pressed="false"><span class="crest-mark" aria-hidden="true">❦</span> Count &amp; Measure</button><button class="pill crest" type="button" data-category="style" aria-pressed="false"><span class="crest-mark" aria-hidden="true">❦</span> Style &amp; Play</button><button class="pill crest" type="button" data-category="clean" aria-pressed="false"><span class="crest-mark" aria-hidden="true">❦</span> Clean &amp; Lines</button><button class="pill crest" type="button" data-category="extract" aria-pressed="false"><span class="crest-mark" aria-hidden="true">❦</span> Find &amp; Extract</button><button class="pill crest" type="button" data-category="convert" aria-pressed="false"><span class="crest-mark" aria-hidden="true">❦</span> Convert &amp; Encode</button><button class="pill crest" type="button" data-category="format" aria-pressed="false"><span class="crest-mark" aria-hidden="true">❦</span> Format &amp; Markup</button><button class="pill crest" type="button" data-category="generate" aria-pressed="false"><span class="crest-mark" aria-hidden="true">❦</span> Make &amp; Speak</button><button class="pill crest" type="button" data-category="power" aria-pressed="false"><span class="crest-mark" aria-hidden="true">❦</span> Power Ink Tools</button>
         </div>
         <div class="search-meta">
           <p id="visible-count" class="live-feedback">72 tools ready</p>
@@ -99,7 +111,8 @@
     <section class="folio" aria-label="Tool catalog"><section class="folio-chapter reveal" data-category="count">
       <header class="folio-head ink-divider">
         <img src="./assets/art/pig-quill.webp" alt="Calligraphic pig for Count &amp; Measure">
-        <div><h2>Count &amp; Measure</h2><p>Words, lines, time, and reading scores.</p></div>
+        <div><h2>Count &amp; Measure</h2><svg class="chapter-rule" viewBox="0 0 280 18" aria-hidden="true"><path d="M4 10c28-8 46 8 74-1 26-8 42 7 70-1 24-7 42 8 68-1 18-6 36 5 56 1" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg><p>Words, lines, time, and reading scores.</p></div>
+        <span class="chapter-count" aria-label="12 tools">12</span>
       </header>
       <div class="catalog">
       <a class="tool-card reveal" href="./tools/word-counter/index.html" data-category="count" data-search="Word Counter Count words, unique words, average word length, and characters as you type. count">
@@ -107,10 +120,11 @@
         <span class="card-bracket tr" aria-hidden="true"></span>
         <span class="card-bracket bl" aria-hidden="true"></span>
         <span class="card-bracket br" aria-hidden="true"></span>
-        <img class="card-pig" src="./assets/art/tools/word-counter.webp" alt="" loading="lazy" decoding="async">
+        <span class="card-medallion"><img class="card-pig" src="./assets/art/tools/word-counter.webp" alt="" loading="lazy" decoding="async"></span>
         <span class="badge">Count &amp; Measure</span>
         <h2>Word Counter</h2>
         <p>The Word Counter tells you how many words are in your text, plus a few handy extras.</p>
+        <span class="card-open">Open</span>
         <span class="card-nib" aria-hidden="true">✒</span>
       </a>
       <a class="tool-card reveal" href="./tools/character-counter/index.html" data-category="count" data-search="Character Counter Count characters with spaces, without spaces, letters, digits, and UTF-8 bytes. count">
@@ -118,10 +132,11 @@
         <span class="card-bracket tr" aria-hidden="true"></span>
         <span class="card-bracket bl" aria-hidden="true"></span>
         <span class="card-bracket br" aria-hidden="true"></span>
-        <img class="card-pig" src="./assets/art/tools/character-counter.webp" alt="" loading="lazy" decoding="async">
+        <span class="card-medallion"><img class="card-pig" src="./assets/art/tools/character-counter.webp" alt="" loading="lazy" decoding="async"></span>
         <span class="badge">Count &amp; Measure</span>
         <h2>Character Counter</h2>
         <p>The Character Counter shows how long your text is, with and without spaces.</p>
+        <span class="card-open">Open</span>
         <span class="card-nib" aria-hidden="true">✒</span>
       </a>
       <a class="tool-card reveal" href="./tools/sentence-counter/index.html" data-category="count" data-search="Sentence Counter Count sentences and see the average words per sentence. count">
@@ -129,10 +144,11 @@
         <span class="card-bracket tr" aria-hidden="true"></span>
         <span class="card-bracket bl" aria-hidden="true"></span>
         <span class="card-bracket br" aria-hidden="true"></span>
-        <img class="card-pig" src="./assets/art/tools/sentence-counter.webp" alt="" loading="lazy" decoding="async">
+        <span class="card-medallion"><img class="card-pig" src="./assets/art/tools/sentence-counter.webp" alt="" loading="lazy" decoding="async"></span>
         <span class="badge">Count &amp; Measure</span>
         <h2>Sentence Counter</h2>
         <p>The Sentence Counter finds sentences and shows how long they usually are.</p>
+        <span class="card-open">Open</span>
         <span class="card-nib" aria-hidden="true">✒</span>
       </a>
       <a class="tool-card reveal" href="./tools/paragraph-counter/index.html" data-category="count" data-search="Paragraph Counter Count paragraphs, non-empty lines, and average words per paragraph. count">
@@ -140,10 +156,11 @@
         <span class="card-bracket tr" aria-hidden="true"></span>
         <span class="card-bracket bl" aria-hidden="true"></span>
         <span class="card-bracket br" aria-hidden="true"></span>
-        <img class="card-pig" src="./assets/art/tools/paragraph-counter.webp" alt="" loading="lazy" decoding="async">
+        <span class="card-medallion"><img class="card-pig" src="./assets/art/tools/paragraph-counter.webp" alt="" loading="lazy" decoding="async"></span>
         <span class="badge">Count &amp; Measure</span>
         <h2>Paragraph Counter</h2>
         <p>The Paragraph Counter groups your writing into paragraphs and counts them.</p>
+        <span class="card-open">Open</span>
         <span class="card-nib" aria-hidden="true">✒</span>
       </a>
       <a class="tool-card reveal" href="./tools/line-counter/index.html" data-category="count" data-search="Line Counter Count total lines, empty lines, and the longest line in your text. count">
@@ -151,10 +168,11 @@
         <span class="card-bracket tr" aria-hidden="true"></span>
         <span class="card-bracket bl" aria-hidden="true"></span>
         <span class="card-bracket br" aria-hidden="true"></span>
-        <img class="card-pig" src="./assets/art/tools/line-counter.webp" alt="" loading="lazy" decoding="async">
+        <span class="card-medallion"><img class="card-pig" src="./assets/art/tools/line-counter.webp" alt="" loading="lazy" decoding="async"></span>
         <span class="badge">Count &amp; Measure</span>
         <h2>Line Counter</h2>
         <p>The Line Counter tells you how many lines you have, including blank ones.</p>
+        <span class="card-open">Open</span>
         <span class="card-nib" aria-hidden="true">✒</span>
       </a>
       <a class="tool-card reveal" href="./tools/reading-time/index.html" data-category="count" data-search="Reading Time Estimator Estimate how long it takes to read your text at slow, average, and fast speeds. count">
@@ -162,10 +180,11 @@
         <span class="card-bracket tr" aria-hidden="true"></span>
         <span class="card-bracket bl" aria-hidden="true"></span>
         <span class="card-bracket br" aria-hidden="true"></span>
-        <img class="card-pig" src="./assets/art/tools/reading-time.webp" alt="" loading="lazy" decoding="async">
+        <span class="card-medallion"><img class="card-pig" src="./assets/art/tools/reading-time.webp" alt="" loading="lazy" decoding="async"></span>
         <span class="badge">Count &amp; Measure</span>
         <h2>Reading Time Estimator</h2>
         <p>The Reading Time Estimator guesses how many minutes a reader needs for your text.</p>
+        <span class="card-open">Open</span>
         <span class="card-nib" aria-hidden="true">✒</span>
       </a>
       <a class="tool-card reveal" href="./tools/speaking-time/index.html" data-category="count" data-search="Speaking Time Estimator Estimate speech length for talks, videos, and classroom presentations. count">
@@ -173,10 +192,11 @@
         <span class="card-bracket tr" aria-hidden="true"></span>
         <span class="card-bracket bl" aria-hidden="true"></span>
         <span class="card-bracket br" aria-hidden="true"></span>
-        <img class="card-pig" src="./assets/art/tools/speaking-time.webp" alt="" loading="lazy" decoding="async">
+        <span class="card-medallion"><img class="card-pig" src="./assets/art/tools/speaking-time.webp" alt="" loading="lazy" decoding="async"></span>
         <span class="badge">Count &amp; Measure</span>
         <h2>Speaking Time Estimator</h2>
         <p>The Speaking Time Estimator guesses how long it takes to say your text out loud.</p>
+        <span class="card-open">Open</span>
         <span class="card-nib" aria-hidden="true">✒</span>
       </a>
       <a class="tool-card reveal" href="./tools/keyword-density/index.html" data-category="count" data-search="Keyword Density Analyzer See the most common words and short phrases, with optional stop-word hiding. count">
@@ -184,10 +204,11 @@
         <span class="card-bracket tr" aria-hidden="true"></span>
         <span class="card-bracket bl" aria-hidden="true"></span>
         <span class="card-bracket br" aria-hidden="true"></span>
-        <img class="card-pig" src="./assets/art/tools/keyword-density.webp" alt="" loading="lazy" decoding="async">
+        <span class="card-medallion"><img class="card-pig" src="./assets/art/tools/keyword-density.webp" alt="" loading="lazy" decoding="async"></span>
         <span class="badge">Count &amp; Measure</span>
         <h2>Keyword Density Analyzer</h2>
         <p>The Keyword Density Analyzer shows which words appear most often in your text.</p>
+        <span class="card-open">Open</span>
         <span class="card-nib" aria-hidden="true">✒</span>
       </a>
       <a class="tool-card reveal" href="./tools/word-frequency/index.html" data-category="count" data-search="Word Frequency Counter Count how often each word appears and sort by count or alphabet. count">
@@ -195,10 +216,11 @@
         <span class="card-bracket tr" aria-hidden="true"></span>
         <span class="card-bracket bl" aria-hidden="true"></span>
         <span class="card-bracket br" aria-hidden="true"></span>
-        <img class="card-pig" src="./assets/art/tools/word-frequency.webp" alt="" loading="lazy" decoding="async">
+        <span class="card-medallion"><img class="card-pig" src="./assets/art/tools/word-frequency.webp" alt="" loading="lazy" decoding="async"></span>
         <span class="badge">Count &amp; Measure</span>
         <h2>Word Frequency Counter</h2>
         <p>The Word Frequency Counter ranks words by how often they appear.</p>
+        <span class="card-open">Open</span>
         <span class="card-nib" aria-hidden="true">✒</span>
       </a>
       <a class="tool-card reveal" href="./tools/palindrome-checker/index.html" data-category="count" data-search="Palindrome Checker Check whether text is a palindrome and find palindrome words. count">
@@ -206,10 +228,11 @@
         <span class="card-bracket tr" aria-hidden="true"></span>
         <span class="card-bracket bl" aria-hidden="true"></span>
         <span class="card-bracket br" aria-hidden="true"></span>
-        <img class="card-pig" src="./assets/art/tools/palindrome-checker.webp" alt="" loading="lazy" decoding="async">
+        <span class="card-medallion"><img class="card-pig" src="./assets/art/tools/palindrome-checker.webp" alt="" loading="lazy" decoding="async"></span>
         <span class="badge">Count &amp; Measure</span>
         <h2>Palindrome Checker</h2>
         <p>The Palindrome Checker sees if text reads the same forwards and backwards.</p>
+        <span class="card-open">Open</span>
         <span class="card-nib" aria-hidden="true">✒</span>
       </a>
       <a class="tool-card reveal" href="./tools/syllable-counter/index.html" data-category="count" data-search="Syllable Counter Count syllables in words, lines, and a whole passage. count">
@@ -217,10 +240,11 @@
         <span class="card-bracket tr" aria-hidden="true"></span>
         <span class="card-bracket bl" aria-hidden="true"></span>
         <span class="card-bracket br" aria-hidden="true"></span>
-        <img class="card-pig" src="./assets/art/tools/syllable-counter.webp" alt="" loading="lazy" decoding="async">
+        <span class="card-medallion"><img class="card-pig" src="./assets/art/tools/syllable-counter.webp" alt="" loading="lazy" decoding="async"></span>
         <span class="badge">Count &amp; Measure</span>
         <h2>Syllable Counter</h2>
         <p>The Syllable Counter estimates how many beats each word has.</p>
+        <span class="card-open">Open</span>
         <span class="card-nib" aria-hidden="true">✒</span>
       </a>
       <a class="tool-card reveal" href="./tools/readability-score/index.html" data-category="count" data-search="Readability Score Calculator Calculate Flesch Reading Ease, Flesch-Kincaid Grade, and Gunning Fog. count">
@@ -228,16 +252,18 @@
         <span class="card-bracket tr" aria-hidden="true"></span>
         <span class="card-bracket bl" aria-hidden="true"></span>
         <span class="card-bracket br" aria-hidden="true"></span>
-        <img class="card-pig" src="./assets/art/tools/readability-score.webp" alt="" loading="lazy" decoding="async">
+        <span class="card-medallion"><img class="card-pig" src="./assets/art/tools/readability-score.webp" alt="" loading="lazy" decoding="async"></span>
         <span class="badge">Count &amp; Measure</span>
         <h2>Readability Score Calculator</h2>
         <p>The Readability Calculator scores how easy your writing is to read.</p>
+        <span class="card-open">Open</span>
         <span class="card-nib" aria-hidden="true">✒</span>
       </a></div>
     </section><section class="folio-chapter reveal" data-category="style">
       <header class="folio-head ink-divider">
         <img src="./assets/art/pig-style.webp" alt="Calligraphic pig for Style &amp; Play">
-        <div><h2>Style &amp; Play</h2><p>Cases, mirrors, sparkle letters, and slugs.</p></div>
+        <div><h2>Style &amp; Play</h2><svg class="chapter-rule" viewBox="0 0 280 18" aria-hidden="true"><path d="M4 10c28-8 46 8 74-1 26-8 42 7 70-1 24-7 42 8 68-1 18-6 36 5 56 1" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg><p>Cases, mirrors, sparkle letters, and slugs.</p></div>
+        <span class="chapter-count" aria-label="9 tools">9</span>
       </header>
       <div class="catalog">
       <a class="tool-card reveal" href="./tools/case-converter/index.html" data-category="style" data-search="Case Converter Change text to UPPERCASE, lowercase, Title Case, Sentence case, camelCase, snake_case, or kebab-case in your browser. style">
@@ -245,10 +271,11 @@
         <span class="card-bracket tr" aria-hidden="true"></span>
         <span class="card-bracket bl" aria-hidden="true"></span>
         <span class="card-bracket br" aria-hidden="true"></span>
-        <img class="card-pig" src="./assets/art/tools/case-converter.webp" alt="" loading="lazy" decoding="async">
+        <span class="card-medallion"><img class="card-pig" src="./assets/art/tools/case-converter.webp" alt="" loading="lazy" decoding="async"></span>
         <span class="badge">Style &amp; Play</span>
         <h2>Case Converter</h2>
         <p>The Case Converter rewrites your text into a chosen letter style, such as ALL CAPS or camelCase.</p>
+        <span class="card-open">Open</span>
         <span class="card-nib" aria-hidden="true">✒</span>
       </a>
       <a class="tool-card reveal" href="./tools/text-reverser/index.html" data-category="style" data-search="Text Reverser Reverse characters, word order, each word, or whole lines. style">
@@ -256,10 +283,11 @@
         <span class="card-bracket tr" aria-hidden="true"></span>
         <span class="card-bracket bl" aria-hidden="true"></span>
         <span class="card-bracket br" aria-hidden="true"></span>
-        <img class="card-pig" src="./assets/art/tools/text-reverser.webp" alt="" loading="lazy" decoding="async">
+        <span class="card-medallion"><img class="card-pig" src="./assets/art/tools/text-reverser.webp" alt="" loading="lazy" decoding="async"></span>
         <span class="badge">Style &amp; Play</span>
         <h2>Text Reverser</h2>
         <p>The Text Reverser flips your text backward in the way you choose.</p>
+        <span class="card-open">Open</span>
         <span class="card-nib" aria-hidden="true">✒</span>
       </a>
       <a class="tool-card reveal" href="./tools/mirror-text/index.html" data-category="style" data-search="Mirror Text Generator Turn text into mirrored Unicode letters that look reversed. style">
@@ -267,10 +295,11 @@
         <span class="card-bracket tr" aria-hidden="true"></span>
         <span class="card-bracket bl" aria-hidden="true"></span>
         <span class="card-bracket br" aria-hidden="true"></span>
-        <img class="card-pig" src="./assets/art/tools/mirror-text.webp" alt="" loading="lazy" decoding="async">
+        <span class="card-medallion"><img class="card-pig" src="./assets/art/tools/mirror-text.webp" alt="" loading="lazy" decoding="async"></span>
         <span class="badge">Style &amp; Play</span>
         <h2>Mirror Text Generator</h2>
         <p>The Mirror Text Generator rewrites letters so they look flipped in a mirror.</p>
+        <span class="card-open">Open</span>
         <span class="card-nib" aria-hidden="true">✒</span>
       </a>
       <a class="tool-card reveal" href="./tools/upside-down-text/index.html" data-category="style" data-search="Upside-Down Text Generator Flip text upside down with Unicode look-alike characters. style">
@@ -278,10 +307,11 @@
         <span class="card-bracket tr" aria-hidden="true"></span>
         <span class="card-bracket bl" aria-hidden="true"></span>
         <span class="card-bracket br" aria-hidden="true"></span>
-        <img class="card-pig" src="./assets/art/tools/upside-down-text.webp" alt="" loading="lazy" decoding="async">
+        <span class="card-medallion"><img class="card-pig" src="./assets/art/tools/upside-down-text.webp" alt="" loading="lazy" decoding="async"></span>
         <span class="badge">Style &amp; Play</span>
         <h2>Upside-Down Text Generator</h2>
         <p>The Upside-Down Text Generator turns letters over for playful notes and puzzles.</p>
+        <span class="card-open">Open</span>
         <span class="card-nib" aria-hidden="true">✒</span>
       </a>
       <a class="tool-card reveal" href="./tools/strikethrough-text/index.html" data-category="style" data-search="Strikethrough Text Generator Add strikethrough, slash, tilde, or underline marks to every character. style">
@@ -289,10 +319,11 @@
         <span class="card-bracket tr" aria-hidden="true"></span>
         <span class="card-bracket bl" aria-hidden="true"></span>
         <span class="card-bracket br" aria-hidden="true"></span>
-        <img class="card-pig" src="./assets/art/tools/strikethrough-text.webp" alt="" loading="lazy" decoding="async">
+        <span class="card-medallion"><img class="card-pig" src="./assets/art/tools/strikethrough-text.webp" alt="" loading="lazy" decoding="async"></span>
         <span class="badge">Style &amp; Play</span>
         <h2>Strikethrough Text Generator</h2>
         <p>The Strikethrough Text Generator draws a line through each letter.</p>
+        <span class="card-open">Open</span>
         <span class="card-nib" aria-hidden="true">✒</span>
       </a>
       <a class="tool-card reveal" href="./tools/bold-italic-unicode/index.html" data-category="style" data-search="Bold/Italic Unicode Text Generator Convert plain letters into Unicode bold, italic, script, and monospace styles. style">
@@ -300,10 +331,11 @@
         <span class="card-bracket tr" aria-hidden="true"></span>
         <span class="card-bracket bl" aria-hidden="true"></span>
         <span class="card-bracket br" aria-hidden="true"></span>
-        <img class="card-pig" src="./assets/art/tools/bold-italic-unicode.webp" alt="" loading="lazy" decoding="async">
+        <span class="card-medallion"><img class="card-pig" src="./assets/art/tools/bold-italic-unicode.webp" alt="" loading="lazy" decoding="async"></span>
         <span class="badge">Style &amp; Play</span>
         <h2>Bold/Italic Unicode Text Generator</h2>
         <p>This tool turns plain letters into fancy Unicode styles you can paste into chats and bios.</p>
+        <span class="card-open">Open</span>
         <span class="card-nib" aria-hidden="true">✒</span>
       </a>
       <a class="tool-card reveal" href="./tools/zalgo-text/index.html" data-category="style" data-search="Zalgo/Glitch Text Generator Add playful glitch marks above, through, and below letters. Intensity is adjustable. style">
@@ -311,10 +343,11 @@
         <span class="card-bracket tr" aria-hidden="true"></span>
         <span class="card-bracket bl" aria-hidden="true"></span>
         <span class="card-bracket br" aria-hidden="true"></span>
-        <img class="card-pig" src="./assets/art/tools/zalgo-text.webp" alt="" loading="lazy" decoding="async">
+        <span class="card-medallion"><img class="card-pig" src="./assets/art/tools/zalgo-text.webp" alt="" loading="lazy" decoding="async"></span>
         <span class="badge">Style &amp; Play</span>
         <h2>Zalgo/Glitch Text Generator</h2>
         <p>The Zalgo Generator stacks tiny marks on letters to make spooky glitch text.</p>
+        <span class="card-open">Open</span>
         <span class="card-nib" aria-hidden="true">✒</span>
       </a>
       <a class="tool-card reveal" href="./tools/slug-generator/index.html" data-category="style" data-search="Slug Generator Turn titles into clean URL slugs with hyphens or underscores. style">
@@ -322,10 +355,11 @@
         <span class="card-bracket tr" aria-hidden="true"></span>
         <span class="card-bracket bl" aria-hidden="true"></span>
         <span class="card-bracket br" aria-hidden="true"></span>
-        <img class="card-pig" src="./assets/art/tools/slug-generator.webp" alt="" loading="lazy" decoding="async">
+        <span class="card-medallion"><img class="card-pig" src="./assets/art/tools/slug-generator.webp" alt="" loading="lazy" decoding="async"></span>
         <span class="badge">Style &amp; Play</span>
         <h2>Slug Generator</h2>
         <p>The Slug Generator turns a title into a tidy web address name.</p>
+        <span class="card-open">Open</span>
         <span class="card-nib" aria-hidden="true">✒</span>
       </a>
       <a class="tool-card reveal" href="./tools/anagram-solver/index.html" data-category="style" data-search="Anagram Solver Check anagrams, group anagram words, and unscramble with an offline dictionary. style">
@@ -333,16 +367,18 @@
         <span class="card-bracket tr" aria-hidden="true"></span>
         <span class="card-bracket bl" aria-hidden="true"></span>
         <span class="card-bracket br" aria-hidden="true"></span>
-        <img class="card-pig" src="./assets/art/tools/anagram-solver.webp" alt="" loading="lazy" decoding="async">
+        <span class="card-medallion"><img class="card-pig" src="./assets/art/tools/anagram-solver.webp" alt="" loading="lazy" decoding="async"></span>
         <span class="badge">Style &amp; Play</span>
         <h2>Anagram Solver</h2>
         <p>The Anagram Solver checks letter twins and can unscramble a word using a built-in word list.</p>
+        <span class="card-open">Open</span>
         <span class="card-nib" aria-hidden="true">✒</span>
       </a></div>
     </section><section class="folio-chapter reveal" data-category="clean">
       <header class="folio-head ink-divider">
         <img src="./assets/art/pig-barn.webp" alt="Calligraphic pig for Clean &amp; Lines">
-        <div><h2>Clean &amp; Lines</h2><p>Tidy spaces, sort lines, find and replace.</p></div>
+        <div><h2>Clean &amp; Lines</h2><svg class="chapter-rule" viewBox="0 0 280 18" aria-hidden="true"><path d="M4 10c28-8 46 8 74-1 26-8 42 7 70-1 24-7 42 8 68-1 18-6 36 5 56 1" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg><p>Tidy spaces, sort lines, find and replace.</p></div>
+        <span class="chapter-count" aria-label="15 tools">15</span>
       </header>
       <div class="catalog">
       <a class="tool-card reveal" href="./tools/whitespace-remover/index.html" data-category="clean" data-search="Whitespace Remover Remove all whitespace, or only spaces, tabs, or newlines. clean">
@@ -350,10 +386,11 @@
         <span class="card-bracket tr" aria-hidden="true"></span>
         <span class="card-bracket bl" aria-hidden="true"></span>
         <span class="card-bracket br" aria-hidden="true"></span>
-        <img class="card-pig" src="./assets/art/tools/whitespace-remover.webp" alt="" loading="lazy" decoding="async">
+        <span class="card-medallion"><img class="card-pig" src="./assets/art/tools/whitespace-remover.webp" alt="" loading="lazy" decoding="async"></span>
         <span class="badge">Clean &amp; Lines</span>
         <h2>Whitespace Remover</h2>
         <p>The Whitespace Remover deletes spaces and other blank characters.</p>
+        <span class="card-open">Open</span>
         <span class="card-nib" aria-hidden="true">✒</span>
       </a>
       <a class="tool-card reveal" href="./tools/extra-space-trimmer/index.html" data-category="clean" data-search="Extra Space Trimmer Trim extra spaces and tidy paragraphs without deleting your words. clean">
@@ -361,10 +398,11 @@
         <span class="card-bracket tr" aria-hidden="true"></span>
         <span class="card-bracket bl" aria-hidden="true"></span>
         <span class="card-bracket br" aria-hidden="true"></span>
-        <img class="card-pig" src="./assets/art/tools/extra-space-trimmer.webp" alt="" loading="lazy" decoding="async">
+        <span class="card-medallion"><img class="card-pig" src="./assets/art/tools/extra-space-trimmer.webp" alt="" loading="lazy" decoding="async"></span>
         <span class="badge">Clean &amp; Lines</span>
         <h2>Extra Space Trimmer</h2>
         <p>The Extra Space Trimmer turns messy gaps into clean single spaces.</p>
+        <span class="card-open">Open</span>
         <span class="card-nib" aria-hidden="true">✒</span>
       </a>
       <a class="tool-card reveal" href="./tools/empty-line-remover/index.html" data-category="clean" data-search="Empty Line Remover Remove empty or whitespace-only lines from a list or draft. clean">
@@ -372,10 +410,11 @@
         <span class="card-bracket tr" aria-hidden="true"></span>
         <span class="card-bracket bl" aria-hidden="true"></span>
         <span class="card-bracket br" aria-hidden="true"></span>
-        <img class="card-pig" src="./assets/art/tools/empty-line-remover.webp" alt="" loading="lazy" decoding="async">
+        <span class="card-medallion"><img class="card-pig" src="./assets/art/tools/empty-line-remover.webp" alt="" loading="lazy" decoding="async"></span>
         <span class="badge">Clean &amp; Lines</span>
         <h2>Empty Line Remover</h2>
         <p>The Empty Line Remover deletes blank lines so your list sits closer together.</p>
+        <span class="card-open">Open</span>
         <span class="card-nib" aria-hidden="true">✒</span>
       </a>
       <a class="tool-card reveal" href="./tools/duplicate-line-remover/index.html" data-category="clean" data-search="Duplicate Line Remover Remove repeated lines while keeping the first copy of each line. clean">
@@ -383,10 +422,11 @@
         <span class="card-bracket tr" aria-hidden="true"></span>
         <span class="card-bracket bl" aria-hidden="true"></span>
         <span class="card-bracket br" aria-hidden="true"></span>
-        <img class="card-pig" src="./assets/art/tools/duplicate-line-remover.webp" alt="" loading="lazy" decoding="async">
+        <span class="card-medallion"><img class="card-pig" src="./assets/art/tools/duplicate-line-remover.webp" alt="" loading="lazy" decoding="async"></span>
         <span class="badge">Clean &amp; Lines</span>
         <h2>Duplicate Line Remover</h2>
         <p>The Duplicate Line Remover keeps one copy of each line and drops extras.</p>
+        <span class="card-open">Open</span>
         <span class="card-nib" aria-hidden="true">✒</span>
       </a>
       <a class="tool-card reveal" href="./tools/line-sorter/index.html" data-category="clean" data-search="Line Sorter Sort lines alphabetically, by length, numerically, or shuffle them. clean">
@@ -394,10 +434,11 @@
         <span class="card-bracket tr" aria-hidden="true"></span>
         <span class="card-bracket bl" aria-hidden="true"></span>
         <span class="card-bracket br" aria-hidden="true"></span>
-        <img class="card-pig" src="./assets/art/tools/line-sorter.webp" alt="" loading="lazy" decoding="async">
+        <span class="card-medallion"><img class="card-pig" src="./assets/art/tools/line-sorter.webp" alt="" loading="lazy" decoding="async"></span>
         <span class="badge">Clean &amp; Lines</span>
         <h2>Line Sorter</h2>
         <p>The Line Sorter rearranges lines A to Z, by length, by number, or at random.</p>
+        <span class="card-open">Open</span>
         <span class="card-nib" aria-hidden="true">✒</span>
       </a>
       <a class="tool-card reveal" href="./tools/prefix-suffix/index.html" data-category="clean" data-search="Add Prefix/Suffix to Lines Add the same text to the start or end of every line. clean">
@@ -405,10 +446,11 @@
         <span class="card-bracket tr" aria-hidden="true"></span>
         <span class="card-bracket bl" aria-hidden="true"></span>
         <span class="card-bracket br" aria-hidden="true"></span>
-        <img class="card-pig" src="./assets/art/tools/prefix-suffix.webp" alt="" loading="lazy" decoding="async">
+        <span class="card-medallion"><img class="card-pig" src="./assets/art/tools/prefix-suffix.webp" alt="" loading="lazy" decoding="async"></span>
         <span class="badge">Clean &amp; Lines</span>
         <h2>Add Prefix/Suffix to Lines</h2>
         <p>This tool sticks a prefix or suffix onto every line, handy for lists and quotes.</p>
+        <span class="card-open">Open</span>
         <span class="card-nib" aria-hidden="true">✒</span>
       </a>
       <a class="tool-card reveal" href="./tools/add-line-numbers/index.html" data-category="clean" data-search="Add Line Numbers Number lines starting at any number, with optional zero padding. clean">
@@ -416,10 +458,11 @@
         <span class="card-bracket tr" aria-hidden="true"></span>
         <span class="card-bracket bl" aria-hidden="true"></span>
         <span class="card-bracket br" aria-hidden="true"></span>
-        <img class="card-pig" src="./assets/art/tools/add-line-numbers.webp" alt="" loading="lazy" decoding="async">
+        <span class="card-medallion"><img class="card-pig" src="./assets/art/tools/add-line-numbers.webp" alt="" loading="lazy" decoding="async"></span>
         <span class="badge">Clean &amp; Lines</span>
         <h2>Add Line Numbers</h2>
         <p>Add Line Numbers puts 1, 2, 3… in front of each line.</p>
+        <span class="card-open">Open</span>
         <span class="card-nib" aria-hidden="true">✒</span>
       </a>
       <a class="tool-card reveal" href="./tools/find-and-replace/index.html" data-category="clean" data-search="Find and Replace Find and replace plain text or regular expressions, with match counts. clean">
@@ -427,10 +470,11 @@
         <span class="card-bracket tr" aria-hidden="true"></span>
         <span class="card-bracket bl" aria-hidden="true"></span>
         <span class="card-bracket br" aria-hidden="true"></span>
-        <img class="card-pig" src="./assets/art/tools/find-and-replace.webp" alt="" loading="lazy" decoding="async">
+        <span class="card-medallion"><img class="card-pig" src="./assets/art/tools/find-and-replace.webp" alt="" loading="lazy" decoding="async"></span>
         <span class="badge">Clean &amp; Lines</span>
         <h2>Find and Replace</h2>
         <p>Find and Replace swaps matching words for new ones, including regex patterns.</p>
+        <span class="card-open">Open</span>
         <span class="card-nib" aria-hidden="true">✒</span>
       </a>
       <a class="tool-card reveal" href="./tools/regex-tester/index.html" data-category="clean" data-search="Regex Tester and Matcher Test a regular expression against sample text and list every match and group. clean">
@@ -438,10 +482,11 @@
         <span class="card-bracket tr" aria-hidden="true"></span>
         <span class="card-bracket bl" aria-hidden="true"></span>
         <span class="card-bracket br" aria-hidden="true"></span>
-        <img class="card-pig" src="./assets/art/tools/regex-tester.webp" alt="" loading="lazy" decoding="async">
+        <span class="card-medallion"><img class="card-pig" src="./assets/art/tools/regex-tester.webp" alt="" loading="lazy" decoding="async"></span>
         <span class="badge">Clean &amp; Lines</span>
         <h2>Regex Tester and Matcher</h2>
         <p>The Regex Tester checks a search pattern and shows every match it finds.</p>
+        <span class="card-open">Open</span>
         <span class="card-nib" aria-hidden="true">✒</span>
       </a>
       <a class="tool-card reveal" href="./tools/text-splitter/index.html" data-category="clean" data-search="Text Splitter Split text by a delimiter, character count, or line count. clean">
@@ -449,10 +494,11 @@
         <span class="card-bracket tr" aria-hidden="true"></span>
         <span class="card-bracket bl" aria-hidden="true"></span>
         <span class="card-bracket br" aria-hidden="true"></span>
-        <img class="card-pig" src="./assets/art/tools/text-splitter.webp" alt="" loading="lazy" decoding="async">
+        <span class="card-medallion"><img class="card-pig" src="./assets/art/tools/text-splitter.webp" alt="" loading="lazy" decoding="async"></span>
         <span class="badge">Clean &amp; Lines</span>
         <h2>Text Splitter</h2>
         <p>The Text Splitter chops text into pieces using a divider or a size.</p>
+        <span class="card-open">Open</span>
         <span class="card-nib" aria-hidden="true">✒</span>
       </a>
       <a class="tool-card reveal" href="./tools/text-joiner/index.html" data-category="clean" data-search="Text Joiner/Merger Join lines into one string with commas, spaces, or any separator. clean">
@@ -460,10 +506,11 @@
         <span class="card-bracket tr" aria-hidden="true"></span>
         <span class="card-bracket bl" aria-hidden="true"></span>
         <span class="card-bracket br" aria-hidden="true"></span>
-        <img class="card-pig" src="./assets/art/tools/text-joiner.webp" alt="" loading="lazy" decoding="async">
+        <span class="card-medallion"><img class="card-pig" src="./assets/art/tools/text-joiner.webp" alt="" loading="lazy" decoding="async"></span>
         <span class="badge">Clean &amp; Lines</span>
         <h2>Text Joiner/Merger</h2>
         <p>The Text Joiner glues lines together with the separator you pick.</p>
+        <span class="card-open">Open</span>
         <span class="card-nib" aria-hidden="true">✒</span>
       </a>
       <a class="tool-card reveal" href="./tools/column-to-comma/index.html" data-category="clean" data-search="Column-to-Comma Converter Turn a vertical list into a comma-separated line, with optional quotes. clean">
@@ -471,10 +518,11 @@
         <span class="card-bracket tr" aria-hidden="true"></span>
         <span class="card-bracket bl" aria-hidden="true"></span>
         <span class="card-bracket br" aria-hidden="true"></span>
-        <img class="card-pig" src="./assets/art/tools/column-to-comma.webp" alt="" loading="lazy" decoding="async">
+        <span class="card-medallion"><img class="card-pig" src="./assets/art/tools/column-to-comma.webp" alt="" loading="lazy" decoding="async"></span>
         <span class="badge">Clean &amp; Lines</span>
         <h2>Column-to-Comma Converter</h2>
         <p>Column-to-Comma turns a tall list into one comma-separated line.</p>
+        <span class="card-open">Open</span>
         <span class="card-nib" aria-hidden="true">✒</span>
       </a>
       <a class="tool-card reveal" href="./tools/smart-quotes/index.html" data-category="clean" data-search="Smart Quotes to Straight Quotes Replace curly quotes with straight quotes, with optional dash and ellipsis cleanup. clean">
@@ -482,10 +530,11 @@
         <span class="card-bracket tr" aria-hidden="true"></span>
         <span class="card-bracket bl" aria-hidden="true"></span>
         <span class="card-bracket br" aria-hidden="true"></span>
-        <img class="card-pig" src="./assets/art/tools/smart-quotes.webp" alt="" loading="lazy" decoding="async">
+        <span class="card-medallion"><img class="card-pig" src="./assets/art/tools/smart-quotes.webp" alt="" loading="lazy" decoding="async"></span>
         <span class="badge">Clean &amp; Lines</span>
         <h2>Smart Quotes to Straight Quotes</h2>
         <p>This tool turns curly “smart” quotes into plain straight quotes.</p>
+        <span class="card-open">Open</span>
         <span class="card-nib" aria-hidden="true">✒</span>
       </a>
       <a class="tool-card reveal" href="./tools/accent-remover/index.html" data-category="clean" data-search="Accent / Diacritic Remover Remove accents and convert special Latin letters such as ø and ß. clean">
@@ -493,10 +542,11 @@
         <span class="card-bracket tr" aria-hidden="true"></span>
         <span class="card-bracket bl" aria-hidden="true"></span>
         <span class="card-bracket br" aria-hidden="true"></span>
-        <img class="card-pig" src="./assets/art/tools/accent-remover.webp" alt="" loading="lazy" decoding="async">
+        <span class="card-medallion"><img class="card-pig" src="./assets/art/tools/accent-remover.webp" alt="" loading="lazy" decoding="async"></span>
         <span class="badge">Clean &amp; Lines</span>
         <h2>Accent / Diacritic Remover</h2>
         <p>The Accent Remover turns letters like é and ñ into plain e and n.</p>
+        <span class="card-open">Open</span>
         <span class="card-nib" aria-hidden="true">✒</span>
       </a>
       <a class="tool-card reveal" href="./tools/emoji-remover/index.html" data-category="clean" data-search="Emoji Remover Remove emoji, including joined sequences, from your text. clean">
@@ -504,16 +554,18 @@
         <span class="card-bracket tr" aria-hidden="true"></span>
         <span class="card-bracket bl" aria-hidden="true"></span>
         <span class="card-bracket br" aria-hidden="true"></span>
-        <img class="card-pig" src="./assets/art/tools/emoji-remover.webp" alt="" loading="lazy" decoding="async">
+        <span class="card-medallion"><img class="card-pig" src="./assets/art/tools/emoji-remover.webp" alt="" loading="lazy" decoding="async"></span>
         <span class="badge">Clean &amp; Lines</span>
         <h2>Emoji Remover</h2>
         <p>The Emoji Remover deletes emoji and leaves the surrounding words.</p>
+        <span class="card-open">Open</span>
         <span class="card-nib" aria-hidden="true">✒</span>
       </a></div>
     </section><section class="folio-chapter reveal" data-category="extract">
       <header class="folio-head ink-divider">
         <img src="./assets/art/pig-detective.webp" alt="Calligraphic pig for Find &amp; Extract">
-        <div><h2>Find &amp; Extract</h2><p>Pull emails, links, numbers, and emoji.</p></div>
+        <div><h2>Find &amp; Extract</h2><svg class="chapter-rule" viewBox="0 0 280 18" aria-hidden="true"><path d="M4 10c28-8 46 8 74-1 26-8 42 7 70-1 24-7 42 8 68-1 18-6 36 5 56 1" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg><p>Pull emails, links, numbers, and emoji.</p></div>
+        <span class="chapter-count" aria-label="6 tools">6</span>
       </header>
       <div class="catalog">
       <a class="tool-card reveal" href="./tools/emoji-extractor/index.html" data-category="extract" data-search="Emoji Extractor Extract emoji from text and count how often each one appears. extract">
@@ -521,10 +573,11 @@
         <span class="card-bracket tr" aria-hidden="true"></span>
         <span class="card-bracket bl" aria-hidden="true"></span>
         <span class="card-bracket br" aria-hidden="true"></span>
-        <img class="card-pig" src="./assets/art/tools/emoji-extractor.webp" alt="" loading="lazy" decoding="async">
+        <span class="card-medallion"><img class="card-pig" src="./assets/art/tools/emoji-extractor.webp" alt="" loading="lazy" decoding="async"></span>
         <span class="badge">Find &amp; Extract</span>
         <h2>Emoji Extractor</h2>
         <p>The Emoji Extractor pulls every emoji out of your text and lists them.</p>
+        <span class="card-open">Open</span>
         <span class="card-nib" aria-hidden="true">✒</span>
       </a>
       <a class="tool-card reveal" href="./tools/email-extractor/index.html" data-category="extract" data-search="Email Extractor Extract email addresses from pasted text. extract">
@@ -532,10 +585,11 @@
         <span class="card-bracket tr" aria-hidden="true"></span>
         <span class="card-bracket bl" aria-hidden="true"></span>
         <span class="card-bracket br" aria-hidden="true"></span>
-        <img class="card-pig" src="./assets/art/tools/email-extractor.webp" alt="" loading="lazy" decoding="async">
+        <span class="card-medallion"><img class="card-pig" src="./assets/art/tools/email-extractor.webp" alt="" loading="lazy" decoding="async"></span>
         <span class="badge">Find &amp; Extract</span>
         <h2>Email Extractor</h2>
         <p>The Email Extractor finds email addresses hiding in a paragraph or list.</p>
+        <span class="card-open">Open</span>
         <span class="card-nib" aria-hidden="true">✒</span>
       </a>
       <a class="tool-card reveal" href="./tools/url-extractor/index.html" data-category="extract" data-search="URL / Link Extractor Extract http, https, and www links from text. extract">
@@ -543,10 +597,11 @@
         <span class="card-bracket tr" aria-hidden="true"></span>
         <span class="card-bracket bl" aria-hidden="true"></span>
         <span class="card-bracket br" aria-hidden="true"></span>
-        <img class="card-pig" src="./assets/art/tools/url-extractor.webp" alt="" loading="lazy" decoding="async">
+        <span class="card-medallion"><img class="card-pig" src="./assets/art/tools/url-extractor.webp" alt="" loading="lazy" decoding="async"></span>
         <span class="badge">Find &amp; Extract</span>
         <h2>URL / Link Extractor</h2>
         <p>The URL Extractor finds web links in your text and lists them.</p>
+        <span class="card-open">Open</span>
         <span class="card-nib" aria-hidden="true">✒</span>
       </a>
       <a class="tool-card reveal" href="./tools/phone-extractor/index.html" data-category="extract" data-search="Phone Number Extractor Extract likely phone numbers from text. extract">
@@ -554,10 +609,11 @@
         <span class="card-bracket tr" aria-hidden="true"></span>
         <span class="card-bracket bl" aria-hidden="true"></span>
         <span class="card-bracket br" aria-hidden="true"></span>
-        <img class="card-pig" src="./assets/art/tools/phone-extractor.webp" alt="" loading="lazy" decoding="async">
+        <span class="card-medallion"><img class="card-pig" src="./assets/art/tools/phone-extractor.webp" alt="" loading="lazy" decoding="async"></span>
         <span class="badge">Find &amp; Extract</span>
         <h2>Phone Number Extractor</h2>
         <p>The Phone Number Extractor finds telephone-like numbers in your text.</p>
+        <span class="card-open">Open</span>
         <span class="card-nib" aria-hidden="true">✒</span>
       </a>
       <a class="tool-card reveal" href="./tools/ip-extractor/index.html" data-category="extract" data-search="IP Address Extractor Extract valid IPv4 and IPv6 addresses from logs or notes. extract">
@@ -565,10 +621,11 @@
         <span class="card-bracket tr" aria-hidden="true"></span>
         <span class="card-bracket bl" aria-hidden="true"></span>
         <span class="card-bracket br" aria-hidden="true"></span>
-        <img class="card-pig" src="./assets/art/tools/ip-extractor.webp" alt="" loading="lazy" decoding="async">
+        <span class="card-medallion"><img class="card-pig" src="./assets/art/tools/ip-extractor.webp" alt="" loading="lazy" decoding="async"></span>
         <span class="badge">Find &amp; Extract</span>
         <h2>IP Address Extractor</h2>
         <p>The IP Extractor finds IPv4 and IPv6 addresses in logs and notes.</p>
+        <span class="card-open">Open</span>
         <span class="card-nib" aria-hidden="true">✒</span>
       </a>
       <a class="tool-card reveal" href="./tools/number-extractor/index.html" data-category="extract" data-search="Number Extractor Extract numbers and show sum, min, max, and average. extract">
@@ -576,16 +633,18 @@
         <span class="card-bracket tr" aria-hidden="true"></span>
         <span class="card-bracket bl" aria-hidden="true"></span>
         <span class="card-bracket br" aria-hidden="true"></span>
-        <img class="card-pig" src="./assets/art/tools/number-extractor.webp" alt="" loading="lazy" decoding="async">
+        <span class="card-medallion"><img class="card-pig" src="./assets/art/tools/number-extractor.webp" alt="" loading="lazy" decoding="async"></span>
         <span class="badge">Find &amp; Extract</span>
         <h2>Number Extractor</h2>
         <p>The Number Extractor pulls numbers from text and adds simple stats.</p>
+        <span class="card-open">Open</span>
         <span class="card-nib" aria-hidden="true">✒</span>
       </a></div>
     </section><section class="folio-chapter reveal" data-category="convert">
       <header class="folio-head ink-divider">
         <img src="./assets/art/pig-convert.webp" alt="Calligraphic pig for Convert &amp; Encode">
-        <div><h2>Convert &amp; Encode</h2><p>CSV, JSON, Base64, Morse, hashes, and more.</p></div>
+        <div><h2>Convert &amp; Encode</h2><svg class="chapter-rule" viewBox="0 0 280 18" aria-hidden="true"><path d="M4 10c28-8 46 8 74-1 26-8 42 7 70-1 24-7 42 8 68-1 18-6 36 5 56 1" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg><p>CSV, JSON, Base64, Morse, hashes, and more.</p></div>
+        <span class="chapter-count" aria-label="10 tools">10</span>
       </header>
       <div class="catalog">
       <a class="tool-card reveal" href="./tools/csv-to-json/index.html" data-category="convert" data-search="CSV to JSON Converter Convert CSV to JSON with quoted fields, escaped quotes, and newlines inside cells. convert">
@@ -593,10 +652,11 @@
         <span class="card-bracket tr" aria-hidden="true"></span>
         <span class="card-bracket bl" aria-hidden="true"></span>
         <span class="card-bracket br" aria-hidden="true"></span>
-        <img class="card-pig" src="./assets/art/tools/csv-to-json.webp" alt="" loading="lazy" decoding="async">
+        <span class="card-medallion"><img class="card-pig" src="./assets/art/tools/csv-to-json.webp" alt="" loading="lazy" decoding="async"></span>
         <span class="badge">Convert &amp; Encode</span>
         <h2>CSV to JSON Converter</h2>
         <p>CSV to JSON turns spreadsheet rows into JSON objects your apps can read.</p>
+        <span class="card-open">Open</span>
         <span class="card-nib" aria-hidden="true">✒</span>
       </a>
       <a class="tool-card reveal" href="./tools/json-to-csv/index.html" data-category="convert" data-search="JSON to CSV Converter Convert a JSON array of objects into CSV with a header row. convert">
@@ -604,10 +664,11 @@
         <span class="card-bracket tr" aria-hidden="true"></span>
         <span class="card-bracket bl" aria-hidden="true"></span>
         <span class="card-bracket br" aria-hidden="true"></span>
-        <img class="card-pig" src="./assets/art/tools/json-to-csv.webp" alt="" loading="lazy" decoding="async">
+        <span class="card-medallion"><img class="card-pig" src="./assets/art/tools/json-to-csv.webp" alt="" loading="lazy" decoding="async"></span>
         <span class="badge">Convert &amp; Encode</span>
         <h2>JSON to CSV Converter</h2>
         <p>JSON to CSV turns a list of JSON objects into spreadsheet rows.</p>
+        <span class="card-open">Open</span>
         <span class="card-nib" aria-hidden="true">✒</span>
       </a>
       <a class="tool-card reveal" href="./tools/xml-to-json/index.html" data-category="convert" data-search="XML to JSON Converter Convert XML into JSON, keeping attributes and nested elements. convert">
@@ -615,10 +676,11 @@
         <span class="card-bracket tr" aria-hidden="true"></span>
         <span class="card-bracket bl" aria-hidden="true"></span>
         <span class="card-bracket br" aria-hidden="true"></span>
-        <img class="card-pig" src="./assets/art/tools/xml-to-json.webp" alt="" loading="lazy" decoding="async">
+        <span class="card-medallion"><img class="card-pig" src="./assets/art/tools/xml-to-json.webp" alt="" loading="lazy" decoding="async"></span>
         <span class="badge">Convert &amp; Encode</span>
         <h2>XML to JSON Converter</h2>
         <p>XML to JSON rewrites tagged XML into JSON that is easier to inspect.</p>
+        <span class="card-open">Open</span>
         <span class="card-nib" aria-hidden="true">✒</span>
       </a>
       <a class="tool-card reveal" href="./tools/html-entities/index.html" data-category="convert" data-search="HTML Entity Encoder/Decoder Encode or decode HTML entities such as &amp;amp; and &amp;#169;. convert">
@@ -626,10 +688,11 @@
         <span class="card-bracket tr" aria-hidden="true"></span>
         <span class="card-bracket bl" aria-hidden="true"></span>
         <span class="card-bracket br" aria-hidden="true"></span>
-        <img class="card-pig" src="./assets/art/tools/html-entities.webp" alt="" loading="lazy" decoding="async">
+        <span class="card-medallion"><img class="card-pig" src="./assets/art/tools/html-entities.webp" alt="" loading="lazy" decoding="async"></span>
         <span class="badge">Convert &amp; Encode</span>
         <h2>HTML Entity Encoder/Decoder</h2>
         <p>This tool turns special characters into HTML entities, or back into normal text.</p>
+        <span class="card-open">Open</span>
         <span class="card-nib" aria-hidden="true">✒</span>
       </a>
       <a class="tool-card reveal" href="./tools/url-encoder/index.html" data-category="convert" data-search="URL Encoder/Decoder Encode or decode URL text, including UTF-8 characters. convert">
@@ -637,10 +700,11 @@
         <span class="card-bracket tr" aria-hidden="true"></span>
         <span class="card-bracket bl" aria-hidden="true"></span>
         <span class="card-bracket br" aria-hidden="true"></span>
-        <img class="card-pig" src="./assets/art/tools/url-encoder.webp" alt="" loading="lazy" decoding="async">
+        <span class="card-medallion"><img class="card-pig" src="./assets/art/tools/url-encoder.webp" alt="" loading="lazy" decoding="async"></span>
         <span class="badge">Convert &amp; Encode</span>
         <h2>URL Encoder/Decoder</h2>
         <p>The URL Encoder turns spaces and symbols into safe percent codes, or reverses them.</p>
+        <span class="card-open">Open</span>
         <span class="card-nib" aria-hidden="true">✒</span>
       </a>
       <a class="tool-card reveal" href="./tools/base64/index.html" data-category="convert" data-search="Base64 Encoder/Decoder Encode or decode Base64 with full UTF-8 support. convert">
@@ -648,10 +712,11 @@
         <span class="card-bracket tr" aria-hidden="true"></span>
         <span class="card-bracket bl" aria-hidden="true"></span>
         <span class="card-bracket br" aria-hidden="true"></span>
-        <img class="card-pig" src="./assets/art/tools/base64.webp" alt="" loading="lazy" decoding="async">
+        <span class="card-medallion"><img class="card-pig" src="./assets/art/tools/base64.webp" alt="" loading="lazy" decoding="async"></span>
         <span class="badge">Convert &amp; Encode</span>
         <h2>Base64 Encoder/Decoder</h2>
         <p>Base64 turns text into a compact ASCII form, or turns it back into readable text.</p>
+        <span class="card-open">Open</span>
         <span class="card-nib" aria-hidden="true">✒</span>
       </a>
       <a class="tool-card reveal" href="./tools/ascii-converter/index.html" data-category="convert" data-search="ASCII/Binary/Hex/Octal Converter Convert text to binary, hex, octal, or decimal codes, and back again. convert">
@@ -659,10 +724,11 @@
         <span class="card-bracket tr" aria-hidden="true"></span>
         <span class="card-bracket bl" aria-hidden="true"></span>
         <span class="card-bracket br" aria-hidden="true"></span>
-        <img class="card-pig" src="./assets/art/tools/ascii-converter.webp" alt="" loading="lazy" decoding="async">
+        <span class="card-medallion"><img class="card-pig" src="./assets/art/tools/ascii-converter.webp" alt="" loading="lazy" decoding="async"></span>
         <span class="badge">Convert &amp; Encode</span>
         <h2>ASCII/Binary/Hex/Octal Converter</h2>
         <p>This converter shows the number codes behind each character.</p>
+        <span class="card-open">Open</span>
         <span class="card-nib" aria-hidden="true">✒</span>
       </a>
       <a class="tool-card reveal" href="./tools/morse-code/index.html" data-category="convert" data-search="Morse Code Translator Translate text to Morse code and back, with optional beep playback. convert">
@@ -670,10 +736,11 @@
         <span class="card-bracket tr" aria-hidden="true"></span>
         <span class="card-bracket bl" aria-hidden="true"></span>
         <span class="card-bracket br" aria-hidden="true"></span>
-        <img class="card-pig" src="./assets/art/tools/morse-code.webp" alt="" loading="lazy" decoding="async">
+        <span class="card-medallion"><img class="card-pig" src="./assets/art/tools/morse-code.webp" alt="" loading="lazy" decoding="async"></span>
         <span class="badge">Convert &amp; Encode</span>
         <h2>Morse Code Translator</h2>
         <p>The Morse Translator turns letters into dots and dashes, and can beep them aloud.</p>
+        <span class="card-open">Open</span>
         <span class="card-nib" aria-hidden="true">✒</span>
       </a>
       <a class="tool-card reveal" href="./tools/rot13-caesar/index.html" data-category="convert" data-search="ROT13 / Caesar Cipher Shift letters with ROT13 or any Caesar cipher amount. convert">
@@ -681,10 +748,11 @@
         <span class="card-bracket tr" aria-hidden="true"></span>
         <span class="card-bracket bl" aria-hidden="true"></span>
         <span class="card-bracket br" aria-hidden="true"></span>
-        <img class="card-pig" src="./assets/art/tools/rot13-caesar.webp" alt="" loading="lazy" decoding="async">
+        <span class="card-medallion"><img class="card-pig" src="./assets/art/tools/rot13-caesar.webp" alt="" loading="lazy" decoding="async"></span>
         <span class="badge">Convert &amp; Encode</span>
         <h2>ROT13 / Caesar Cipher</h2>
         <p>ROT13 and Caesar ciphers slide each letter forward or backward in the alphabet.</p>
+        <span class="card-open">Open</span>
         <span class="card-nib" aria-hidden="true">✒</span>
       </a>
       <a class="tool-card reveal" href="./tools/hash-generator/index.html" data-category="convert" data-search="MD5 / SHA-1 / SHA-256 Hash Generator Make MD5, SHA-1, and SHA-256 fingerprints of text, with a local fallback for non-HTTPS previews. convert">
@@ -692,16 +760,18 @@
         <span class="card-bracket tr" aria-hidden="true"></span>
         <span class="card-bracket bl" aria-hidden="true"></span>
         <span class="card-bracket br" aria-hidden="true"></span>
-        <img class="card-pig" src="./assets/art/tools/hash-generator.webp" alt="" loading="lazy" decoding="async">
+        <span class="card-medallion"><img class="card-pig" src="./assets/art/tools/hash-generator.webp" alt="" loading="lazy" decoding="async"></span>
         <span class="badge">Convert &amp; Encode</span>
         <h2>MD5 / SHA-1 / SHA-256 Hash Generator</h2>
         <p>The Hash Generator makes a fingerprint of your text using MD5, SHA-1, or SHA-256.</p>
+        <span class="card-open">Open</span>
         <span class="card-nib" aria-hidden="true">✒</span>
       </a></div>
     </section><section class="folio-chapter reveal" data-category="format">
       <header class="folio-head ink-divider">
         <img src="./assets/art/pig-format.webp" alt="Calligraphic pig for Format &amp; Markup">
-        <div><h2>Format &amp; Markup</h2><p>Pretty JSON, SQL, XML, Markdown, and code.</p></div>
+        <div><h2>Format &amp; Markup</h2><svg class="chapter-rule" viewBox="0 0 280 18" aria-hidden="true"><path d="M4 10c28-8 46 8 74-1 26-8 42 7 70-1 24-7 42 8 68-1 18-6 36 5 56 1" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg><p>Pretty JSON, SQL, XML, Markdown, and code.</p></div>
+        <span class="chapter-count" aria-label="8 tools">8</span>
       </header>
       <div class="catalog">
       <a class="tool-card reveal" href="./tools/diff-checker/index.html" data-category="format" data-search="Diff Checker Compare two texts with a Myers diff at line, word, or character level. format">
@@ -709,10 +779,11 @@
         <span class="card-bracket tr" aria-hidden="true"></span>
         <span class="card-bracket bl" aria-hidden="true"></span>
         <span class="card-bracket br" aria-hidden="true"></span>
-        <img class="card-pig" src="./assets/art/tools/diff-checker.webp" alt="" loading="lazy" decoding="async">
+        <span class="card-medallion"><img class="card-pig" src="./assets/art/tools/diff-checker.webp" alt="" loading="lazy" decoding="async"></span>
         <span class="badge">Format &amp; Markup</span>
         <h2>Diff Checker</h2>
         <p>The Diff Checker highlights what changed between two pieces of text.</p>
+        <span class="card-open">Open</span>
         <span class="card-nib" aria-hidden="true">✒</span>
       </a>
       <a class="tool-card reveal" href="./tools/html-tag-stripper/index.html" data-category="format" data-search="HTML Tag Stripper Remove HTML tags and keep readable text, with optional line breaks. format">
@@ -720,10 +791,11 @@
         <span class="card-bracket tr" aria-hidden="true"></span>
         <span class="card-bracket bl" aria-hidden="true"></span>
         <span class="card-bracket br" aria-hidden="true"></span>
-        <img class="card-pig" src="./assets/art/tools/html-tag-stripper.webp" alt="" loading="lazy" decoding="async">
+        <span class="card-medallion"><img class="card-pig" src="./assets/art/tools/html-tag-stripper.webp" alt="" loading="lazy" decoding="async"></span>
         <span class="badge">Format &amp; Markup</span>
         <h2>HTML Tag Stripper</h2>
         <p>The HTML Tag Stripper peels away tags and leaves the words behind.</p>
+        <span class="card-open">Open</span>
         <span class="card-nib" aria-hidden="true">✒</span>
       </a>
       <a class="tool-card reveal" href="./tools/markdown-to-html/index.html" data-category="format" data-search="Markdown to HTML Converter Convert Markdown to HTML and preview a sanitized result. format">
@@ -731,10 +803,11 @@
         <span class="card-bracket tr" aria-hidden="true"></span>
         <span class="card-bracket bl" aria-hidden="true"></span>
         <span class="card-bracket br" aria-hidden="true"></span>
-        <img class="card-pig" src="./assets/art/tools/markdown-to-html.webp" alt="" loading="lazy" decoding="async">
+        <span class="card-medallion"><img class="card-pig" src="./assets/art/tools/markdown-to-html.webp" alt="" loading="lazy" decoding="async"></span>
         <span class="badge">Format &amp; Markup</span>
         <h2>Markdown to HTML Converter</h2>
         <p>Markdown to HTML turns headings, lists, and links into web page markup.</p>
+        <span class="card-open">Open</span>
         <span class="card-nib" aria-hidden="true">✒</span>
       </a>
       <a class="tool-card reveal" href="./tools/html-to-markdown/index.html" data-category="format" data-search="HTML to Markdown Converter Convert HTML into Markdown using the browser DOM parser. format">
@@ -742,10 +815,11 @@
         <span class="card-bracket tr" aria-hidden="true"></span>
         <span class="card-bracket bl" aria-hidden="true"></span>
         <span class="card-bracket br" aria-hidden="true"></span>
-        <img class="card-pig" src="./assets/art/tools/html-to-markdown.webp" alt="" loading="lazy" decoding="async">
+        <span class="card-medallion"><img class="card-pig" src="./assets/art/tools/html-to-markdown.webp" alt="" loading="lazy" decoding="async"></span>
         <span class="badge">Format &amp; Markup</span>
         <h2>HTML to Markdown Converter</h2>
         <p>HTML to Markdown rewrites web markup into simpler Markdown notes.</p>
+        <span class="card-open">Open</span>
         <span class="card-nib" aria-hidden="true">✒</span>
       </a>
       <a class="tool-card reveal" href="./tools/json-formatter/index.html" data-category="format" data-search="JSON Formatter / Validator Validate JSON, pretty-print it, minify it, and optionally sort keys. format">
@@ -753,10 +827,11 @@
         <span class="card-bracket tr" aria-hidden="true"></span>
         <span class="card-bracket bl" aria-hidden="true"></span>
         <span class="card-bracket br" aria-hidden="true"></span>
-        <img class="card-pig" src="./assets/art/tools/json-formatter.webp" alt="" loading="lazy" decoding="async">
+        <span class="card-medallion"><img class="card-pig" src="./assets/art/tools/json-formatter.webp" alt="" loading="lazy" decoding="async"></span>
         <span class="badge">Format &amp; Markup</span>
         <h2>JSON Formatter / Validator</h2>
         <p>The JSON Formatter checks JSON and reprints it with neat indentation.</p>
+        <span class="card-open">Open</span>
         <span class="card-nib" aria-hidden="true">✒</span>
       </a>
       <a class="tool-card reveal" href="./tools/sql-formatter/index.html" data-category="format" data-search="SQL Formatter Format or minify SQL with a tokenizer that keeps strings and comments safe. format">
@@ -764,10 +839,11 @@
         <span class="card-bracket tr" aria-hidden="true"></span>
         <span class="card-bracket bl" aria-hidden="true"></span>
         <span class="card-bracket br" aria-hidden="true"></span>
-        <img class="card-pig" src="./assets/art/tools/sql-formatter.webp" alt="" loading="lazy" decoding="async">
+        <span class="card-medallion"><img class="card-pig" src="./assets/art/tools/sql-formatter.webp" alt="" loading="lazy" decoding="async"></span>
         <span class="badge">Format &amp; Markup</span>
         <h2>SQL Formatter</h2>
         <p>The SQL Formatter reprints queries with clearer line breaks and keyword casing.</p>
+        <span class="card-open">Open</span>
         <span class="card-nib" aria-hidden="true">✒</span>
       </a>
       <a class="tool-card reveal" href="./tools/xml-formatter/index.html" data-category="format" data-search="XML Formatter Pretty-print, minify, and validate XML documents. format">
@@ -775,10 +851,11 @@
         <span class="card-bracket tr" aria-hidden="true"></span>
         <span class="card-bracket bl" aria-hidden="true"></span>
         <span class="card-bracket br" aria-hidden="true"></span>
-        <img class="card-pig" src="./assets/art/tools/xml-formatter.webp" alt="" loading="lazy" decoding="async">
+        <span class="card-medallion"><img class="card-pig" src="./assets/art/tools/xml-formatter.webp" alt="" loading="lazy" decoding="async"></span>
         <span class="badge">Format &amp; Markup</span>
         <h2>XML Formatter</h2>
         <p>The XML Formatter checks XML and reprints it with tidy indentation.</p>
+        <span class="card-open">Open</span>
         <span class="card-nib" aria-hidden="true">✒</span>
       </a>
       <a class="tool-card reveal" href="./tools/css-js-minifier/index.html" data-category="format" data-search="CSS / JS Minifier and Beautifier Minify or beautify CSS and JavaScript while preserving strings, comments, and regex literals. format">
@@ -786,16 +863,18 @@
         <span class="card-bracket tr" aria-hidden="true"></span>
         <span class="card-bracket bl" aria-hidden="true"></span>
         <span class="card-bracket br" aria-hidden="true"></span>
-        <img class="card-pig" src="./assets/art/tools/css-js-minifier.webp" alt="" loading="lazy" decoding="async">
+        <span class="card-medallion"><img class="card-pig" src="./assets/art/tools/css-js-minifier.webp" alt="" loading="lazy" decoding="async"></span>
         <span class="badge">Format &amp; Markup</span>
         <h2>CSS / JS Minifier and Beautifier</h2>
         <p>This tool squeezes CSS or JavaScript, or reprints it with readable spacing.</p>
+        <span class="card-open">Open</span>
         <span class="card-nib" aria-hidden="true">✒</span>
       </a></div>
     </section><section class="folio-chapter reveal" data-category="generate">
       <header class="folio-head ink-divider">
         <img src="./assets/art/pig-machine.webp" alt="Calligraphic pig for Make &amp; Speak">
-        <div><h2>Make &amp; Speak</h2><p>Dummy text, passwords, UUIDs, and speech.</p></div>
+        <div><h2>Make &amp; Speak</h2><svg class="chapter-rule" viewBox="0 0 280 18" aria-hidden="true"><path d="M4 10c28-8 46 8 74-1 26-8 42 7 70-1 24-7 42 8 68-1 18-6 36 5 56 1" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg><p>Dummy text, passwords, UUIDs, and speech.</p></div>
+        <span class="chapter-count" aria-label="5 tools">5</span>
       </header>
       <div class="catalog">
       <a class="tool-card reveal" href="./tools/lorem-ipsum/index.html" data-category="generate" data-search="Lorem Ipsum / Dummy Text Generator Generate classic Lorem Ipsum or playful Pig Pen Barn Ipsum dummy text. generate">
@@ -803,10 +882,11 @@
         <span class="card-bracket tr" aria-hidden="true"></span>
         <span class="card-bracket bl" aria-hidden="true"></span>
         <span class="card-bracket br" aria-hidden="true"></span>
-        <img class="card-pig" src="./assets/art/tools/lorem-ipsum.webp" alt="" loading="lazy" decoding="async">
+        <span class="card-medallion"><img class="card-pig" src="./assets/art/tools/lorem-ipsum.webp" alt="" loading="lazy" decoding="async"></span>
         <span class="badge">Make &amp; Speak</span>
         <h2>Lorem Ipsum / Dummy Text Generator</h2>
         <p>The Dummy Text Generator fills a page with placeholder sentences for layouts.</p>
+        <span class="card-open">Open</span>
         <span class="card-nib" aria-hidden="true">✒</span>
       </a>
       <a class="tool-card reveal" href="./tools/password-generator/index.html" data-category="generate" data-search="Random String / Password Generator Generate random passwords and strings with crypto.getRandomValues. generate">
@@ -814,10 +894,11 @@
         <span class="card-bracket tr" aria-hidden="true"></span>
         <span class="card-bracket bl" aria-hidden="true"></span>
         <span class="card-bracket br" aria-hidden="true"></span>
-        <img class="card-pig" src="./assets/art/tools/password-generator.webp" alt="" loading="lazy" decoding="async">
+        <span class="card-medallion"><img class="card-pig" src="./assets/art/tools/password-generator.webp" alt="" loading="lazy" decoding="async"></span>
         <span class="badge">Make &amp; Speak</span>
         <h2>Random String / Password Generator</h2>
         <p>The Password Generator makes random strings using your browser’s secure random numbers.</p>
+        <span class="card-open">Open</span>
         <span class="card-nib" aria-hidden="true">✒</span>
       </a>
       <a class="tool-card reveal" href="./tools/uuid-generator/index.html" data-category="generate" data-search="UUID / GUID Generator Generate UUID v4 identifiers one at a time or in batches. generate">
@@ -825,10 +906,11 @@
         <span class="card-bracket tr" aria-hidden="true"></span>
         <span class="card-bracket bl" aria-hidden="true"></span>
         <span class="card-bracket br" aria-hidden="true"></span>
-        <img class="card-pig" src="./assets/art/tools/uuid-generator.webp" alt="" loading="lazy" decoding="async">
+        <span class="card-medallion"><img class="card-pig" src="./assets/art/tools/uuid-generator.webp" alt="" loading="lazy" decoding="async"></span>
         <span class="badge">Make &amp; Speak</span>
         <h2>UUID / GUID Generator</h2>
         <p>The UUID Generator makes unique ID codes you can paste into apps and lists.</p>
+        <span class="card-open">Open</span>
         <span class="card-nib" aria-hidden="true">✒</span>
       </a>
       <a class="tool-card reveal" href="./tools/text-to-speech/index.html" data-category="generate" data-search="Text-to-Speech Read text aloud with the browser Web Speech API, with a clear fallback if speech is missing. generate">
@@ -836,10 +918,11 @@
         <span class="card-bracket tr" aria-hidden="true"></span>
         <span class="card-bracket bl" aria-hidden="true"></span>
         <span class="card-bracket br" aria-hidden="true"></span>
-        <img class="card-pig" src="./assets/art/tools/text-to-speech.webp" alt="" loading="lazy" decoding="async">
+        <span class="card-medallion"><img class="card-pig" src="./assets/art/tools/text-to-speech.webp" alt="" loading="lazy" decoding="async"></span>
         <span class="badge">Make &amp; Speak</span>
         <h2>Text-to-Speech</h2>
         <p>Text-to-Speech reads your words aloud using voices already on your device.</p>
+        <span class="card-open">Open</span>
         <span class="card-nib" aria-hidden="true">✒</span>
       </a>
       <a class="tool-card reveal" href="./tools/speech-to-text/index.html" data-category="generate" data-search="Speech-to-Text Dictation Dictate into the page with the browser Speech Recognition API, with a fallback message when unsupported. generate">
@@ -847,16 +930,18 @@
         <span class="card-bracket tr" aria-hidden="true"></span>
         <span class="card-bracket bl" aria-hidden="true"></span>
         <span class="card-bracket br" aria-hidden="true"></span>
-        <img class="card-pig" src="./assets/art/tools/speech-to-text.webp" alt="" loading="lazy" decoding="async">
+        <span class="card-medallion"><img class="card-pig" src="./assets/art/tools/speech-to-text.webp" alt="" loading="lazy" decoding="async"></span>
         <span class="badge">Make &amp; Speak</span>
         <h2>Speech-to-Text Dictation</h2>
         <p>Speech-to-Text listens through your microphone and types what you say, if your browser supports it.</p>
+        <span class="card-open">Open</span>
         <span class="card-nib" aria-hidden="true">✒</span>
       </a></div>
     </section><section class="folio-chapter reveal" data-category="power">
       <header class="folio-head ink-divider">
         <img src="./assets/art/pig-power.webp" alt="Calligraphic pig for Power Ink Tools">
-        <div><h2>Power Ink Tools</h2><p>Pipelines, batches, diffs, schemas, and redaction.</p></div>
+        <div><h2>Power Ink Tools</h2><svg class="chapter-rule" viewBox="0 0 280 18" aria-hidden="true"><path d="M4 10c28-8 46 8 74-1 26-8 42 7 70-1 24-7 42 8 68-1 18-6 36 5 56 1" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg><p>Pipelines, batches, diffs, schemas, and redaction.</p></div>
+        <span class="chapter-count" aria-label="7 tools">7</span>
       </header>
       <div class="catalog">
       <a class="tool-card reveal" href="./tools/unformatter/index.html" data-category="power" data-search="Deterministic Un-Formatter Detect and strip zero-width characters, bidi marks, tag characters, variation selectors, and common homoglyphs. power">
@@ -864,10 +949,11 @@
         <span class="card-bracket tr" aria-hidden="true"></span>
         <span class="card-bracket bl" aria-hidden="true"></span>
         <span class="card-bracket br" aria-hidden="true"></span>
-        <img class="card-pig" src="./assets/art/tools/unformatter.webp" alt="" loading="lazy" decoding="async">
+        <span class="card-medallion"><img class="card-pig" src="./assets/art/tools/unformatter.webp" alt="" loading="lazy" decoding="async"></span>
         <span class="badge">Power Ink Tools</span>
         <h2>Deterministic Un-Formatter</h2>
         <p>The Un-Formatter finds invisible characters and look-alike letters, then cleans them out.</p>
+        <span class="card-open">Open</span>
         <span class="card-nib" aria-hidden="true">✒</span>
       </a>
       <a class="tool-card reveal" href="./tools/batch-processor/index.html" data-category="power" data-search="Multi-File Batch Text Processor Drop many local text files, run a saved chain of cleanup rules, preview diffs, and download a ZIP. power">
@@ -875,10 +961,11 @@
         <span class="card-bracket tr" aria-hidden="true"></span>
         <span class="card-bracket bl" aria-hidden="true"></span>
         <span class="card-bracket br" aria-hidden="true"></span>
-        <img class="card-pig" src="./assets/art/tools/batch-processor.webp" alt="" loading="lazy" decoding="async">
+        <span class="card-medallion"><img class="card-pig" src="./assets/art/tools/batch-processor.webp" alt="" loading="lazy" decoding="async"></span>
         <span class="badge">Power Ink Tools</span>
         <h2>Multi-File Batch Text Processor</h2>
         <p>The Batch Processor applies the same cleanup steps to many files on your computer and packs the results into a ZIP.</p>
+        <span class="card-open">Open</span>
         <span class="card-nib" aria-hidden="true">✒</span>
       </a>
       <a class="tool-card reveal" href="./tools/pipeline-builder/index.html" data-category="power" data-search="Visual Pipeline Builder Drag text-processing steps into a pipeline, inspect each node, and save or load JSON recipes. power">
@@ -886,10 +973,11 @@
         <span class="card-bracket tr" aria-hidden="true"></span>
         <span class="card-bracket bl" aria-hidden="true"></span>
         <span class="card-bracket br" aria-hidden="true"></span>
-        <img class="card-pig" src="./assets/art/tools/pipeline-builder.webp" alt="" loading="lazy" decoding="async">
+        <span class="card-medallion"><img class="card-pig" src="./assets/art/tools/pipeline-builder.webp" alt="" loading="lazy" decoding="async"></span>
         <span class="badge">Power Ink Tools</span>
         <h2>Visual Pipeline Builder</h2>
         <p>The Pipeline Builder lets you chain steps like trim, replace, and JSON pretty-print, and peek at every stage.</p>
+        <span class="card-open">Open</span>
         <span class="card-nib" aria-hidden="true">✒</span>
       </a>
       <a class="tool-card reveal" href="./tools/schema-inferencer/index.html" data-category="power" data-search="Structural Schema Inferencer Infer fields and types from JSONL, key=value logs, CSV, or Apache/syslog lines, then export schema, JSON, and CSV. power">
@@ -897,10 +985,11 @@
         <span class="card-bracket tr" aria-hidden="true"></span>
         <span class="card-bracket bl" aria-hidden="true"></span>
         <span class="card-bracket br" aria-hidden="true"></span>
-        <img class="card-pig" src="./assets/art/tools/schema-inferencer.webp" alt="" loading="lazy" decoding="async">
+        <span class="card-medallion"><img class="card-pig" src="./assets/art/tools/schema-inferencer.webp" alt="" loading="lazy" decoding="async"></span>
         <span class="badge">Power Ink Tools</span>
         <h2>Structural Schema Inferencer</h2>
         <p>The Schema Inferencer reads messy logs or notes and guesses the fields and data types.</p>
+        <span class="card-open">Open</span>
         <span class="card-nib" aria-hidden="true">✒</span>
       </a>
       <a class="tool-card reveal" href="./tools/placeholder-extractor/index.html" data-category="power" data-search="Prompt Variable &amp; Placeholder Extractor Find placeholders like {{name}}, ${name}, &lt;NAME&gt;, [NAME], %name%, and $NAME, then fill a live form. power">
@@ -908,10 +997,11 @@
         <span class="card-bracket tr" aria-hidden="true"></span>
         <span class="card-bracket bl" aria-hidden="true"></span>
         <span class="card-bracket br" aria-hidden="true"></span>
-        <img class="card-pig" src="./assets/art/tools/placeholder-extractor.webp" alt="" loading="lazy" decoding="async">
+        <span class="card-medallion"><img class="card-pig" src="./assets/art/tools/placeholder-extractor.webp" alt="" loading="lazy" decoding="async"></span>
         <span class="badge">Power Ink Tools</span>
         <h2>Prompt Variable &amp; Placeholder Extractor</h2>
         <p>The Placeholder Extractor finds fill-in-the-blank markers and builds a form so you can complete them.</p>
+        <span class="card-open">Open</span>
         <span class="card-nib" aria-hidden="true">✒</span>
       </a>
       <a class="tool-card reveal" href="./tools/three-way-diff/index.html" data-category="power" data-search="Move-Aware 3-Way Diff Checker Compare two or three texts, notice moved paragraphs, and resolve merge conflicts. power">
@@ -919,10 +1009,11 @@
         <span class="card-bracket tr" aria-hidden="true"></span>
         <span class="card-bracket bl" aria-hidden="true"></span>
         <span class="card-bracket br" aria-hidden="true"></span>
-        <img class="card-pig" src="./assets/art/tools/three-way-diff.webp" alt="" loading="lazy" decoding="async">
+        <span class="card-medallion"><img class="card-pig" src="./assets/art/tools/three-way-diff.webp" alt="" loading="lazy" decoding="async"></span>
         <span class="badge">Power Ink Tools</span>
         <h2>Move-Aware 3-Way Diff Checker</h2>
         <p>The 3-Way Diff compares a base text with two edits, spots moved paragraphs, and helps you merge.</p>
+        <span class="card-open">Open</span>
         <span class="card-nib" aria-hidden="true">✒</span>
       </a>
       <a class="tool-card reveal" href="./tools/pii-redactor/index.html" data-category="power" data-search="Context-Aware PII &amp; Secret Redactor Find emails, phones, payment cards, IDs, IPs, IBANs, tokens, and optional heuristic names or addresses, then redact chosen matches. power">
@@ -930,22 +1021,26 @@
         <span class="card-bracket tr" aria-hidden="true"></span>
         <span class="card-bracket bl" aria-hidden="true"></span>
         <span class="card-bracket br" aria-hidden="true"></span>
-        <img class="card-pig" src="./assets/art/tools/pii-redactor.webp" alt="" loading="lazy" decoding="async">
+        <span class="card-medallion"><img class="card-pig" src="./assets/art/tools/pii-redactor.webp" alt="" loading="lazy" decoding="async"></span>
         <span class="badge">Power Ink Tools</span>
         <h2>Context-Aware PII &amp; Secret Redactor</h2>
         <p>The Redactor finds private details in text on your device and lets you tick which matches to hide.</p>
+        <span class="card-open">Open</span>
         <span class="card-nib" aria-hidden="true">✒</span>
       </a></div>
     </section></section>
-    <section class="about-folio reveal" id="about">
+    <section class="about-folio reveal ink-band" id="about">
       <h2>Made for curious people</h2>
       <p>Built by the Frolicking Piggy team. Pig Pen is a friendly ink desk for words. You can count a story, tidy a list, or turn a spreadsheet into JSON. Everything happens on your own computer or tablet. Nothing is uploaded, and you do not need an account.</p>
       <p>Younger readers can tap Try a sample, watch the answer appear, and copy it. Grown-up helpers get the same clear buttons, plus extra tools for patterns, files, and hiding private details.</p>
     </section>
   </main>
-  <footer class="site-footer">
-    <img class="flourish ink-divider reveal" src="./assets/svg/ink-flourish.svg" alt="">
-    <p>Pig Pen is a free, private text studio from the Frolicking Piggy team. Every tool runs in your browser with no accounts and no uploads.</p>
+  <footer class="site-footer ink-colophon">
+    <div class="colophon-inner">
+      <img class="flourish ink-divider reveal" src="./assets/svg/ink-flourish.svg" alt="">
+      <p class="colophon-kicker">Press colophon</p>
+      <p>Pig Pen is a free, private text studio from the Frolicking Piggy team. Every tool runs in your browser with no accounts and no uploads.</p>
+    </div>
   </footer>
   <script src="./assets/js/motion.js"></script>
   <script src="./assets/js/home.js"></script>

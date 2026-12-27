@@ -67,6 +67,10 @@ function updatePaneBadges() {
   const outBadge = $('output-badge');
   if (inBadge) inBadge.textContent = `${text.length} chars · ${lines} lines`;
   if (outBadge) outBadge.textContent = `${(outputEl?.value || '').length} chars`;
+  const inTicker = $('input-ticker');
+  const outTicker = $('output-ticker');
+  if (inTicker) inTicker.textContent = `Archival sheet · ${text.length} chars · ${lines} lines`;
+  if (outTicker) outTicker.textContent = `Ink proof · ${(outputEl?.value || '').length} chars`;
 }
 
 function topCounts(map, n = 5) {
