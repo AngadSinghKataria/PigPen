@@ -77,7 +77,7 @@ function layout({ depth, title, description, canonical, jsonLd, body, current = 
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="paper-grain" aria-hidden="true"></div>
   <header class="site-header">
-    <a class="brand" href="${prefix}index.html"><img src="${prefix}assets/art/pig-seal.webp" alt=""> PIG PEN</a>
+    <a class="brand" href="${prefix}index.html"><img src="${prefix}assets/art/pig-seal.webp" alt=""><span class="brand-copy"><span class="brand-name">PIG PEN</span><span class="brand-credit">A project by the Frolicking Piggy team</span></span></a>
     <nav class="nav-links" aria-label="Studio navigation">
       <a href="${prefix}index.html"${current === 'home' ? ' aria-current="page"' : ''}>All tools</a>
       <a href="${prefix}index.html#catalog">Catalog</a>
@@ -321,7 +321,6 @@ function homePage() {
       ${cropMarks()}
       <div>
         <p class="kicker">Private text utility tools</p>
-        <p class="studio-credit">From the Frolicking Piggy team</p>
         <p class="stamp-row"><span class="ink-stamp">72 tools</span><span class="ink-stamp">No uploads</span><span class="ink-stamp">Runs offline</span></p>
         <div class="title-frame">
           <svg class="title-flourish left" viewBox="0 0 54 28" aria-hidden="true"><path d="M50 16c-10-12-18 10-28-2-6-8-12 4-18 1" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>

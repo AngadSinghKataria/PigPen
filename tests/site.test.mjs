@@ -92,7 +92,14 @@ test('each tool page has unique SEO, JSON-LD, and catalog listing', () => {
   assert.match(home, /ink-colophon/);
   assert.equal(home.includes('colophon-strip'), false);
   assert.equal(home.includes('Broadsheet No. 72'), false);
-  assert.match(home, /From the Frolicking Piggy team/);
+  assert.match(home, /class="brand-credit">A project by the Frolicking Piggy team</);
+  assert.equal(home.includes('studio-credit'), false);
+  assert.equal(home.includes('From the Frolicking Piggy team'), false);
+  for (const tool of TOOLS) {
+    const html = read(`tools/${tool.slug}/index.html`);
+    assert.match(html, /class="brand-credit">A project by the Frolicking Piggy team</, `${tool.slug} missing navbar credit`);
+    assert.match(html, /Frolicking Piggy team/, `${tool.slug} missing footer credit`);
+  }
   assert.equal(read('tools/word-counter/index.html').includes('colophon-strip'), false);
   assert.match(read('assets/css/pigpen.css'), /feTurbulence/);
   assert.match(read('assets/css/pigpen.css'), /\.framed-pig \{[\s\S]*width: 180px;/);
