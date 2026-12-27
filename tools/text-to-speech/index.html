@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="../../assets/css/pigpen.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Text-to-Speech","url":"https://angadsinghkataria.github.io/PigPen/tools/text-to-speech/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","description":"Read text aloud with the browser Web Speech API, with a clear fallback if speech is missing.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"Frolicking Piggy"},"publisher":{"@type":"Organization","name":"Frolicking Piggy"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does Text-to-Speech do?","acceptedAnswer":{"@type":"Answer","text":"Text-to-Speech reads your words aloud using voices already on your device. Read text aloud with the browser Web Speech API, with a clear fallback if speech is missing."}},{"@type":"Question","name":"How do I use Text-to-Speech?","acceptedAnswer":{"@type":"Answer","text":"Press Speak to hear the text with a voice already on your device. Then copy or download the result."}},{"@type":"Question","name":"When is Text-to-Speech useful?","acceptedAnswer":{"@type":"Answer","text":"Text-to-Speech helps when you need this exact job: Read text aloud with the browser Web Speech API, with a clear fallback if speech is missing."}},{"@type":"Question","name":"Does Text-to-Speech upload my text?","acceptedAnswer":{"@type":"Answer","text":"No. Text-to-Speech runs only in your browser, so the words stay on this device."}},{"@type":"Question","name":"Can I try Text-to-Speech with example text?","acceptedAnswer":{"@type":"Answer","text":"Yes. Try a sample loads example text for Text-to-Speech, then the result updates."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pig Pen","item":"https://angadsinghkataria.github.io/PigPen/"},{"@type":"ListItem","position":2,"name":"Text-to-Speech","item":"https://angadsinghkataria.github.io/PigPen/tools/text-to-speech/"}]}]}</script>
 </head>
-<body data-tool="text-to-speech" data-sample="Hello from Pig Pen. The ink is dry and the page is ready.">
+<body data-tool="text-to-speech" data-sample="Hello from Pig Pen. The page is dry and ready.">
   <div class="scroll-ink" aria-hidden="true"></div>
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="paper-grain" aria-hidden="true"></div>
@@ -78,17 +78,17 @@
         <div class="tool-options"></div>
         <div class="tool-layout">
           <label class="paper-pane input-pane">
-            <span class="plate-head">Manuscript · Input</span>
+            <span class="plate-head">Input</span>
             <span class="pane-badge" id="input-badge">0 chars · 0 lines</span>
-            <textarea id="input" spellcheck="false">Hello from Pig Pen. The ink is dry and the page is ready.</textarea>
-            <span class="plate-foot" id="input-ticker">Archival sheet · 0 chars · 0 lines</span>
+            <textarea id="input" spellcheck="false">Hello from Pig Pen. The page is dry and ready.</textarea>
+            <span class="plate-foot" id="input-ticker">Local input · 0 chars · 0 lines</span>
           </label>
           <label class="paper-pane output-pane">
-            <span class="plate-head">Proof plate · Result</span>
+            <span class="plate-head">Result</span>
             <button type="button" class="pane-copy" id="btn-copy-mini">Copy</button>
             <span class="pane-badge" id="output-badge">0 chars</span>
             <textarea id="output" readonly></textarea>
-            <span class="plate-foot" id="output-ticker">Ink proof · 0 chars</span>
+            <span class="plate-foot" id="output-ticker">Output · 0 chars</span>
           </label>
         </div>
         
@@ -114,8 +114,8 @@
   <footer class="site-footer ink-colophon">
     <div class="colophon-inner">
       <img class="flourish ink-divider reveal" src="../../assets/svg/ink-flourish.svg" alt="">
-      <p class="colophon-kicker">Press colophon</p>
-      <p>Pig Pen is a free, private text studio from the Frolicking Piggy team. Every tool runs in your browser with no accounts and no uploads.</p>
+      <p class="colophon-kicker">Pig Pen</p>
+      <p>Pig Pen is a free collection of private text utility tools from the Frolicking Piggy team. Every tool runs in your browser with no accounts and no uploads.</p>
     </div>
   </footer>
   <script src="../../assets/js/motion.js"></script>

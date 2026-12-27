@@ -1,8 +1,8 @@
 # Pig Pen
 
-Pig Pen is a free, private text studio with **72 browser-only tools**, built by the Frolicking Piggy team. Every page is plain HTML, CSS, and JavaScript. There is no backend, no account, and no upload.
+Pig Pen is a free collection of **72 private text utility tools** that run in the browser, built by the Frolicking Piggy team. Every page is plain HTML, CSS, and JavaScript. There is no backend, no account, and no upload.
 
-The look is a monochrome printshop: archival paper grain, engraved double-rule frames, deep-ink broadsheet bands, and original pig illustrations.
+The look is monochrome: paper grain, engraved double-rule frames, dark bands, and original pig illustrations.
 
 ## What you can do
 
@@ -10,7 +10,7 @@ The look is a monochrome printshop: archival paper grain, engraved double-rule f
 - Restyle, reverse, slugify, and clean text
 - Convert CSV, JSON, XML, Base64, Morse, and hashes
 - Format JSON, SQL, XML, CSS, and JavaScript
-- Use Power Ink tools: un-formatter, batch ZIP processor, visual pipeline, schema inferencer, placeholder filler, 3-way move-aware diff, and local PII redaction
+- Use Power Text tools: un-formatter, batch ZIP processor, visual pipeline, schema inferencer, placeholder filler, 3-way move-aware diff, and local PII redaction
 
 All 65 classic tools and 7 reliable client-side power tools have their own page under `tools/<slug>/`.
 

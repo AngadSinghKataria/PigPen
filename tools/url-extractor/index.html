@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="../../assets/css/pigpen.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"URL / Link Extractor","url":"https://angadsinghkataria.github.io/PigPen/tools/url-extractor/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","description":"Extract http, https, and www links from text.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"Frolicking Piggy"},"publisher":{"@type":"Organization","name":"Frolicking Piggy"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does URL / Link Extractor do?","acceptedAnswer":{"@type":"Answer","text":"The URL Extractor finds web links in your text and lists them. Extract http, https, and www links from text."}},{"@type":"Question","name":"How do I use URL / Link Extractor?","acceptedAnswer":{"@type":"Answer","text":"Paste notes and collect http, https, and www links. Then copy or download the result."}},{"@type":"Question","name":"When is URL / Link Extractor useful?","acceptedAnswer":{"@type":"Answer","text":"URL / Link Extractor helps when you need this exact job: Extract http, https, and www links from text."}},{"@type":"Question","name":"Does URL / Link Extractor upload my text?","acceptedAnswer":{"@type":"Answer","text":"No. URL / Link Extractor runs only in your browser, so the words stay on this device."}},{"@type":"Question","name":"Can I try URL / Link Extractor with example text?","acceptedAnswer":{"@type":"Answer","text":"Yes. Try a sample loads example text for URL / Link Extractor, then the result updates."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pig Pen","item":"https://angadsinghkataria.github.io/PigPen/"},{"@type":"ListItem","position":2,"name":"URL / Link Extractor","item":"https://angadsinghkataria.github.io/PigPen/tools/url-extractor/"}]}]}</script>
 </head>
-<body data-tool="url-extractor" data-sample="Visit https://example.test/barn and www.example.test/ink">
+<body data-tool="url-extractor" data-sample="Visit https://example.test/barn and www.example.test/notes">
   <div class="scroll-ink" aria-hidden="true"></div>
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="paper-grain" aria-hidden="true"></div>
@@ -78,17 +78,17 @@
         <div class="tool-options"></div>
         <div class="tool-layout">
           <label class="paper-pane input-pane">
-            <span class="plate-head">Manuscript · Input</span>
+            <span class="plate-head">Input</span>
             <span class="pane-badge" id="input-badge">0 chars · 0 lines</span>
-            <textarea id="input" spellcheck="false">Visit https://example.test/barn and www.example.test/ink</textarea>
-            <span class="plate-foot" id="input-ticker">Archival sheet · 0 chars · 0 lines</span>
+            <textarea id="input" spellcheck="false">Visit https://example.test/barn and www.example.test/notes</textarea>
+            <span class="plate-foot" id="input-ticker">Local input · 0 chars · 0 lines</span>
           </label>
           <label class="paper-pane output-pane">
-            <span class="plate-head">Proof plate · Result</span>
+            <span class="plate-head">Result</span>
             <button type="button" class="pane-copy" id="btn-copy-mini">Copy</button>
             <span class="pane-badge" id="output-badge">0 chars</span>
             <textarea id="output" readonly></textarea>
-            <span class="plate-foot" id="output-ticker">Ink proof · 0 chars</span>
+            <span class="plate-foot" id="output-ticker">Output · 0 chars</span>
           </label>
         </div>
         
@@ -114,8 +114,8 @@
   <footer class="site-footer ink-colophon">
     <div class="colophon-inner">
       <img class="flourish ink-divider reveal" src="../../assets/svg/ink-flourish.svg" alt="">
-      <p class="colophon-kicker">Press colophon</p>
-      <p>Pig Pen is a free, private text studio from the Frolicking Piggy team. Every tool runs in your browser with no accounts and no uploads.</p>
+      <p class="colophon-kicker">Pig Pen</p>
+      <p>Pig Pen is a free collection of private text utility tools from the Frolicking Piggy team. Every tool runs in your browser with no accounts and no uploads.</p>
     </div>
   </footer>
   <script src="../../assets/js/motion.js"></script>

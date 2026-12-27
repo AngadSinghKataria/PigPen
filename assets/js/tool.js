@@ -69,8 +69,8 @@ function updatePaneBadges() {
   if (outBadge) outBadge.textContent = `${(outputEl?.value || '').length} chars`;
   const inTicker = $('input-ticker');
   const outTicker = $('output-ticker');
-  if (inTicker) inTicker.textContent = `Archival sheet · ${text.length} chars · ${lines} lines`;
-  if (outTicker) outTicker.textContent = `Ink proof · ${(outputEl?.value || '').length} chars`;
+  if (inTicker) inTicker.textContent = `Local input · ${text.length} chars · ${lines} lines`;
+  if (outTicker) outTicker.textContent = `Output · ${(outputEl?.value || '').length} chars`;
 }
 
 function topCounts(map, n = 5) {
@@ -715,7 +715,7 @@ function bindCommon() {
   });
   $('btn-sample')?.addEventListener('click', () => {
     if (inputEl) inputEl.value = document.body.dataset.sample || '';
-    if (slug === 'diff-checker' && inputB) inputB.value = 'The pig sat in the ink.\nInk dried on the page.';
+    if (slug === 'diff-checker' && inputB) inputB.value = 'The pig sat in the barn.\nHay dried on the page.';
     if (slug === 'three-way-diff') {
       if (inputEl) inputEl.value = 'Alpha paragraph.\n\nBeta paragraph.\n\nGamma paragraph.';
       if (inputB) inputB.value = 'Gamma paragraph.\n\nAlpha paragraph.\n\nBeta paragraph.';

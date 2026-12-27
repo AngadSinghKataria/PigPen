@@ -215,12 +215,20 @@ async function main() {
     if (!chartsReady) throw new Error('Word Counter charts missing');
     const toolArt = await evalExpr(`document.querySelector('.tool-mast img.ink-art')?.getAttribute('src')`);
     if (!String(toolArt || '').includes('tools/word-counter.webp')) throw new Error('Word Counter unique art missing');
+    const desktopPlate = await evalExpr(`(() => { const plate = document.querySelector('.tool-mast .framed-pig'); const img = plate?.querySelector('img.ink-art'); if (!plate || !img) return null; const box = plate.getBoundingClientRect(); const art = img.getBoundingClientRect(); return { width: box.width, height: box.height, artBottomGap: box.bottom - art.bottom }; })()`);
+    if (!desktopPlate || desktopPlate.width < 160 || desktopPlate.width > 200 || desktopPlate.height > 220 || desktopPlate.artBottomGap > 16) {
+      throw new Error(`Desktop tool plate is not compact: ${JSON.stringify(desktopPlate)}`);
+    }
     await evalExpr(`document.querySelectorAll('.reveal').forEach(el => el.classList.add('is-in'))`);
     await screenshot('classic-tool.png', 1280, 900, true);
     await evalExpr(`document.querySelector('.related')?.scrollIntoView({ block: 'center' })`);
     await wait(200);
     await screenshot('classic-tool-related.png', 1280, 900, false);
     await screenshot('classic-tool-mobile.png', 390, 844, true);
+    const mobilePlate = await evalExpr(`(() => { const plate = document.querySelector('.tool-mast .framed-pig'); const img = plate?.querySelector('img.ink-art'); if (!plate || !img) return null; const box = plate.getBoundingClientRect(); const art = img.getBoundingClientRect(); return { width: box.width, height: box.height, artBottomGap: box.bottom - art.bottom }; })()`);
+    if (!mobilePlate || mobilePlate.width < 130 || mobilePlate.width > 160 || mobilePlate.height > 180 || mobilePlate.artBottomGap > 16) {
+      throw new Error(`Mobile tool plate is not compact: ${JSON.stringify(mobilePlate)}`);
+    }
     const overflow = await evalExpr(`document.documentElement.scrollWidth > document.documentElement.clientWidth + 1`);
     if (overflow) throw new Error('Word Counter mobile layout overflowed');
 

@@ -1,7 +1,7 @@
 {
   "name": "pig-pen",
   "version": "1.0.0",
-  "description": "Pig Pen — 72 purely client-side, zero-backend online text utilities in a monochrome ink studio for GitHub Pages.",
+  "description": "Pig Pen — 72 purely client-side, zero-backend private text utility tools for GitHub Pages.",
   "type": "module",
   "private": true,
   "scripts": {

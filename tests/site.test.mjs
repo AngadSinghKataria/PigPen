@@ -95,16 +95,40 @@ test('each tool page has unique SEO, JSON-LD, and catalog listing', () => {
   assert.match(home, /From the Frolicking Piggy team/);
   assert.equal(read('tools/word-counter/index.html').includes('colophon-strip'), false);
   assert.match(read('assets/css/pigpen.css'), /feTurbulence/);
+  assert.match(read('assets/css/pigpen.css'), /\.framed-pig \{[\s\S]*width: 180px;/);
+  assert.match(read('assets/css/pigpen.css'), /\.tool-pig, \.framed-pig \{ width: 148px;/);
   assert.match(read('tools/word-counter/index.html'), /press-frame/);
   assert.match(read('tools/word-counter/index.html'), /plate-head/);
 });
 
-test('built pages never mention calligraphy in copy or metadata', () => {
+function visibleCopy(html) {
+  const attrs = [...html.matchAll(/\b(?:alt|aria-label|placeholder|title|content|data-sample)="([^"]*)"/gi)].map(m => m[1]);
+  const jsonLd = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1] || '';
+  const text = html
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ');
+  return `${text} ${attrs.join(' ')} ${jsonLd}`;
+}
+
+test('built pages never mention calligraphy or ink in copy, titles, or labels', () => {
   const pages = ['index.html', ...TOOLS.map(tool => `tools/${tool.slug}/index.html`)];
   for (const rel of pages) {
     const html = read(rel);
+    const copy = visibleCopy(html);
+    const title = html.match(/<title>([^<]+)<\/title>/)?.[1] || '';
     assert.equal(/calligraph/i.test(html), false, `${rel} still mentions calligraphy`);
+    assert.equal(/\bink\b/i.test(copy), false, `${rel} still mentions ink in visible copy or metadata`);
+    assert.equal(/\bink\b/i.test(title), false, `${rel} title still mentions ink`);
+    assert.equal(/ink studio/i.test(copy), false, `${rel} still mentions ink studio`);
+    assert.equal(html.includes('Power Ink Tools'), false, `${rel} still uses Power Ink Tools`);
   }
+  const home = read('index.html');
+  assert.match(home, /Private text utility tools/);
+  assert.match(home, /<title>Pig Pen — Private text utility tools in your browser<\/title>/);
+  assert.match(home, /Power Text Tools/);
+  assert.equal(/\bink\b/i.test(read('README.md')), false);
+  assert.equal(/calligraph/i.test(read('README.md')), false);
 });
 
 test('every tool and category uses a unique existing illustration', () => {
