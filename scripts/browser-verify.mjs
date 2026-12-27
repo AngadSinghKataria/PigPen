@@ -155,6 +155,58 @@ async function main() {
     if (heroDup) throw new Error('Homepage hero still repeats the navbar team credit');
     const uniqueCards = await evalExpr(`new Set([...document.querySelectorAll('.tool-card .card-pig')].map(img => img.getAttribute('src'))).size`);
     if (uniqueCards !== 72) throw new Error('Homepage tool thumbnails are not unique: ' + uniqueCards);
+    const listing = await evalExpr(`(() => {
+      const cabinet = document.querySelector('.tools-cabinet');
+      const nav = document.querySelector('.nav-links');
+      const menu = document.querySelector('#tools-menu');
+      if (!cabinet || !nav || !menu) return { ok: false, reason: 'missing listing or menu' };
+      const cards = [...cabinet.querySelectorAll('.tool-card')];
+      const groups = [...cabinet.querySelectorAll('.cabinet-group')];
+      const categoryArt = [...cabinet.querySelectorAll('.cabinet-head img')];
+      const heights = cards.map(card => card.getBoundingClientRect().height);
+      const avg = heights.reduce((a, b) => a + b, 0) / (heights.length || 1);
+      return {
+        ok: !nav.textContent.includes('Catalog')
+          && menu.querySelectorAll('.menu-group').length === 8
+          && menu.querySelectorAll('.menu-tools a').length === 72
+          && cards.length === 72
+          && groups.length === 8
+          && categoryArt.length === 8
+          && new Set(categoryArt.map(img => img.getAttribute('src'))).size === 8
+          && cabinet.querySelectorAll('.cabinet-flourish').length === 4
+          && cabinet.querySelector('#tool-search') !== null
+          && avg > 0 && avg < 140,
+        catalogInNav: nav.textContent.includes('Catalog'),
+        menuGroups: menu.querySelectorAll('.menu-group').length,
+        menuTools: menu.querySelectorAll('.menu-tools a').length,
+        cards: cards.length,
+        groups: groups.length,
+        avgCard: Math.round(avg)
+      };
+    })()`);
+    if (!listing?.ok) throw new Error('Homepage listing or side menu is incomplete: ' + JSON.stringify(listing));
+    await evalExpr(`document.querySelector('#tools-menu .menu-group')?.setAttribute('open', '')`);
+    const groupToggle = await evalExpr(`(() => {
+      const group = document.querySelector('#tools-menu .menu-group');
+      const before = group.open;
+      group.open = false;
+      const closed = group.open === false;
+      group.open = true;
+      return { before, closed, reopened: group.open === true };
+    })()`);
+    if (!groupToggle?.closed || !groupToggle?.reopened) throw new Error('Side menu dropdown did not expand and collapse: ' + JSON.stringify(groupToggle));
+    await screenshot('side-menu-homepage.png', 1280, 900, false);
+    await evalExpr(`document.getElementById('menu-toggle').click()`);
+    await wait(120);
+    const collapsed = await evalExpr(`document.body.classList.contains('menu-collapsed') && getComputedStyle(document.querySelector('#tools-menu')).display === 'none'`);
+    if (!collapsed) throw new Error('Desktop tools menu did not collapse');
+    await evalExpr(`document.getElementById('menu-toggle').click()`);
+    await wait(120);
+    const reopenedMenu = await evalExpr(`!document.body.classList.contains('menu-collapsed') && getComputedStyle(document.querySelector('#tools-menu')).display !== 'none'`);
+    if (!reopenedMenu) throw new Error('Desktop tools menu did not expand again');
+    await evalExpr(`document.querySelector('.tools-cabinet')?.scrollIntoView({ block: 'start' })`);
+    await wait(150);
+    await screenshot('filigree-tools-listing.png', 1280, 900, false);
     const motionReady = await evalExpr(`typeof window.PigPenMotion === 'object' && document.querySelector('.scroll-ink') !== null`);
     if (!motionReady) throw new Error('Motion runtime missing');
     await wait(400);
@@ -162,13 +214,16 @@ async function main() {
     if (!heroVisible) throw new Error('Hero stayed hidden after reveal');
     await screenshot('homepage-hero.png', 1280, 900, false);
 
-    const hoverBox = await evalExpr(`(() => { const el = document.querySelector('.pill[data-category="count"]'); const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; })()`);
-    await page.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: hoverBox.x, y: hoverBox.y });
+    await evalExpr(`document.querySelector('.pill[data-category="count"]')?.scrollIntoView({ block: 'center' })`);
+    await wait(120);
+    const pillDoc = await page.send('DOM.getDocument');
+    const pillNode = await page.send('DOM.querySelector', { nodeId: pillDoc.root.nodeId, selector: '.pill[data-category="count"]' });
+    await page.send('CSS.forcePseudoState', { nodeId: pillNode.nodeId, forcedPseudoClasses: ['hover'] });
     await wait(280);
     const pillHover = await evalExpr(`getComputedStyle(document.querySelector('.pill[data-category="count"]')).transform`);
     if (!pillHover || pillHover === 'none') throw new Error('Pill hover transform missing');
     await screenshot('homepage-hover-pill.png', 1280, 900, false);
-    await page.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 8, y: 8 });
+    await page.send('CSS.forcePseudoState', { nodeId: pillNode.nodeId, forcedPseudoClasses: [] });
 
     await evalExpr(`document.querySelectorAll('.reveal').forEach(el => el.classList.add('is-in'))`);
     await screenshot('homepage-desktop.png', 1280, 900, true);
@@ -181,6 +236,27 @@ async function main() {
       return { ok: credit.textContent.trim() === 'A project by the Frolicking Piggy team' && credit.scrollWidth <= credit.clientWidth + 1 && credit.getBoundingClientRect().height < 22, wrap: credit.scrollWidth > credit.clientWidth + 1 };
     })()`);
     if (!homeMobileCredit?.ok) throw new Error('Homepage mobile navbar credit wrapped or missing: ' + JSON.stringify(homeMobileCredit));
+    await evalExpr(`document.getElementById('menu-toggle').click()`);
+    await wait(360);
+    const drawerOpen = await evalExpr(`(() => {
+      const menu = document.querySelector('#tools-menu');
+      const box = menu.getBoundingClientRect();
+      return {
+        open: document.body.classList.contains('menu-open'),
+        visible: getComputedStyle(menu).display !== 'none' && box.left >= -1 && box.width > 180,
+        left: box.left,
+        width: box.width,
+        tools: menu.querySelectorAll('.menu-tools a').length
+      };
+    })()`);
+    if (!drawerOpen?.open || !drawerOpen?.visible || drawerOpen.tools !== 72) throw new Error('Mobile tools drawer did not open: ' + JSON.stringify(drawerOpen));
+    await screenshot('side-menu-mobile.png', 390, 844, false);
+    await evalExpr(`document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))`);
+    await wait(360);
+    const drawerClosed = await evalExpr(`!document.body.classList.contains('menu-open') && document.querySelector('#tools-menu').getBoundingClientRect().right <= 1`);
+    if (!drawerClosed) throw new Error('Mobile tools drawer did not close on Escape');
+    const mobileListingOverflow = await evalExpr(`document.documentElement.scrollWidth > document.documentElement.clientWidth + 1`);
+    if (mobileListingOverflow) throw new Error('Homepage mobile listing overflowed after drawer checks');
 
     await page.send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false });
     await evalExpr(`document.getElementById('tool-search').value='pipeline'; document.getElementById('tool-search').dispatchEvent(new Event('input'));`);
@@ -302,8 +378,25 @@ async function main() {
     await goto(`http://127.0.0.1:${httpPort}/tools/morse-code/index.html`);
     const morseCredit = await evalExpr(`document.querySelector('.site-header .brand-credit')?.textContent.trim()`);
     if (morseCredit !== 'A project by the Frolicking Piggy team') throw new Error('Morse page navbar credit missing');
+    const morseMenu = await evalExpr(`(() => {
+      const nav = document.querySelector('.nav-links');
+      const menu = document.querySelector('#tools-menu');
+      const current = menu?.querySelector('a[aria-current="page"]');
+      const open = [...(menu?.querySelectorAll('.menu-group') || [])].filter(group => group.open);
+      return {
+        ok: !nav.textContent.includes('Catalog')
+          && menu.querySelectorAll('.menu-tools a').length === 72
+          && current?.textContent.trim() === 'Morse Code Translator'
+          && open.length === 1
+          && open[0].dataset.category === 'convert',
+        current: current?.textContent.trim(),
+        open: open.map(group => group.dataset.category)
+      };
+    })()`);
+    if (!morseMenu?.ok) throw new Error('Morse side menu did not highlight the active tool: ' + JSON.stringify(morseMenu));
     await evalExpr(`document.querySelectorAll('.reveal').forEach(el => el.classList.add('is-in'))`);
     await screenshot('morse-code-tool.png', 1280, 900);
+    await screenshot('side-menu-tool.png', 1280, 900, false);
 
     collectErrors();
     const realErrors = errors.filter(e => e && !/favicon|SpeechRecognition|speechSynthesis/i.test(e));

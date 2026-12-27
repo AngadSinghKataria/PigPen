@@ -36,8 +36,12 @@ function cropMarks() {
   return `<span class="crop-mark tl" aria-hidden="true"></span><span class="crop-mark tr" aria-hidden="true"></span><span class="crop-mark bl" aria-hidden="true"></span><span class="crop-mark br" aria-hidden="true"></span>${filigree('tl')}${filigree('tr')}${filigree('bl')}${filigree('br')}`;
 }
 
-function chapterRule() {
-  return `<svg class="chapter-rule" viewBox="0 0 280 18" aria-hidden="true"><path d="M4 10c28-8 46 8 74-1 26-8 42 7 70-1 24-7 42 8 68-1 18-6 36 5 56 1" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>`;
+function cabinetFlourish(pos) {
+  return `<svg class="cabinet-flourish ${pos}" viewBox="0 0 88 88" aria-hidden="true"><path d="M8 52c10-28 28 8 42-10 8-10 16 6 24 2" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/><path d="M14 18c2 16-10 22 8 32 10 6 8 16 2 22" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/><path d="M28 10c12 4 8 16 20 18 10 2 16-8 26-4" fill="none" stroke="currentColor" stroke-width="1.05" stroke-linecap="round"/><circle cx="16" cy="16" r="1.7" fill="currentColor"/><circle cx="70" cy="58" r="1.3" fill="currentColor"/></svg>`;
+}
+
+function cabinetCartouche() {
+  return `<svg class="cabinet-cartouche" viewBox="0 0 320 28" aria-hidden="true"><path d="M8 16c28-14 46 10 78-2 26-10 40 8 70-1 24-8 42 9 70-2 22-8 40 6 62 1" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/><path d="M148 8c8 8 16 8 24 0" fill="none" stroke="currentColor" stroke-width="1.1"/><circle cx="160" cy="16" r="2.1" fill="currentColor"/><circle cx="18" cy="16" r="1.4" fill="currentColor"/><circle cx="302" cy="15" r="1.4" fill="currentColor"/></svg>`;
 }
 
 function artFor(category) {
@@ -48,7 +52,28 @@ function toolArt(slug) {
   return `tools/${slug}.webp`;
 }
 
-function layout({ depth, title, description, canonical, jsonLd, body, current = '' }) {
+function toolsMenu({ depth, currentSlug = '' }) {
+  const current = TOOLS.find(tool => tool.slug === currentSlug);
+  const groups = CATEGORIES.map(cat => {
+    const tools = TOOLS.filter(tool => tool.category === cat.id);
+    const open = current?.category === cat.id;
+    const links = tools.map(tool => {
+      const href = depth ? `../${tool.slug}/index.html` : `./tools/${tool.slug}/index.html`;
+      const currentAttr = tool.slug === currentSlug ? ' aria-current="page"' : '';
+      return `<a href="${href}"${currentAttr}>${esc(tool.name)}</a>`;
+    }).join('');
+    return `<details class="menu-group"${open ? ' open' : ''} data-category="${esc(cat.id)}"><summary><span class="menu-group-name">${esc(cat.name)}</span><span class="menu-count">${tools.length}</span><span class="menu-chevron" aria-hidden="true"></span></summary><div class="menu-tools">${links}</div></details>`;
+  }).join('');
+  return `<aside class="tools-menu" id="tools-menu" aria-label="Tools menu">
+    <div class="tools-menu-head">
+      <p class="tools-menu-title">All tools</p>
+      <button type="button" class="menu-collapse" id="menu-collapse" aria-controls="tools-menu" aria-expanded="true">Hide</button>
+    </div>
+    <nav class="tools-menu-nav" aria-label="Tools by group">${groups}</nav>
+  </aside>`;
+}
+
+function layout({ depth, title, description, canonical, jsonLd, body, current = '', toolSlug = '' }) {
   const prefix = depth ? '../'.repeat(depth) : './';
   const ogImage = `${SITE}/assets/art/og-card.png`;
   return `<!DOCTYPE html>
@@ -77,23 +102,33 @@ function layout({ depth, title, description, canonical, jsonLd, body, current = 
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="paper-grain" aria-hidden="true"></div>
   <header class="site-header">
+    <button type="button" class="menu-toggle" id="menu-toggle" aria-controls="tools-menu" aria-expanded="true" aria-label="Hide tools menu">
+      <span class="menu-toggle-bars" aria-hidden="true"></span>
+      <span class="menu-toggle-label">Tools</span>
+    </button>
     <a class="brand" href="${prefix}index.html"><img src="${prefix}assets/art/pig-seal.webp" alt=""><span class="brand-copy"><span class="brand-name">PIG PEN</span><span class="brand-credit">A project by the Frolicking Piggy team</span></span></a>
     <nav class="nav-links" aria-label="Studio navigation">
       <a href="${prefix}index.html"${current === 'home' ? ' aria-current="page"' : ''}>All tools</a>
-      <a href="${prefix}index.html#catalog">Catalog</a>
       <a href="${prefix}index.html#about">About</a>
       <span class="kbd" title="Press / to search">/</span>
     </nav>
   </header>
-  ${body}
-  <footer class="site-footer ink-colophon">
-    <div class="colophon-inner">
-      <img class="flourish ink-divider reveal" src="${prefix}assets/svg/ink-flourish.svg" alt="">
-      <p class="colophon-kicker">Pig Pen</p>
-      <p>${CREDIT}</p>
+  <div class="menu-backdrop" id="menu-backdrop" hidden></div>
+  <div class="page-shell">
+    ${toolsMenu({ depth, currentSlug: toolSlug })}
+    <div class="page-stage">
+      ${body}
+      <footer class="site-footer ink-colophon">
+        <div class="colophon-inner">
+          <img class="flourish ink-divider reveal" src="${prefix}assets/svg/ink-flourish.svg" alt="">
+          <p class="colophon-kicker">Pig Pen</p>
+          <p>${CREDIT}</p>
+        </div>
+      </footer>
     </div>
-  </footer>
+  </div>
   <script src="${prefix}assets/js/motion.js"></script>
+  <script src="${prefix}assets/js/menu.js"></script>
   ${current === 'home' ? '<script src="./assets/js/home.js"></script>' : ''}
 </body>
 </html>
@@ -275,7 +310,8 @@ function toolPage(tool) {
     description: tool.description,
     canonical: `${SITE}/tools/${tool.slug}/`,
     jsonLd,
-    body
+    body,
+    toolSlug: tool.slug
   }).replace('<body>', `<body data-tool="${esc(tool.slug)}" data-sample="${esc(tool.sample || '').replace(/\n/g, '&#10;')}">`);
 }
 
@@ -306,10 +342,10 @@ function homePage() {
         <span class="card-nib" aria-hidden="true">✒</span>
       </a>`).join('');
     const count = TOOLS.filter(t => t.category === cat.id).length;
-    return `<section class="folio-chapter reveal" data-category="${cat.id}">
-      <header class="folio-head ink-divider">
+    return `<section class="folio-chapter cabinet-group" data-category="${cat.id}">
+      <header class="cabinet-head">
         <img src="./assets/art/${artFor(cat.id)}" alt="Pig illustration for ${esc(cat.name)}">
-        <div><h2>${esc(cat.name)}</h2>${chapterRule()}<p>${esc(cat.blurb)}</p></div>
+        <h2>${esc(cat.name)}</h2>
         <span class="chapter-count" aria-label="${count} tools">${count}</span>
       </header>
       <div class="catalog">${cards}</div>
@@ -341,13 +377,25 @@ function homePage() {
           <circle class="ink-dot" cx="392" cy="46" r="1.8" fill="#2b2b30"/>
         </svg>
       </div>
-      <div class="hero-search press-console" id="catalog">
-        <label class="kicker" for="tool-search">Search the catalog</label>
+    </section>
+    <section class="folio-showcase reveal" aria-label="Featured tools">
+      ${featured.map((t, i) => `<a class="folio-tile reveal${i === 0 ? ' lead' : ''}" href="./tools/${t.slug}/index.html">
+        <svg class="corner-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 16c6-10 12 8 18-2 3-5 6 2 8 0" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+        <div class="idx">${String(i + 1).padStart(2, '0')}</div>
+        <h2>${esc(t.name)}</h2>
+        <p>${esc(t.quick)}</p>
+      </a>`).join('')}
+    </section>
+    <section class="tools-cabinet reveal" id="catalog" aria-label="All tools">
+      ${cabinetFlourish('tl')}${cabinetFlourish('tr')}${cabinetFlourish('bl')}${cabinetFlourish('br')}
+      ${cabinetCartouche()}
+      <div class="hero-search press-console">
+        <label class="kicker" for="tool-search">Search the tools</label>
         <div class="search-ink">
           <input id="tool-search" type="search" placeholder="Search ${TOOLS.length} text tools..." autocomplete="off">
           <span class="search-ink-line" aria-hidden="true"></span>
         </div>
-        <div class="category-pills" aria-label="Category jump crests">
+        <div class="category-pills" aria-label="Category filters">
           <button class="pill crest" type="button" data-category="all" aria-pressed="true"><span class="crest-mark" aria-hidden="true">✦</span> All</button>
           ${CATEGORIES.map(c => `<button class="pill crest" type="button" data-category="${c.id}" aria-pressed="false"><span class="crest-mark" aria-hidden="true">❦</span> ${esc(c.name)}</button>`).join('')}
         </div>
@@ -361,16 +409,9 @@ function homePage() {
           </label>
         </div>
       </div>
+      <div class="cabinet-groups">${chapters}</div>
+      ${cabinetCartouche()}
     </section>
-    <section class="folio-showcase reveal" aria-label="Featured tools">
-      ${featured.map((t, i) => `<a class="folio-tile reveal${i === 0 ? ' lead' : ''}" href="./tools/${t.slug}/index.html">
-        <svg class="corner-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 16c6-10 12 8 18-2 3-5 6 2 8 0" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
-        <div class="idx">${String(i + 1).padStart(2, '0')}</div>
-        <h2>${esc(t.name)}</h2>
-        <p>${esc(t.quick)}</p>
-      </a>`).join('')}
-    </section>
-    <section class="folio" aria-label="Tool catalog">${chapters}</section>
     <section class="about-folio reveal ink-band" id="about">
       <h2>Made for curious people</h2>
       <p>Built by the Frolicking Piggy team. Pig Pen is a set of private text utility tools. You can count a story, tidy a list, or turn a spreadsheet into JSON. Everything happens on your own computer or tablet. Nothing is uploaded, and you do not need an account.</p>

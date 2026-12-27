@@ -29,6 +29,7 @@ test('generated site files exist', () => {
     assert.equal(exists(`assets/fonts/${font}`), true, font);
   }
   assert.equal(exists('assets/js/charts.js'), true);
+  assert.equal(exists('assets/js/menu.js'), true);
 });
 
 test('each tool page has unique SEO, JSON-LD, and catalog listing', () => {
@@ -108,6 +109,52 @@ test('each tool page has unique SEO, JSON-LD, and catalog listing', () => {
   assert.match(read('tools/word-counter/index.html'), /plate-head/);
 });
 
+function navLinks(html) {
+  return html.match(/<nav class="nav-links"[\s\S]*?<\/nav>/)?.[0] || '';
+}
+
+function toolsMenu(html) {
+  return html.match(/<aside class="tools-menu"[\s\S]*?<\/aside>/)?.[0] || '';
+}
+
+test('navbar drops Catalog and every page lists all tools in the side menu', () => {
+  const pages = [
+    { rel: 'index.html', home: true, slug: '' },
+    ...TOOLS.map(tool => ({ rel: `tools/${tool.slug}/index.html`, home: false, slug: tool.slug, category: tool.category }))
+  ];
+  for (const page of pages) {
+    const html = read(page.rel);
+    const nav = navLinks(html);
+    const menu = toolsMenu(html);
+    assert.equal(nav.includes('Catalog'), false, `${page.rel} navbar still has Catalog`);
+    assert.match(nav, />All tools</);
+    assert.match(nav, />About</);
+    assert.match(html, /id="tools-menu"/);
+    assert.match(html, /id="menu-toggle"/);
+    assert.equal((menu.match(/<details class="menu-group"/g) || []).length, CATEGORIES.length, `${page.rel} category groups`);
+    assert.equal((menu.match(/<a href="/g) || []).length, TOOLS.length, `${page.rel} tool links`);
+    for (const cat of CATEGORIES) {
+      assert.match(menu, new RegExp(`data-category="${cat.id}"`));
+      assert.match(menu, new RegExp(cat.name.replace(/&/g, '&amp;').replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+    }
+    if (page.home) {
+      assert.equal(menu.includes(' open'), false, 'homepage menu groups should start collapsed');
+      assert.equal(menu.includes('aria-current="page"'), false);
+      for (const tool of TOOLS) {
+        assert.equal(menu.includes(`href="./tools/${tool.slug}/index.html"`), true, tool.slug);
+      }
+    } else {
+      const openGroup = menu.match(new RegExp(`<details class="menu-group" open data-category="${page.category}"`));
+      assert.ok(openGroup, `${page.slug} should expand its category`);
+      assert.equal((menu.match(/ open/g) || []).length, 1, `${page.slug} should expand only its category`);
+      assert.match(menu, new RegExp(`href="\\.\\./${page.slug}/index\\.html" aria-current="page"`));
+      for (const tool of TOOLS) {
+        assert.equal(menu.includes(`href="../${tool.slug}/index.html"`), true, `${page.slug} missing ${tool.slug}`);
+      }
+    }
+  }
+});
+
 function visibleCopy(html) {
   const attrs = [...html.matchAll(/\b(?:alt|aria-label|placeholder|title|content|data-sample)="([^"]*)"/gi)].map(m => m[1]);
   const jsonLd = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1] || '';
@@ -156,10 +203,29 @@ test('every tool and category uses a unique existing illustration', () => {
   }
   assert.equal(toolImages.size, 72);
 
-  const categoryImages = [...home.matchAll(/<header class="folio-head ink-divider">\s*<img src="\.\/assets\/art\/([^"]+)"/g)].map(m => m[1]);
+  const categoryImages = [...home.matchAll(/<header class="cabinet-head">\s*<img src="\.\/assets\/art\/([^"]+)"/g)].map(m => m[1]);
   assert.equal(categoryImages.length, CATEGORIES.length);
   assert.equal(new Set(categoryImages).size, 8);
   for (const src of categoryImages) {
     assert.equal(exists(`assets/art/${src}`), true, src);
+  }
+});
+
+test('homepage lists every tool inside one compact filigree enclosure', () => {
+  const home = read('index.html');
+  const start = home.indexOf('<section class="tools-cabinet');
+  const end = home.indexOf('<section class="about-folio');
+  const cabinet = start >= 0 && end > start ? home.slice(start, end) : '';
+  assert.match(home, /class="tools-cabinet reveal" id="catalog"/);
+  assert.equal((cabinet.match(/class="cabinet-flourish /g) || []).length, 4);
+  assert.equal((cabinet.match(/class="cabinet-cartouche"/g) || []).length, 2);
+  assert.equal((cabinet.match(/class="folio-chapter cabinet-group"/g) || []).length, CATEGORIES.length);
+  assert.equal((cabinet.match(/class="tool-card /g) || []).length, TOOLS.length);
+  assert.match(cabinet, /id="tool-search"/);
+  assert.equal(home.includes('class="folio"'), false);
+  assert.equal(home.includes('folio-head ink-divider'), false);
+  for (const tool of TOOLS) {
+    assert.equal(cabinet.includes(`./tools/${tool.slug}/index.html`), true, tool.slug);
+    assert.equal(cabinet.includes(`./assets/art/tools/${tool.slug}.webp`), true, tool.slug);
   }
 });
