@@ -10,41 +10,44 @@
   <meta property="og:description" content="See the most common words and short phrases, with optional stop-word hiding.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://angadsinghkataria.github.io/PigPen/tools/keyword-density/">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://angadsinghkataria.github.io/PigPen/assets/art/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Keyword Density Analyzer — See which words repeat | Pig Pen">
   <meta name="twitter:description" content="See the most common words and short phrases, with optional stop-word hiding.">
-  <link rel="icon" href="../../assets/svg/pig-badge.svg" type="image/svg+xml">
+  <meta name="twitter:image" content="https://angadsinghkataria.github.io/PigPen/assets/art/og-card.png">
+  <link rel="icon" href="../../assets/art/pig-seal.webp" type="image/webp">
   <link rel="stylesheet" href="../../assets/css/pigpen.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Keyword Density Analyzer","url":"https://angadsinghkataria.github.io/PigPen/tools/keyword-density/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","description":"See the most common words and short phrases, with optional stop-word hiding.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does Keyword Density Analyzer do?","acceptedAnswer":{"@type":"Answer","text":"The Keyword Density Analyzer shows which words appear most often in your text. See the most common words and short phrases, with optional stop-word hiding."}},{"@type":"Question","name":"How do I use Keyword Density Analyzer?","acceptedAnswer":{"@type":"Answer","text":"Choose 1-word, 2-word, or 3-word phrases and hide tiny helper words if you want. Then copy or download the result."}},{"@type":"Question","name":"When is Keyword Density Analyzer useful?","acceptedAnswer":{"@type":"Answer","text":"Keyword Density Analyzer helps when you need this exact job: See the most common words and short phrases, with optional stop-word hiding."}},{"@type":"Question","name":"Does Keyword Density Analyzer upload my text?","acceptedAnswer":{"@type":"Answer","text":"No. Keyword Density Analyzer runs only in your browser, so the words stay on this device."}},{"@type":"Question","name":"Can I try Keyword Density Analyzer with example text?","acceptedAnswer":{"@type":"Answer","text":"Yes. Try a sample loads example text for Keyword Density Analyzer, then the result updates."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pig Pen","item":"https://angadsinghkataria.github.io/PigPen/"},{"@type":"ListItem","position":2,"name":"Keyword Density Analyzer","item":"https://angadsinghkataria.github.io/PigPen/tools/keyword-density/"}]}]}</script>
 </head>
 <body data-tool="keyword-density" data-sample="ink ink pig barn ink calligraphy pig pen ink">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
-    <a class="brand" href="../../index.html"><img src="../../assets/svg/pig-count.svg" alt=""> Pig Pen</a>
-    <nav class="nav-links" aria-label="Barn navigation">
+    <a class="brand" href="../../index.html"><img src="../../assets/art/pig-seal.webp" alt=""> PIG PEN</a>
+    <nav class="nav-links" aria-label="Studio navigation">
       <a href="../../index.html">All tools</a>
       <a href="../../index.html#catalog">Catalog</a>
       <a href="../../index.html#about">About</a>
+      <span class="kbd" title="Press / to search">/</span>
     </nav>
   </header>
   
   <main id="main">
-    <nav aria-label="Breadcrumb"><a href="../../index.html">Pig Pen</a> / Keyword Density Analyzer</nav>
     <article>
-      <header class="hero tool-hero">
+      <header class="tool-mast">
         <div>
-          <p class="badge"><img src="../../assets/svg/pig-count.svg" alt=""> Count &amp; Measure</p>
+          <p class="crumb"><a href="../../index.html">Pig Pen</a> / Count &amp; Measure / Keyword Density Analyzer</p>
+          <p class="badge">Count &amp; Measure</p>
           <h1>Keyword Density Analyzer</h1>
           <p class="lede">See the most common words and short phrases, with optional stop-word hiding.</p>
         </div>
-        <div class="hero-art"><img src="../../assets/svg/pig-hero.svg" alt="Ornate calligraphy pig with ink flourishes"></div>
+        <img class="ink-art" src="../../assets/art/pig-quill.webp" alt="Calligraphic pig for Count &amp; Measure">
       </header>
-      <img class="flourish" src="../../assets/svg/ink-flourish.svg" alt="">
-      <section class="quick-answer"><h2>Quick Answer</h2><p>The Keyword Density Analyzer shows which words appear most often in your text.</p></section>
-      <section class="how-to"><h2>How to use it</h2><ol><li>Paste your own text into Keyword Density Analyzer, or tap Try a sample.</li><li>Choose 1-word, 2-word, or 3-word phrases and hide tiny helper words if you want.</li><li>Read the live Keyword Density Analyzer result, then Copy or Download it.</li></ol></section>
-      
-      <section class="panel">
-        <h2>Try it</h2>
+      <section class="workbench">
+        <div class="workbench-toolbar">
+          <h2>Workbench</h2>
+          <p>Paste, try a sample, and copy the result. Everything stays on this device.</p>
+        </div>
+        
         <div class="tool-options"><label>Phrase size <select name="ngram"><option value="1">1 word</option><option value="2">2 words</option><option value="3">3 words</option></select></label><label><input name="stopwords" type="checkbox" checked> Hide tiny helper words</label></div>
         <div class="tool-layout">
           <label>Your text<textarea id="input" spellcheck="false">ink ink pig barn ink calligraphy pig pen ink</textarea></label>
@@ -63,8 +66,16 @@
         <div class="stats-grid" id="stats"></div>
         <div id="extra"></div>
       </section>
-      <section class="faq"><h2>FAQ</h2><details><summary>What does Keyword Density Analyzer do?</summary><p>The Keyword Density Analyzer shows which words appear most often in your text. See the most common words and short phrases, with optional stop-word hiding.</p></details><details><summary>How do I use Keyword Density Analyzer?</summary><p>Choose 1-word, 2-word, or 3-word phrases and hide tiny helper words if you want. Then copy or download the result.</p></details><details><summary>When is Keyword Density Analyzer useful?</summary><p>Keyword Density Analyzer helps when you need this exact job: See the most common words and short phrases, with optional stop-word hiding.</p></details><details><summary>Does Keyword Density Analyzer upload my text?</summary><p>No. Keyword Density Analyzer runs only in your browser, so the words stay on this device.</p></details><details><summary>Can I try Keyword Density Analyzer with example text?</summary><p>Yes. Try a sample loads example text for Keyword Density Analyzer, then the result updates.</p></details></section>
-      <section class="related"><h2>Related tools</h2><ul><li><a href="../word-frequency/index.html">Word Frequency Counter</a></li><li><a href="../word-counter/index.html">Word Counter</a></li><li><a href="../anagram-solver/index.html">Anagram Solver</a></li></ul></section>
+      <section class="guide-band">
+        <div>
+          <section class="quick-answer"><h2>Quick Answer</h2><p>The Keyword Density Analyzer shows which words appear most often in your text.</p></section>
+          <section class="how-to"><h2>How to use it</h2><ol><li>Paste your own text into Keyword Density Analyzer, or tap Try a sample.</li><li>Choose 1-word, 2-word, or 3-word phrases and hide tiny helper words if you want.</li><li>Read the live Keyword Density Analyzer result, then Copy or Download it.</li></ol></section>
+        </div>
+        <div>
+          <section class="faq"><h2>FAQ</h2><details><summary>What does Keyword Density Analyzer do?</summary><p>The Keyword Density Analyzer shows which words appear most often in your text. See the most common words and short phrases, with optional stop-word hiding.</p></details><details><summary>How do I use Keyword Density Analyzer?</summary><p>Choose 1-word, 2-word, or 3-word phrases and hide tiny helper words if you want. Then copy or download the result.</p></details><details><summary>When is Keyword Density Analyzer useful?</summary><p>Keyword Density Analyzer helps when you need this exact job: See the most common words and short phrases, with optional stop-word hiding.</p></details><details><summary>Does Keyword Density Analyzer upload my text?</summary><p>No. Keyword Density Analyzer runs only in your browser, so the words stay on this device.</p></details><details><summary>Can I try Keyword Density Analyzer with example text?</summary><p>Yes. Try a sample loads example text for Keyword Density Analyzer, then the result updates.</p></details></section>
+          <section class="related"><h2>Related tools</h2><ul><li><a href="../word-frequency/index.html">Word Frequency Counter</a></li><li><a href="../word-counter/index.html">Word Counter</a></li><li><a href="../anagram-solver/index.html">Anagram Solver</a></li></ul></section>
+        </div>
+      </section>
     </article>
   </main>
   <script type="module" src="../../assets/js/tool.js"></script>

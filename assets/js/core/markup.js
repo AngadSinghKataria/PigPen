@@ -43,6 +43,8 @@ function escapeHtml(s) {
 
 function sanitizeUrl(url) {
   const u = String(url || '').trim();
+  if (/[\u0000-\u001F\s]/.test(u)) return '#';
+  if (/^(javascript|data|vbscript|file):/i.test(u)) return '#';
   if (/^(https?:|mailto:|\/|#|\.\/|\.\.\/)/i.test(u)) return u;
   return '#';
 }

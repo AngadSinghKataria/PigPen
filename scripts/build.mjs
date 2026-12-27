@@ -14,8 +14,24 @@ function rel(fromDepth, target) {
   return (fromDepth ? '../'.repeat(fromDepth) : './') + target;
 }
 
+const CATEGORY_ART = {
+  count: 'pig-quill.webp',
+  style: 'pig-quill.webp',
+  clean: 'pig-barn.webp',
+  format: 'pig-barn.webp',
+  extract: 'pig-detective.webp',
+  convert: 'pig-detective.webp',
+  generate: 'pig-machine.webp',
+  power: 'pig-machine.webp'
+};
+
+function artFor(category) {
+  return CATEGORY_ART[category] || 'pig-hero.webp';
+}
+
 function layout({ depth, title, description, canonical, jsonLd, body, current = '' }) {
   const prefix = depth ? '../'.repeat(depth) : './';
+  const ogImage = `${SITE}/assets/art/og-card.png`;
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -28,21 +44,24 @@ function layout({ depth, title, description, canonical, jsonLd, body, current = 
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:type" content="website">
   <meta property="og:url" content="${esc(canonical)}">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="${esc(ogImage)}">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${esc(title)}">
   <meta name="twitter:description" content="${esc(description)}">
-  <link rel="icon" href="${prefix}assets/svg/pig-badge.svg" type="image/svg+xml">
+  <meta name="twitter:image" content="${esc(ogImage)}">
+  <link rel="icon" href="${prefix}assets/art/pig-seal.webp" type="image/webp">
   <link rel="stylesheet" href="${prefix}assets/css/pigpen.css">
   <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
-    <a class="brand" href="${prefix}index.html"><img src="${prefix}assets/svg/pig-count.svg" alt=""> Pig Pen</a>
-    <nav class="nav-links" aria-label="Barn navigation">
+    <a class="brand" href="${prefix}index.html"><img src="${prefix}assets/art/pig-seal.webp" alt=""> PIG PEN</a>
+    <nav class="nav-links" aria-label="Studio navigation">
       <a href="${prefix}index.html"${current === 'home' ? ' aria-current="page"' : ''}>All tools</a>
       <a href="${prefix}index.html#catalog">Catalog</a>
       <a href="${prefix}index.html#about">About</a>
+      <span class="kbd" title="Press / to search">/</span>
     </nav>
   </header>
   ${body}
@@ -107,7 +126,7 @@ function toolPage(tool) {
 
   const special = [];
   if (tool.slug === 'pipeline-builder') {
-    special.push(`<div class="panel"><h2>Pipeline steps</h2><div id="pipeline-palette" class="actions">
+    special.push(`<div class="workbench-special"><h2>Pipeline steps</h2><div id="pipeline-palette" class="actions">
       ${['trim','dedupe-lines','sort-lines','uppercase','lowercase','json-pretty','csv-to-json','base64-encode','strip-html','regex-replace'].map(op => `<button type="button" data-op="${op}">${op}</button>`).join('')}
     </div><div id="pipeline-canvas" class="pipeline-canvas" aria-label="Pipeline canvas"></div></div>`);
   }
@@ -142,24 +161,25 @@ function toolPage(tool) {
   };
 
   const cat = CATEGORIES.find(c => c.id === tool.category);
+  const vignette = artFor(tool.category);
   const body = `
   <main id="main">
-    <nav aria-label="Breadcrumb"><a href="../../index.html">Pig Pen</a> / ${esc(tool.name)}</nav>
     <article>
-      <header class="hero tool-hero">
+      <header class="tool-mast">
         <div>
-          <p class="badge"><img src="../../assets/svg/pig-${esc(tool.category)}.svg" alt=""> ${esc(cat?.name || '')}</p>
+          <p class="crumb"><a href="../../index.html">Pig Pen</a> / ${esc(cat?.name || '')} / ${esc(tool.name)}</p>
+          <p class="badge">${esc(cat?.name || '')}</p>
           <h1>${esc(tool.name)}</h1>
           <p class="lede">${esc(tool.description)}</p>
         </div>
-        <div class="hero-art"><img src="../../assets/svg/pig-hero.svg" alt="Ornate calligraphy pig with ink flourishes"></div>
+        <img class="ink-art" src="../../assets/art/${vignette}" alt="Calligraphic pig for ${esc(cat?.name || 'this tool')}">
       </header>
-      <img class="flourish" src="../../assets/svg/ink-flourish.svg" alt="">
-      <section class="quick-answer"><h2>Quick Answer</h2><p>${esc(tool.quick)}</p></section>
-      <section class="how-to"><h2>How to use it</h2><ol>${tool.howTo.map(s => `<li>${esc(s)}</li>`).join('')}</ol></section>
-      ${special.join('\n')}
-      <section class="panel">
-        <h2>Try it</h2>
+      <section class="workbench">
+        <div class="workbench-toolbar">
+          <h2>Workbench</h2>
+          <p>Paste, try a sample, and copy the result. Everything stays on this device.</p>
+        </div>
+        ${special.join('\n')}
         <div class="tool-options">${optionControls(tool)}</div>
         <div class="tool-layout">
           <label>Your text<textarea id="input" spellcheck="false">${esc(tool.sample || '')}</textarea></label>
@@ -178,8 +198,16 @@ function toolPage(tool) {
         <div class="stats-grid" id="stats"></div>
         <div id="extra"></div>
       </section>
-      <section class="faq"><h2>FAQ</h2>${tool.faqs.map(f => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('')}</section>
-      <section class="related"><h2>Related tools</h2><ul>${related.map(t => `<li><a href="../${t.slug}/index.html">${esc(t.name)}</a></li>`).join('')}</ul></section>
+      <section class="guide-band">
+        <div>
+          <section class="quick-answer"><h2>Quick Answer</h2><p>${esc(tool.quick)}</p></section>
+          <section class="how-to"><h2>How to use it</h2><ol>${tool.howTo.map(s => `<li>${esc(s)}</li>`).join('')}</ol></section>
+        </div>
+        <div>
+          <section class="faq"><h2>FAQ</h2>${tool.faqs.map(f => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('')}</section>
+          <section class="related"><h2>Related tools</h2><ul>${related.map(t => `<li><a href="../${t.slug}/index.html">${esc(t.name)}</a></li>`).join('')}</ul></section>
+        </div>
+      </section>
     </article>
   </main>
   <script type="module" src="../../assets/js/tool.js"></script>`;
@@ -208,13 +236,13 @@ function homePage() {
   const chapters = CATEGORIES.map(cat => {
     const cards = TOOLS.filter(t => t.category === cat.id).map(t => `
       <a class="tool-card" href="./tools/${t.slug}/index.html" data-category="${t.category}" data-search="${esc(`${t.name} ${t.description} ${t.category}`)}">
-        <span class="badge"><img src="./assets/svg/pig-${cat.id}.svg" alt=""> ${esc(cat.name)}</span>
+        <span class="badge">${esc(cat.name)}</span>
         <h2>${esc(t.name)}</h2>
         <p>${esc(t.quick)}</p>
       </a>`).join('');
     return `<section class="folio-chapter" data-category="${cat.id}">
       <header class="folio-head">
-        <img src="./assets/svg/pig-${cat.id}.svg" alt="">
+        <img src="./assets/art/${artFor(cat.id)}" alt="Calligraphic pig for ${esc(cat.name)}">
         <div><h2>${esc(cat.name)}</h2><p>${esc(cat.blurb)}</p></div>
       </header>
       <div class="catalog">${cards}</div>
@@ -222,36 +250,46 @@ function homePage() {
   }).join('');
   const body = `
   <main id="main">
-    <section class="masthead">
-      <img class="corner corner-tl" src="./assets/svg/corner-ornament.svg" alt="">
-      <img class="corner corner-br" src="./assets/svg/corner-ornament.svg" alt="">
+    <section class="hero-studio">
       <div>
-        <p class="kicker">Ink folio · private text studio</p>
-        <h1>Pig Pen</h1>
+        <p class="kicker">Ink studio · private text tools</p>
+        <h1>Pig <em>Pen</em></h1>
+        <svg class="flourish-underline" viewBox="0 0 280 28" aria-hidden="true">
+          <path class="flourish-draw" d="M6 18c28-16 48 10 78-2 26-10 42 8 70-1 24-8 40 9 68-2 18-7 36 6 52 1" fill="none" stroke="#111" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
         <p class="lede">A quiet calligraphy desk for words. Count, clean, convert, and play with text in your browser — no accounts, no uploads, just paper, ink, and a pig drawn with a real pen.</p>
       </div>
-      <div class="hero-art"><img src="./assets/svg/pig-hero.svg" alt="Ornate calligraphy pig blinking, wiggling its snout, and curling its tail"></div>
-    </section>
-    <img class="flourish" src="./assets/svg/ink-flourish.svg" alt="">
-    <section class="quick-answer"><h2>Quick Answer</h2><p>Pig Pen is a free set of ${TOOLS.length} text tools that run entirely on your device. Search the catalog, open a tool, paste text, and copy the result.</p></section>
-    <section class="featured-ribbon" aria-label="Featured tools">
-      ${featured.map((t, i) => `<a class="feature-card${i === 0 ? ' lead' : ''}" href="./tools/${t.slug}/index.html"><span class="badge">${esc(CATEGORIES.find(c => c.id === t.category)?.name || '')}</span><h2>${esc(t.name)}</h2><p>${esc(t.quick)}</p></a>`).join('')}
-    </section>
-    <section class="search-bar" id="catalog">
-      <div class="search-row">
-        <label>Search tools <input id="tool-search" type="search" placeholder="Try “count”, “json”, or “redact”"></label>
-        <label>Category
-          <select id="tool-category">
-            <option value="all">All categories</option>
-            ${CATEGORIES.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join('')}
-          </select>
-        </label>
+      <div class="hero-pig">
+        <img class="ink-art ink-float" src="./assets/art/pig-hero.webp" alt="Calligraphic pig standing on ornamental ink flourishes">
+        <svg class="ink-flourish" viewBox="0 0 420 80" aria-hidden="true">
+          <path class="flourish-draw" d="M8 48c40-28 70 22 112-4 38-24 62 18 104-6 40-22 68 16 110-4 32-16 58 12 78 2" fill="none" stroke="#2b2b30" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
       </div>
-      <div class="category-pills">
-        <button class="pill" type="button" data-category="all" aria-pressed="true">All</button>
-        ${CATEGORIES.map(c => `<button class="pill" type="button" data-category="${c.id}" aria-pressed="false">${esc(c.name)}</button>`).join('')}
+      <div class="hero-search" id="catalog">
+        <label class="kicker" for="tool-search">Search the catalog</label>
+        <input id="tool-search" type="search" placeholder="Search ${TOOLS.length} text tools..." autocomplete="off">
+        <div class="category-pills">
+          <button class="pill" type="button" data-category="all" aria-pressed="true">All</button>
+          ${CATEGORIES.map(c => `<button class="pill" type="button" data-category="${c.id}" aria-pressed="false">${esc(c.name)}</button>`).join('')}
+        </div>
+        <div class="search-meta">
+          <p id="visible-count" class="live-feedback">${TOOLS.length} tools ready</p>
+          <label>Category
+            <select id="tool-category">
+              <option value="all">All categories</option>
+              ${CATEGORIES.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join('')}
+            </select>
+          </label>
+        </div>
       </div>
-      <p id="visible-count" class="live-feedback">${TOOLS.length} tools ready</p>
+    </section>
+    <section class="folio-showcase" aria-label="Featured tools">
+      ${featured.map((t, i) => `<a class="folio-tile${i === 0 ? ' lead' : ''}" href="./tools/${t.slug}/index.html">
+        <svg class="corner-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 16c6-10 12 8 18-2 3-5 6 2 8 0" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+        <div class="idx">${String(i + 1).padStart(2, '0')}</div>
+        <h2>${esc(t.name)}</h2>
+        <p>${esc(t.quick)}</p>
+      </a>`).join('')}
     </section>
     <section class="folio" aria-label="Tool catalog">${chapters}</section>
     <section class="about-folio" id="about">

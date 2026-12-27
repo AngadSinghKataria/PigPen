@@ -32,11 +32,30 @@ function setFeedback(msg) {
 
 function setStats(pairs) {
   if (!statsEl) return;
-  statsEl.innerHTML = pairs.map(([k, v]) => `<div class="stat"><span>${k}</span><strong>${escapeHtml(String(v))}</strong></div>`).join('');
+  statsEl.innerHTML = pairs.map(([k, v]) => `<div class="stat"><span>${escapeHtml(String(k))}</span><strong>${escapeHtml(String(v))}</strong></div>`).join('');
 }
 
 function escapeHtml(s) {
-  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  return String(s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+const PIPE_OPS = new Set(['trim', 'dedupe-lines', 'sort-lines', 'uppercase', 'lowercase', 'json-pretty', 'csv-to-json', 'base64-encode', 'strip-html', 'regex-replace']);
+
+function readPipeline() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem('pigpen-pipeline') || '[]');
+    if (!Array.isArray(parsed)) return [];
+    return parsed
+      .filter(n => n && PIPE_OPS.has(n.op))
+      .map((n, i) => ({ id: String(n.id || i), op: n.op }));
+  } catch {
+    return [];
+  }
 }
 
 function download(filename, content, type = 'text/plain') {
@@ -380,7 +399,7 @@ async function run() {
       case 'unformatter': {
         const r = power.unformatText(text);
         output = r.cleaned;
-        if (extraEl) extraEl.innerHTML = `<pre>${escapeHtml(r.highlighted)}</pre><p>${r.count} hidden or look-alike marks found.</p>`;
+        if (extraEl) extraEl.innerHTML = `<pre>${escapeHtml(r.highlighted)}</pre><p>${escapeHtml(String(r.count))} hidden or look-alike marks found.</p>`;
         pairs = [['Findings', r.count]];
         break;
       }
@@ -428,7 +447,7 @@ async function run() {
         });
         window.__pigMatches = matches;
         if (extraEl) {
-          extraEl.innerHTML = matches.map(m => `<label><input type="checkbox" data-mid="${escapeHtml(m.id)}" ${m.selected ? 'checked' : ''}> ${escapeHtml(m.type)}: ${escapeHtml(m.value)} <small>${m.confidence}</small></label>`).join('') || '<p>No matches yet.</p>';
+          extraEl.innerHTML = matches.map(m => `<label><input type="checkbox" data-mid="${escapeHtml(m.id)}" ${m.selected ? 'checked' : ''}> ${escapeHtml(m.type)}: ${escapeHtml(m.value)} <small>${escapeHtml(m.confidence)}</small></label>`).join('') || '<p>No matches yet.</p>';
           extraEl.querySelectorAll('input').forEach(inp => inp.addEventListener('change', run));
         }
         const selected = new Set(Array.from(document.querySelectorAll('[data-mid]:checked')).map(el => el.dataset.mid));
@@ -437,7 +456,7 @@ async function run() {
         break;
       }
       case 'pipeline-builder': {
-        const nodes = JSON.parse(localStorage.getItem('pigpen-pipeline') || '[]');
+        const nodes = readPipeline();
         const r = power.runPipeline(text, nodes);
         output = r.output;
         if (extraEl) extraEl.innerHTML = r.steps.map(s => `<div class="stat"><strong>${escapeHtml(s.op)}</strong><pre>${escapeHtml(s.error || s.output)}</pre></div>`).join('');
@@ -532,8 +551,8 @@ function bindPipeline() {
   if (!canvas) return;
   const palette = $('pipeline-palette');
   const render = () => {
-    const nodes = JSON.parse(localStorage.getItem('pigpen-pipeline') || '[]');
-    canvas.innerHTML = nodes.map((n, i) => `${i ? '<img class="pipe-arrow" src="../../assets/svg/pipe-arrow.svg" alt="">' : ''}<article class="pipe-node" draggable="true" data-i="${i}"><div class="pipe-node-head"><span class="pipe-handle" title="Drag to reorder" aria-hidden="true">⋮⋮</span><span class="pipe-step">${i + 1}</span><button class="pipe-remove" data-del="${i}" type="button">Remove</button></div><div class="pipe-node-body">${n.op}</div></article>`).join('') || '<p>Tap a step above to begin. Arrows show the order.</p>';
+    const nodes = readPipeline();
+    canvas.innerHTML = nodes.map((n, i) => `${i ? '<img class="pipe-arrow" src="../../assets/svg/pipe-arrow.svg" alt="">' : ''}<article class="pipe-node" draggable="true" data-i="${i}"><div class="pipe-node-head"><span class="pipe-handle" title="Drag to reorder" aria-hidden="true">⋮⋮</span><span class="pipe-step">${i + 1}</span><button class="pipe-remove" data-del="${i}" type="button">Remove</button></div><div class="pipe-node-body">${escapeHtml(n.op)}</div></article>`).join('') || '<p>Tap a step above to begin. Arrows show the order.</p>';
     canvas.querySelectorAll('[data-del]').forEach(btn => btn.addEventListener('click', () => {
       const next = nodes.filter((_, i) => i !== Number(btn.dataset.del));
       localStorage.setItem('pigpen-pipeline', JSON.stringify(next));
@@ -556,7 +575,8 @@ function bindPipeline() {
     });
   };
   palette?.querySelectorAll('[data-op]').forEach(btn => btn.addEventListener('click', () => {
-    const nodes = JSON.parse(localStorage.getItem('pigpen-pipeline') || '[]');
+    const nodes = readPipeline();
+    if (!PIPE_OPS.has(btn.dataset.op)) return;
     nodes.push({ id: String(Date.now()), op: btn.dataset.op });
     localStorage.setItem('pigpen-pipeline', JSON.stringify(nodes));
     render(); run();
@@ -569,7 +589,15 @@ function bindPipeline() {
   $('btn-import-pipe')?.addEventListener('click', () => {
     const raw = prompt('Paste pipeline JSON');
     if (!raw) return;
-    localStorage.setItem('pigpen-pipeline', raw);
+    try {
+      const parsed = JSON.parse(raw);
+      if (!Array.isArray(parsed)) throw new Error('not a list');
+      const safe = parsed.filter(n => n && PIPE_OPS.has(n.op)).map((n, i) => ({ id: String(n.id || i), op: n.op }));
+      localStorage.setItem('pigpen-pipeline', JSON.stringify(safe));
+    } catch {
+      setFeedback('That pipeline JSON could not be imported.');
+      return;
+    }
     render(); run();
   });
   render();

@@ -31,4 +31,12 @@ pills.forEach(p => p.addEventListener('click', () => {
   if (category) category.value = p.dataset.category;
   applyFilters();
 }));
+document.addEventListener('keydown', (event) => {
+  if (event.key !== '/' || event.metaKey || event.ctrlKey || event.altKey) return;
+  const tag = (event.target && event.target.tagName) || '';
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+  if (!search) return;
+  event.preventDefault();
+  search.focus();
+});
 applyFilters();

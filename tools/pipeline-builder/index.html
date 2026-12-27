@@ -10,43 +10,46 @@
   <meta property="og:description" content="Drag text-processing steps into a pipeline, inspect each node, and save or load JSON recipes.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://angadsinghkataria.github.io/PigPen/tools/pipeline-builder/">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://angadsinghkataria.github.io/PigPen/assets/art/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Visual Pipeline Builder — Chain text steps | Pig Pen">
   <meta name="twitter:description" content="Drag text-processing steps into a pipeline, inspect each node, and save or load JSON recipes.">
-  <link rel="icon" href="../../assets/svg/pig-badge.svg" type="image/svg+xml">
+  <meta name="twitter:image" content="https://angadsinghkataria.github.io/PigPen/assets/art/og-card.png">
+  <link rel="icon" href="../../assets/art/pig-seal.webp" type="image/webp">
   <link rel="stylesheet" href="../../assets/css/pigpen.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Visual Pipeline Builder","url":"https://angadsinghkataria.github.io/PigPen/tools/pipeline-builder/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","description":"Drag text-processing steps into a pipeline, inspect each node, and save or load JSON recipes.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does Visual Pipeline Builder do?","acceptedAnswer":{"@type":"Answer","text":"The Pipeline Builder lets you chain steps like trim, replace, and JSON pretty-print, and peek at every stage. Drag text-processing steps into a pipeline, inspect each node, and save or load JSON recipes."}},{"@type":"Question","name":"How do I use Visual Pipeline Builder?","acceptedAnswer":{"@type":"Answer","text":"Add steps such as trim and json-pretty, load a preset, and inspect each node. Then copy or download the result."}},{"@type":"Question","name":"When is Visual Pipeline Builder useful?","acceptedAnswer":{"@type":"Answer","text":"Visual Pipeline Builder helps when you need this exact job: Drag text-processing steps into a pipeline, inspect each node, and save or load JSON recipes."}},{"@type":"Question","name":"Does Visual Pipeline Builder upload my text?","acceptedAnswer":{"@type":"Answer","text":"No. Visual Pipeline Builder runs only in your browser, so the words stay on this device."}},{"@type":"Question","name":"Can I try Visual Pipeline Builder with example text?","acceptedAnswer":{"@type":"Answer","text":"Yes. Try a sample loads example text for Visual Pipeline Builder, then the result updates."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pig Pen","item":"https://angadsinghkataria.github.io/PigPen/"},{"@type":"ListItem","position":2,"name":"Visual Pipeline Builder","item":"https://angadsinghkataria.github.io/PigPen/tools/pipeline-builder/"}]}]}</script>
 </head>
 <body data-tool="pipeline-builder" data-sample="  {&quot;barn&quot;:&quot;north&quot;}  ">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
-    <a class="brand" href="../../index.html"><img src="../../assets/svg/pig-count.svg" alt=""> Pig Pen</a>
-    <nav class="nav-links" aria-label="Barn navigation">
+    <a class="brand" href="../../index.html"><img src="../../assets/art/pig-seal.webp" alt=""> PIG PEN</a>
+    <nav class="nav-links" aria-label="Studio navigation">
       <a href="../../index.html">All tools</a>
       <a href="../../index.html#catalog">Catalog</a>
       <a href="../../index.html#about">About</a>
+      <span class="kbd" title="Press / to search">/</span>
     </nav>
   </header>
   
   <main id="main">
-    <nav aria-label="Breadcrumb"><a href="../../index.html">Pig Pen</a> / Visual Pipeline Builder</nav>
     <article>
-      <header class="hero tool-hero">
+      <header class="tool-mast">
         <div>
-          <p class="badge"><img src="../../assets/svg/pig-power.svg" alt=""> Power Ink Tools</p>
+          <p class="crumb"><a href="../../index.html">Pig Pen</a> / Power Ink Tools / Visual Pipeline Builder</p>
+          <p class="badge">Power Ink Tools</p>
           <h1>Visual Pipeline Builder</h1>
           <p class="lede">Drag text-processing steps into a pipeline, inspect each node, and save or load JSON recipes.</p>
         </div>
-        <div class="hero-art"><img src="../../assets/svg/pig-hero.svg" alt="Ornate calligraphy pig with ink flourishes"></div>
+        <img class="ink-art" src="../../assets/art/pig-machine.webp" alt="Calligraphic pig for Power Ink Tools">
       </header>
-      <img class="flourish" src="../../assets/svg/ink-flourish.svg" alt="">
-      <section class="quick-answer"><h2>Quick Answer</h2><p>The Pipeline Builder lets you chain steps like trim, replace, and JSON pretty-print, and peek at every stage.</p></section>
-      <section class="how-to"><h2>How to use it</h2><ol><li>Paste your own text into Visual Pipeline Builder, or tap Try a sample.</li><li>Add steps such as trim and json-pretty, load a preset, and inspect each node.</li><li>Read the live Visual Pipeline Builder result, then Copy or Download it.</li></ol></section>
-      <div class="panel"><h2>Pipeline steps</h2><div id="pipeline-palette" class="actions">
+      <section class="workbench">
+        <div class="workbench-toolbar">
+          <h2>Workbench</h2>
+          <p>Paste, try a sample, and copy the result. Everything stays on this device.</p>
+        </div>
+        <div class="workbench-special"><h2>Pipeline steps</h2><div id="pipeline-palette" class="actions">
       <button type="button" data-op="trim">trim</button><button type="button" data-op="dedupe-lines">dedupe-lines</button><button type="button" data-op="sort-lines">sort-lines</button><button type="button" data-op="uppercase">uppercase</button><button type="button" data-op="lowercase">lowercase</button><button type="button" data-op="json-pretty">json-pretty</button><button type="button" data-op="csv-to-json">csv-to-json</button><button type="button" data-op="base64-encode">base64-encode</button><button type="button" data-op="strip-html">strip-html</button><button type="button" data-op="regex-replace">regex-replace</button>
     </div><div id="pipeline-canvas" class="pipeline-canvas" aria-label="Pipeline canvas"></div></div>
-      <section class="panel">
-        <h2>Try it</h2>
         <div class="tool-options"></div>
         <div class="tool-layout">
           <label>Your text<textarea id="input" spellcheck="false">  {&quot;barn&quot;:&quot;north&quot;}  </textarea></label>
@@ -65,8 +68,16 @@
         <div class="stats-grid" id="stats"></div>
         <div id="extra"></div>
       </section>
-      <section class="faq"><h2>FAQ</h2><details><summary>What does Visual Pipeline Builder do?</summary><p>The Pipeline Builder lets you chain steps like trim, replace, and JSON pretty-print, and peek at every stage. Drag text-processing steps into a pipeline, inspect each node, and save or load JSON recipes.</p></details><details><summary>How do I use Visual Pipeline Builder?</summary><p>Add steps such as trim and json-pretty, load a preset, and inspect each node. Then copy or download the result.</p></details><details><summary>When is Visual Pipeline Builder useful?</summary><p>Visual Pipeline Builder helps when you need this exact job: Drag text-processing steps into a pipeline, inspect each node, and save or load JSON recipes.</p></details><details><summary>Does Visual Pipeline Builder upload my text?</summary><p>No. Visual Pipeline Builder runs only in your browser, so the words stay on this device.</p></details><details><summary>Can I try Visual Pipeline Builder with example text?</summary><p>Yes. Try a sample loads example text for Visual Pipeline Builder, then the result updates.</p></details></section>
-      <section class="related"><h2>Related tools</h2><ul><li><a href="../batch-processor/index.html">Multi-File Batch Text Processor</a></li><li><a href="../json-formatter/index.html">JSON Formatter / Validator</a></li><li><a href="../find-and-replace/index.html">Find and Replace</a></li></ul></section>
+      <section class="guide-band">
+        <div>
+          <section class="quick-answer"><h2>Quick Answer</h2><p>The Pipeline Builder lets you chain steps like trim, replace, and JSON pretty-print, and peek at every stage.</p></section>
+          <section class="how-to"><h2>How to use it</h2><ol><li>Paste your own text into Visual Pipeline Builder, or tap Try a sample.</li><li>Add steps such as trim and json-pretty, load a preset, and inspect each node.</li><li>Read the live Visual Pipeline Builder result, then Copy or Download it.</li></ol></section>
+        </div>
+        <div>
+          <section class="faq"><h2>FAQ</h2><details><summary>What does Visual Pipeline Builder do?</summary><p>The Pipeline Builder lets you chain steps like trim, replace, and JSON pretty-print, and peek at every stage. Drag text-processing steps into a pipeline, inspect each node, and save or load JSON recipes.</p></details><details><summary>How do I use Visual Pipeline Builder?</summary><p>Add steps such as trim and json-pretty, load a preset, and inspect each node. Then copy or download the result.</p></details><details><summary>When is Visual Pipeline Builder useful?</summary><p>Visual Pipeline Builder helps when you need this exact job: Drag text-processing steps into a pipeline, inspect each node, and save or load JSON recipes.</p></details><details><summary>Does Visual Pipeline Builder upload my text?</summary><p>No. Visual Pipeline Builder runs only in your browser, so the words stay on this device.</p></details><details><summary>Can I try Visual Pipeline Builder with example text?</summary><p>Yes. Try a sample loads example text for Visual Pipeline Builder, then the result updates.</p></details></section>
+          <section class="related"><h2>Related tools</h2><ul><li><a href="../batch-processor/index.html">Multi-File Batch Text Processor</a></li><li><a href="../json-formatter/index.html">JSON Formatter / Validator</a></li><li><a href="../find-and-replace/index.html">Find and Replace</a></li></ul></section>
+        </div>
+      </section>
     </article>
   </main>
   <script type="module" src="../../assets/js/tool.js"></script>

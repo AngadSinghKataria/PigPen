@@ -83,6 +83,7 @@ async function main() {
     async function goto(url) {
       await page.send('Page.navigate', { url });
       await wait(700);
+      await evalExpr(`Promise.all([...document.images].map(img => img.complete ? true : new Promise(res => { img.onload = img.onerror = () => res(true); })))`).catch(() => {});
       collectErrors();
     }
     async function evalExpr(expression) {
@@ -101,6 +102,8 @@ async function main() {
     await goto(`http://127.0.0.1:${httpPort}/index.html`);
     const title = await evalExpr('document.title');
     if (!/Pig Pen/.test(title)) throw new Error('Homepage title missing');
+    const homeImgs = await evalExpr(`[...document.images].every(img => img.complete && img.naturalWidth > 0)`);
+    if (!homeImgs) throw new Error('Homepage images failed to load');
     await screenshot('homepage-hero.png', 1280, 900, false);
     await screenshot('homepage-desktop.png', 1280, 900, true);
     await screenshot('homepage-mobile.png', 390, 844, false);
@@ -135,6 +138,10 @@ async function main() {
       await goto(`http://127.0.0.1:${httpPort}/tools/${slug}/index.html`);
       const ok = await evalExpr(expr);
       if (!ok) throw new Error(`Interactive check failed for ${slug}`);
+      const imgsOk = await evalExpr(`[...document.images].every(img => img.complete && img.naturalWidth > 0)`);
+      if (!imgsOk) throw new Error(`Images failed to load on ${slug}`);
+      const workbenchFirst = await evalExpr(`(() => { const w = document.querySelector('.workbench'); const q = document.querySelector('.quick-answer'); return w && q && (w.compareDocumentPosition(q) & Node.DOCUMENT_POSITION_FOLLOWING); })()`);
+      if (!workbenchFirst) throw new Error(`Workbench is not above Quick Answer on ${slug}`);
     }
 
     await goto(`http://127.0.0.1:${httpPort}/tools/word-counter/index.html`);

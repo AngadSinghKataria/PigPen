@@ -122,6 +122,8 @@ test('markup and generators', () => {
   const md = markdownToHtml('# Title\n\nHello **ink**');
   assert.match(md.html, /<h1>/);
   assert.equal(sanitizeHtml('<script>alert(1)<\/script><p>ok</p>').includes('script'), false);
+  assert.equal(markdownToHtml('[x](javascript:alert(1))').html.includes('javascript:'), false);
+  assert.equal(markdownToHtml('![x](data:text/html,hi)').html.includes('data:'), false);
   assert.match(htmlToMarkdown('<h1>Hi</h1>'), /# Hi/);
   assert.match(generateLoremIpsum({ paragraphs: 2, seed: 1 }), /Lorem ipsum/);
   assert.match(generateLoremIpsum({ barnMode: true, seed: 1 }), /Oink|oink|snout/i);
