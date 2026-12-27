@@ -1,6 +1,6 @@
 # Pig Pen
 
-Pig Pen is a free, private text studio with **72 browser-only tools**. Every page is plain HTML, CSS, and JavaScript. There is no backend, no account, and no upload.
+Pig Pen is a free, private text studio with **72 browser-only tools**, built by the Frolicking Piggy team. Every page is plain HTML, CSS, and JavaScript. There is no backend, no account, and no upload.
 
 The look is an editorial ink studio: rag-paper surfaces, sumi-black rules, and museum-grade monochrome calligraphy pig art.
 
@@ -36,7 +36,7 @@ npm test
 1. Push this repository to GitHub.
 2. Open **Settings → Pages**.
 3. Set **Source** to **Deploy from a branch**.
-4. Choose the `main` branch and the `/ (root)` folder.
+4. Choose the `gh-pages` branch and the `/ (root)` folder.
 5. Save. The site will appear at `https://<user>.github.io/<repo>/`.
 
 Because every asset path is relative, the same files also work on a custom domain at `/`.

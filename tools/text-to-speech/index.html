@@ -17,7 +17,7 @@
   <meta name="twitter:image" content="https://angadsinghkataria.github.io/PigPen/assets/art/og-card.png">
   <link rel="icon" href="../../assets/art/pig-seal.webp" type="image/webp">
   <link rel="stylesheet" href="../../assets/css/pigpen.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Text-to-Speech","url":"https://angadsinghkataria.github.io/PigPen/tools/text-to-speech/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","description":"Read text aloud with the browser Web Speech API, with a clear fallback if speech is missing.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does Text-to-Speech do?","acceptedAnswer":{"@type":"Answer","text":"Text-to-Speech reads your words aloud using voices already on your device. Read text aloud with the browser Web Speech API, with a clear fallback if speech is missing."}},{"@type":"Question","name":"How do I use Text-to-Speech?","acceptedAnswer":{"@type":"Answer","text":"Press Speak to hear the text with a voice already on your device. Then copy or download the result."}},{"@type":"Question","name":"When is Text-to-Speech useful?","acceptedAnswer":{"@type":"Answer","text":"Text-to-Speech helps when you need this exact job: Read text aloud with the browser Web Speech API, with a clear fallback if speech is missing."}},{"@type":"Question","name":"Does Text-to-Speech upload my text?","acceptedAnswer":{"@type":"Answer","text":"No. Text-to-Speech runs only in your browser, so the words stay on this device."}},{"@type":"Question","name":"Can I try Text-to-Speech with example text?","acceptedAnswer":{"@type":"Answer","text":"Yes. Try a sample loads example text for Text-to-Speech, then the result updates."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pig Pen","item":"https://angadsinghkataria.github.io/PigPen/"},{"@type":"ListItem","position":2,"name":"Text-to-Speech","item":"https://angadsinghkataria.github.io/PigPen/tools/text-to-speech/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Text-to-Speech","url":"https://angadsinghkataria.github.io/PigPen/tools/text-to-speech/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","description":"Read text aloud with the browser Web Speech API, with a clear fallback if speech is missing.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"Frolicking Piggy"},"publisher":{"@type":"Organization","name":"Frolicking Piggy"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does Text-to-Speech do?","acceptedAnswer":{"@type":"Answer","text":"Text-to-Speech reads your words aloud using voices already on your device. Read text aloud with the browser Web Speech API, with a clear fallback if speech is missing."}},{"@type":"Question","name":"How do I use Text-to-Speech?","acceptedAnswer":{"@type":"Answer","text":"Press Speak to hear the text with a voice already on your device. Then copy or download the result."}},{"@type":"Question","name":"When is Text-to-Speech useful?","acceptedAnswer":{"@type":"Answer","text":"Text-to-Speech helps when you need this exact job: Read text aloud with the browser Web Speech API, with a clear fallback if speech is missing."}},{"@type":"Question","name":"Does Text-to-Speech upload my text?","acceptedAnswer":{"@type":"Answer","text":"No. Text-to-Speech runs only in your browser, so the words stay on this device."}},{"@type":"Question","name":"Can I try Text-to-Speech with example text?","acceptedAnswer":{"@type":"Answer","text":"Yes. Try a sample loads example text for Text-to-Speech, then the result updates."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pig Pen","item":"https://angadsinghkataria.github.io/PigPen/"},{"@type":"ListItem","position":2,"name":"Text-to-Speech","item":"https://angadsinghkataria.github.io/PigPen/tools/text-to-speech/"}]}]}</script>
 </head>
 <body data-tool="text-to-speech" data-sample="Hello from Pig Pen. The ink is dry and the page is ready.">
   <div class="scroll-ink" aria-hidden="true"></div>
@@ -35,13 +35,22 @@
   <main id="main">
     <article>
       <header class="tool-mast reveal">
+        <span class="mast-ornament tl" aria-hidden="true"></span>
+        <span class="mast-ornament tr" aria-hidden="true"></span>
+        <span class="mast-ornament bl" aria-hidden="true"></span>
+        <span class="mast-ornament br" aria-hidden="true"></span>
         <div>
           <p class="crumb"><a href="../../index.html">Pig Pen</a> / Make &amp; Speak / Text-to-Speech</p>
-          <p class="badge">Make &amp; Speak</p>
+          <p class="badge ink-stamp">Make &amp; Speak</p>
           <h1>Text-to-Speech</h1>
           <p class="lede">Read text aloud with the browser Web Speech API, with a clear fallback if speech is missing.</p>
         </div>
-        <img class="ink-art" src="../../assets/art/pig-machine.webp" alt="Calligraphic pig for Make &amp; Speak">
+        <div class="tool-pig">
+          <img class="ink-art" src="../../assets/art/tools/text-to-speech.webp" alt="Calligraphic pig for Text-to-Speech">
+          <svg class="ink-flourish" viewBox="0 0 220 48" aria-hidden="true">
+            <path class="flourish-draw" d="M6 28c22-16 36 12 58-2 20-12 34 10 54-2 18-10 32 8 50-1 16-8 28 6 42 1" fill="none" stroke="#2b2b30" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+        </div>
       </header>
       <section class="workbench reveal">
         <div class="workbench-toolbar">
@@ -51,12 +60,19 @@
         
         <div class="tool-options"></div>
         <div class="tool-layout">
-          <label>Your text<textarea id="input" spellcheck="false">Hello from Pig Pen. The ink is dry and the page is ready.</textarea></label>
-          <label>Result<textarea id="output" readonly></textarea></label>
+          <label class="paper-pane input-pane">Your text
+            <span class="pane-badge" id="input-badge">0 chars · 0 lines</span>
+            <textarea id="input" spellcheck="false">Hello from Pig Pen. The ink is dry and the page is ready.</textarea>
+          </label>
+          <label class="paper-pane output-pane">Result
+            <button type="button" class="pane-copy" id="btn-copy-mini">Copy</button>
+            <span class="pane-badge" id="output-badge">0 chars</span>
+            <textarea id="output" readonly></textarea>
+          </label>
         </div>
         
         
-        <div class="actions">
+        <div class="command-bar actions">
           <button type="button" id="btn-sample" class="primary">Try a sample</button>
           <button type="button" id="btn-copy">Copy</button>
           <button type="button" id="btn-download">Download</button>
@@ -65,6 +81,7 @@
         </div>
         <p class="live-feedback" id="live-feedback" aria-live="polite">Ready when you are.</p>
         <div class="stats-grid" id="stats"></div>
+        <div class="charts-panel" id="charts" hidden></div>
         <div id="extra"></div>
       </section>
       <section class="guide-band reveal">
@@ -74,7 +91,7 @@
         </div>
         <div>
           <section class="faq"><h2>FAQ</h2><details><summary>What does Text-to-Speech do?</summary><p>Text-to-Speech reads your words aloud using voices already on your device. Read text aloud with the browser Web Speech API, with a clear fallback if speech is missing.</p></details><details><summary>How do I use Text-to-Speech?</summary><p>Press Speak to hear the text with a voice already on your device. Then copy or download the result.</p></details><details><summary>When is Text-to-Speech useful?</summary><p>Text-to-Speech helps when you need this exact job: Read text aloud with the browser Web Speech API, with a clear fallback if speech is missing.</p></details><details><summary>Does Text-to-Speech upload my text?</summary><p>No. Text-to-Speech runs only in your browser, so the words stay on this device.</p></details><details><summary>Can I try Text-to-Speech with example text?</summary><p>Yes. Try a sample loads example text for Text-to-Speech, then the result updates.</p></details></section>
-          <section class="related"><h2>Related tools</h2><ul><li><a href="../speech-to-text/index.html">Speech-to-Text Dictation</a></li><li><a href="../speaking-time/index.html">Speaking Time Estimator</a></li><li><a href="../reading-time/index.html">Reading Time Estimator</a></li></ul></section>
+          <section class="related"><h2>Related tools</h2><div class="related-grid"><a class="related-card" href="../speech-to-text/index.html"><img src="../../assets/art/tools/speech-to-text.webp" alt="" loading="lazy" decoding="async"><span>Speech-to-Text Dictation</span></a><a class="related-card" href="../speaking-time/index.html"><img src="../../assets/art/tools/speaking-time.webp" alt="" loading="lazy" decoding="async"><span>Speaking Time Estimator</span></a><a class="related-card" href="../reading-time/index.html"><img src="../../assets/art/tools/reading-time.webp" alt="" loading="lazy" decoding="async"><span>Reading Time Estimator</span></a></div></section>
         </div>
       </section>
     </article>
@@ -82,7 +99,7 @@
   <script type="module" src="../../assets/js/tool.js"></script>
   <footer class="site-footer">
     <img class="flourish ink-divider reveal" src="../../assets/svg/ink-flourish.svg" alt="">
-    <p>Pig Pen is a free, private text studio. Every tool runs in your browser with no accounts and no uploads.</p>
+    <p>Pig Pen is a free, private text studio from the Frolicking Piggy team. Every tool runs in your browser with no accounts and no uploads.</p>
   </footer>
   <script src="../../assets/js/motion.js"></script>
   

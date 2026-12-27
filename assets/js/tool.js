@@ -8,6 +8,7 @@ import * as markup from './core/markup.js';
 import * as generate from './core/generate.js';
 import * as diff from './core/diff.js';
 import * as power from './core/power.js';
+import { barChart, hBarChart, donutChart, stackedBar, gaugeChart, sparkline, renderChartPanel } from './charts.js';
 
 const $ = (id) => document.getElementById(id);
 const inputEl = $('input');
@@ -17,6 +18,7 @@ const outputEl = $('output');
 const feedback = $('live-feedback');
 const statsEl = $('stats');
 const extraEl = $('extra');
+const chartsEl = $('charts');
 const slug = document.body.dataset.tool;
 
 function opt(name, fallback = '') {
@@ -44,7 +46,213 @@ function setFeedback(msg) {
 
 function setStats(pairs) {
   if (!statsEl) return;
-  statsEl.innerHTML = pairs.map(([k, v]) => `<div class="stat"><span>${escapeHtml(String(k))}</span><strong class="stat-pop">${escapeHtml(String(v))}</strong></div>`).join('');
+  statsEl.replaceChildren();
+  pairs.forEach(([k, v], i) => {
+    const tile = document.createElement('div');
+    tile.className = i === 0 ? 'stat stat-primary' : 'stat';
+    const label = document.createElement('span');
+    label.textContent = String(k);
+    const value = document.createElement('strong');
+    value.className = 'stat-pop';
+    value.textContent = String(v);
+    tile.append(label, value);
+    statsEl.append(tile);
+  });
+}
+
+function updatePaneBadges() {
+  const text = inputEl ? inputEl.value : '';
+  const lines = text ? text.replace(/\r\n?/g, '\n').split('\n').length : 0;
+  const inBadge = $('input-badge');
+  const outBadge = $('output-badge');
+  if (inBadge) inBadge.textContent = `${text.length} chars · ${lines} lines`;
+  if (outBadge) outBadge.textContent = `${(outputEl?.value || '').length} chars`;
+}
+
+function topCounts(map, n = 5) {
+  return Array.from(map.entries()).sort((a, b) => b[1] - a[1] || String(a[0]).localeCompare(String(b[0]))).slice(0, n);
+}
+
+function wordLengthBuckets(words) {
+  const buckets = [
+    { label: '1–2', value: 0 },
+    { label: '3–4', value: 0 },
+    { label: '5–6', value: 0 },
+    { label: '7–8', value: 0 },
+    { label: '9+', value: 0 }
+  ];
+  for (const w of words) {
+    const n = w.length;
+    if (n <= 2) buckets[0].value++;
+    else if (n <= 4) buckets[1].value++;
+    else if (n <= 6) buckets[2].value++;
+    else if (n <= 8) buckets[3].value++;
+    else buckets[4].value++;
+  }
+  return buckets;
+}
+
+function median(nums) {
+  if (!nums.length) return 0;
+  const s = [...nums].sort((a, b) => a - b);
+  const mid = Math.floor(s.length / 2);
+  return s.length % 2 ? s[mid] : (s[mid - 1] + s[mid]) / 2;
+}
+
+function buildCharts(text, textB, textC) {
+  const charts = [];
+  try {
+    if (slug === 'word-counter') {
+      const words = stats.extractWords(text);
+      const freq = new Map();
+      words.forEach(w => freq.set(w.toLowerCase(), (freq.get(w.toLowerCase()) || 0) + 1));
+      const unique = [...freq.values()].filter(n => n === 1).length;
+      const repeated = [...freq.values()].filter(n => n > 1).length;
+      charts.push(barChart('Word length', wordLengthBuckets(words), { caption: 'How long the words are, in letters.' }));
+      charts.push(donutChart('Unique vs repeated', [
+        { label: 'Unique', value: unique },
+        { label: 'Repeated', value: repeated }
+      ], { caption: 'Words that appear once, versus words that come back.', center: String(words.length) }));
+      charts.push(hBarChart('Top words', topCounts(freq).map(([label, value]) => ({ label, value })), { caption: 'The five most common words.' }));
+    } else if (slug === 'character-counter') {
+      const chars = Array.from(text || '');
+      const letters = chars.filter(c => /\p{L}/u.test(c)).length;
+      const spaces = chars.filter(c => /\s/.test(c)).length;
+      const digits = chars.filter(c => /\p{N}/u.test(c)).length;
+      const punct = chars.filter(c => /\p{P}/u.test(c)).length;
+      const other = Math.max(0, chars.length - letters - spaces - digits - punct);
+      const parts = [
+        { label: 'Letters', value: letters },
+        { label: 'Spaces', value: spaces },
+        { label: 'Digits', value: digits },
+        { label: 'Punctuation', value: punct },
+        { label: 'Other', value: other }
+      ];
+      charts.push(stackedBar('Character mix', parts, { caption: 'What the text is made of.' }));
+      charts.push(donutChart('Composition', parts, { center: String(chars.length) }));
+      const freq = new Map();
+      chars.filter(c => !/\s/.test(c)).forEach(c => freq.set(c, (freq.get(c) || 0) + 1));
+      charts.push(hBarChart('Top characters', topCounts(freq, 8).map(([label, value]) => ({ label, value }))));
+    } else if (slug === 'sentence-counter') {
+      const r = stats.countSentences(text);
+      charts.push(barChart('Sentence rhythm', r.list.map((s, i) => ({ label: String(i + 1), value: stats.extractWords(s).length })), { caption: 'Words in each sentence, in order.' }));
+    } else if (slug === 'paragraph-counter') {
+      const r = stats.countParagraphs(text);
+      charts.push(hBarChart('Paragraph size', r.list.map((p, i) => ({ label: `P${i + 1}`, value: stats.extractWords(p).length })), { caption: 'Words in each paragraph.' }));
+    } else if (slug === 'line-counter') {
+      const lines = (text || '').replace(/\r\n?/g, '\n').split('\n');
+      const filled = lines.filter(l => l.trim()).length;
+      const blank = lines.length - filled;
+      charts.push(stackedBar('Filled vs blank lines', [
+        { label: 'Filled', value: filled },
+        { label: 'Blank', value: text ? blank : 0 }
+      ]));
+      const buckets = [
+        { label: '1–20', value: 0 },
+        { label: '21–40', value: 0 },
+        { label: '41–80', value: 0 },
+        { label: '81+', value: 0 }
+      ];
+      lines.filter(l => l.length).forEach(l => {
+        if (l.length <= 20) buckets[0].value++;
+        else if (l.length <= 40) buckets[1].value++;
+        else if (l.length <= 80) buckets[2].value++;
+        else buckets[3].value++;
+      });
+      charts.push(barChart('Line length', buckets, { caption: 'How long the lines are, in characters.' }));
+    } else if (slug === 'reading-time' || slug === 'speaking-time') {
+      const reading = slug === 'reading-time';
+      const r = reading ? stats.estimateReadingTime(text, opt('wpm', 225)) : stats.estimateSpeakingTime(text, opt('wpm', 135));
+      const slow = reading ? 150 : 110;
+      const avg = reading ? 225 : 135;
+      const fast = reading ? 300 : 165;
+      const words = r.words;
+      charts.push(gaugeChart(reading ? 'Reading pace' : 'Speaking pace', r.wpm, { min: 50, max: reading ? 400 : 220, caption: `${r.formatted} at the chosen pace.`, suffix: ' wpm' }));
+      charts.push(barChart('Slow / average / fast', [
+        { label: 'Slow', value: words ? Math.round((words / slow) * 60) : 0 },
+        { label: 'Average', value: words ? Math.round((words / avg) * 60) : 0 },
+        { label: 'Fast', value: words ? Math.round((words / fast) * 60) : 0 }
+      ], { caption: 'Seconds needed at each pace.', unit: 's' }));
+    } else if (slug === 'keyword-density') {
+      const r = stats.analyzeKeywordDensity(text, { ngram: Number(opt('ngram', 1)), excludeStopWords: opt('stopwords', true) });
+      charts.push(hBarChart('Keyword rank', r.entries.slice(0, 10).map(e => ({ label: e.term, value: e.count, display: `${e.count} · ${e.density}%` })), { caption: 'Top terms with counts and density.' }));
+    } else if (slug === 'word-frequency') {
+      const r = stats.countWordFrequency(text, { ignoreStopWords: opt('stopwords', false), sortBy: opt('sort', 'count') });
+      charts.push(hBarChart('Word frequency', r.entries.slice(0, 10).map(e => ({ label: e.word, value: e.count, display: `${e.count} · ${e.percent}%` }))));
+    } else if (slug === 'syllable-counter') {
+      const r = stats.countSyllablesInText(text);
+      const buckets = [
+        { label: '1', value: 0 },
+        { label: '2', value: 0 },
+        { label: '3', value: 0 },
+        { label: '4+', value: 0 }
+      ];
+      r.breakdown.forEach(b => {
+        if (b.syllables <= 1) buckets[0].value++;
+        else if (b.syllables === 2) buckets[1].value++;
+        else if (b.syllables === 3) buckets[2].value++;
+        else buckets[3].value++;
+      });
+      charts.push(barChart('Syllable complexity', buckets, { caption: 'How many beats each word has.' }));
+    } else if (slug === 'readability-score') {
+      const r = stats.calculateReadability(text);
+      charts.push(gaugeChart('Flesch Reading Ease', Math.max(0, Math.min(100, r.fleschReadingEase)), { caption: r.label, suffix: '' }));
+      charts.push(barChart('Grade comparison', [
+        { label: 'Kincaid', value: r.fleschKincaidGrade },
+        { label: 'Fog', value: r.gunningFog }
+      ], { caption: 'Higher grades mean harder reading.' }));
+    } else if (slug === 'number-extractor') {
+      const r = extract.extractNumbers(text);
+      const nums = r.items.map(n => Number(String(n).replace(/,/g, ''))).filter(n => Number.isFinite(n));
+      charts.push(barChart('Number range', [
+        { label: 'Min', value: nums.length ? Math.min(...nums) : 0 },
+        { label: 'Median', value: median(nums) },
+        { label: 'Mean', value: r.stats.avg },
+        { label: 'Max', value: nums.length ? Math.max(...nums) : 0 }
+      ]));
+      charts.push(sparkline('Extracted numbers', nums, { caption: 'Values in the order they appear.' }));
+    } else if (slug === 'emoji-extractor') {
+      const r = extract.extractEmojis(text);
+      charts.push(hBarChart('Top emoji', (r.frequency || []).slice(0, 8).map(e => ({ label: e.emoji, value: e.count }))));
+    } else if (slug === 'diff-checker') {
+      const r = diff.diffTexts(text, textB, opt('mode', 'line'));
+      charts.push(stackedBar('Change breakdown', [
+        { label: 'Unchanged', value: r.unchanged },
+        { label: 'Added', value: r.added },
+        { label: 'Removed', value: r.removed },
+        { label: 'Moved', value: 0 }
+      ]));
+    } else if (slug === 'three-way-diff') {
+      if (!textC) {
+        const r = diff.diffWithMoves(text, textB);
+        const added = r.rows.filter(row => row.type === 'insert').length;
+        const removed = r.rows.filter(row => row.type === 'delete').length;
+        const moved = r.rows.filter(row => row.type === 'move').length;
+        const unchanged = r.rows.filter(row => row.type === 'equal').length;
+        charts.push(stackedBar('Change breakdown', [
+          { label: 'Unchanged', value: unchanged },
+          { label: 'Added', value: added },
+          { label: 'Removed', value: removed },
+          { label: 'Moved', value: moved }
+        ]));
+      } else {
+        const r = diff.threeWayDiff(text, textB, textC);
+        const same = r.hunks.filter(h => h.status === 'same').length;
+        const moved = r.leftMoves.length + r.rightMoves.length;
+        const changed = r.hunks.length - same;
+        charts.push(stackedBar('Change breakdown', [
+          { label: 'Unchanged', value: same },
+          { label: 'Added', value: 0 },
+          { label: 'Removed', value: 0 },
+          { label: 'Moved', value: moved },
+          { label: 'Changed', value: changed }
+        ]));
+      }
+    }
+  } catch {
+    charts.length = 0;
+  }
+  renderChartPanel(chartsEl, charts);
 }
 
 function escapeHtml(s) {
@@ -488,6 +696,8 @@ async function run() {
   if (outputEl) outputEl.value = output;
   setStats(pairs);
   setFeedback(note);
+  updatePaneBadges();
+  buildCharts(text, textB, textC);
 }
 
 function bindCommon() {
@@ -518,10 +728,17 @@ function bindCommon() {
     if (outputEl) outputEl.value = '';
     if (extraEl) { extraEl.innerHTML = ''; extraEl.dataset.built = ''; }
     flashButton('btn-clear');
+    setStats([]);
+    updatePaneBadges();
+    renderChartPanel(chartsEl, []);
     setFeedback('Cleared.');
   });
   $('btn-copy')?.addEventListener('click', () => {
     flashButton('btn-copy');
+    copyText(outputEl?.value || '');
+  });
+  $('btn-copy-mini')?.addEventListener('click', () => {
+    flashButton('btn-copy-mini');
     copyText(outputEl?.value || '');
   });
   $('btn-download')?.addEventListener('click', () => {

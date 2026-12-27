@@ -85,7 +85,15 @@ async function main() {
     async function goto(url) {
       await page.send('Page.navigate', { url });
       await wait(700);
-      await evalExpr(`Promise.all([...document.images].map(img => img.complete ? true : new Promise(res => { img.onload = img.onerror = () => res(true); })))`).catch(() => {});
+      await evalExpr(`document.fonts ? document.fonts.ready.then(() => true) : true`).catch(() => {});
+      await evalExpr(`(async () => {
+        const imgs = [...document.images];
+        for (const img of imgs) {
+          img.loading = 'eager';
+          if (!img.complete) await new Promise(res => { img.onload = img.onerror = () => res(true); });
+        }
+        return true;
+      })()`).catch(() => {});
       collectErrors();
     }
     async function evalExpr(expression) {
@@ -106,6 +114,12 @@ async function main() {
     if (!/Pig Pen/.test(title)) throw new Error('Homepage title missing');
     const homeImgs = await evalExpr(`[...document.images].every(img => img.complete && img.naturalWidth > 0)`);
     if (!homeImgs) throw new Error('Homepage images failed to load');
+    const fontsOk = await evalExpr(`document.fonts.check('700 32px "Grenze Gotisch"') && document.fonts.check('700 20px Almendra') && document.fonts.check('400 16px Lora')`);
+    if (!fontsOk) throw new Error('Self-hosted fonts did not load');
+    const creditOk = await evalExpr(`document.body.innerText.includes('Frolicking Piggy')`);
+    if (!creditOk) throw new Error('Frolicking Piggy credit missing');
+    const uniqueCards = await evalExpr(`new Set([...document.querySelectorAll('.tool-card .card-pig')].map(img => img.getAttribute('src'))).size`);
+    if (uniqueCards !== 72) throw new Error('Homepage tool thumbnails are not unique: ' + uniqueCards);
     const motionReady = await evalExpr(`typeof window.PigPenMotion === 'object' && document.querySelector('.scroll-ink') !== null`);
     if (!motionReady) throw new Error('Motion runtime missing');
     await wait(400);
@@ -124,6 +138,8 @@ async function main() {
     await evalExpr(`document.querySelectorAll('.reveal').forEach(el => el.classList.add('is-in'))`);
     await screenshot('homepage-desktop.png', 1280, 900, true);
     await screenshot('homepage-mobile.png', 390, 844, false);
+    const homeOverflow = await evalExpr(`document.documentElement.scrollWidth > document.documentElement.clientWidth + 1`);
+    if (homeOverflow) throw new Error('Homepage mobile layout overflowed');
 
     await page.send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false });
     await evalExpr(`document.getElementById('tool-search').value='pipeline'; document.getElementById('tool-search').dispatchEvent(new Event('input'));`);
@@ -178,8 +194,23 @@ async function main() {
     await evalExpr(`document.getElementById('btn-sample').click()`);
     const sampleFlash = await evalExpr(`document.getElementById('btn-sample').classList.contains('ink-confirm')`);
     if (!sampleFlash) throw new Error('Sample button confirmation animation missing');
+    const chartsReady = await evalExpr(`document.querySelectorAll('#charts .ink-chart').length >= 3`);
+    if (!chartsReady) throw new Error('Word Counter charts missing');
+    const toolArt = await evalExpr(`document.querySelector('.tool-mast img.ink-art')?.getAttribute('src')`);
+    if (!String(toolArt || '').includes('tools/word-counter.webp')) throw new Error('Word Counter unique art missing');
     await evalExpr(`document.querySelectorAll('.reveal').forEach(el => el.classList.add('is-in'))`);
-    await screenshot('classic-tool.png', 1280, 900);
+    await screenshot('classic-tool.png', 1280, 900, true);
+    await screenshot('classic-tool-mobile.png', 390, 844, true);
+    const overflow = await evalExpr(`document.documentElement.scrollWidth > document.documentElement.clientWidth + 1`);
+    if (overflow) throw new Error('Word Counter mobile layout overflowed');
+
+    await page.send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false });
+    await goto(`http://127.0.0.1:${httpPort}/tools/readability-score/index.html`);
+    await evalExpr(`document.getElementById('btn-sample').click()`);
+    const gaugeReady = await evalExpr(`document.querySelector('#charts .ink-gauge') !== null`);
+    if (!gaugeReady) throw new Error('Readability gauge missing');
+    await evalExpr(`document.querySelectorAll('.reveal').forEach(el => el.classList.add('is-in'))`);
+    await screenshot('readability-tool.png', 1280, 900, true);
 
     await goto(`http://127.0.0.1:${httpPort}/tools/pipeline-builder/index.html`);
     await evalExpr(`document.getElementById('btn-preset').click()`);
@@ -187,13 +218,22 @@ async function main() {
     const nodeCount = await evalExpr(`document.querySelectorAll('.pipe-node').length`);
     const arrowCount = await evalExpr(`document.querySelectorAll('.pipe-arrow').length`);
     if (nodeCount !== 2 || arrowCount !== 1) throw new Error('Pipeline nodes/arrows missing');
+    const relatedOk = await evalExpr(`[...document.querySelectorAll('.related-card img')].every(img => img.complete && img.naturalWidth > 0)`);
+    if (!relatedOk) throw new Error('Related tool thumbnails failed to load');
     await evalExpr(`document.querySelectorAll('.reveal').forEach(el => el.classList.add('is-in'))`);
+    await wait(200);
     await screenshot('pipeline-builder.png', 1280, 900, true);
+    await screenshot('pipeline-builder-mobile.png', 390, 844, true);
 
     await goto(`http://127.0.0.1:${httpPort}/tools/unformatter/index.html`);
     await evalExpr(`document.getElementById('btn-sample').click()`);
     await evalExpr(`document.querySelectorAll('.reveal').forEach(el => el.classList.add('is-in'))`);
     await screenshot('unformatter-tool.png', 1280, 900);
+
+    await page.send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false });
+    await goto(`http://127.0.0.1:${httpPort}/tools/morse-code/index.html`);
+    await evalExpr(`document.querySelectorAll('.reveal').forEach(el => el.classList.add('is-in'))`);
+    await screenshot('morse-code-tool.png', 1280, 900);
 
     collectErrors();
     const realErrors = errors.filter(e => e && !/favicon|SpeechRecognition|speechSynthesis/i.test(e));

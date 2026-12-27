@@ -16,17 +16,24 @@ function rel(fromDepth, target) {
 
 const CATEGORY_ART = {
   count: 'pig-quill.webp',
-  style: 'pig-quill.webp',
+  style: 'pig-style.webp',
   clean: 'pig-barn.webp',
-  format: 'pig-barn.webp',
   extract: 'pig-detective.webp',
-  convert: 'pig-detective.webp',
+  convert: 'pig-convert.webp',
+  format: 'pig-format.webp',
   generate: 'pig-machine.webp',
-  power: 'pig-machine.webp'
+  power: 'pig-power.webp'
 };
+
+const CREDIT = 'Pig Pen is a free, private text studio from the Frolicking Piggy team. Every tool runs in your browser with no accounts and no uploads.';
+const ORG = { '@type': 'Organization', name: 'Frolicking Piggy' };
 
 function artFor(category) {
   return CATEGORY_ART[category] || 'pig-hero.webp';
+}
+
+function toolArt(slug) {
+  return `tools/${slug}.webp`;
 }
 
 function layout({ depth, title, description, canonical, jsonLd, body, current = '' }) {
@@ -68,7 +75,7 @@ function layout({ depth, title, description, canonical, jsonLd, body, current = 
   ${body}
   <footer class="site-footer">
     <img class="flourish ink-divider reveal" src="${prefix}assets/svg/ink-flourish.svg" alt="">
-    <p>Pig Pen is a free, private text studio. Every tool runs in your browser with no accounts and no uploads.</p>
+    <p>${CREDIT}</p>
   </footer>
   <script src="${prefix}assets/js/motion.js"></script>
   ${current === 'home' ? '<script src="./assets/js/home.js"></script>' : ''}
@@ -85,7 +92,7 @@ function optionControls(tool) {
     'keyword-density': `<label>Phrase size <select name="ngram"><option value="1">1 word</option><option value="2">2 words</option><option value="3">3 words</option></select></label><label><input name="stopwords" type="checkbox" checked> Hide tiny helper words</label>`,
     'text-reverser': `<label>Reverse <select name="mode"><option value="chars">Letters</option><option value="words">Word order</option><option value="each-word">Each word</option><option value="lines">Line order</option></select></label>`,
     'strikethrough-text': `<label>Mark <select name="mode"><option value="single">Strike</option><option value="slash">Slash</option><option value="tilde">Tilde</option><option value="underline">Underline</option></select></label>`,
-    'zalgo-text': `<label>Intensity <input name="intensity" type="number" min="1" max="8" value="2"></label>`,
+    'zalgo-text': `<label>Intensity <input name="intensity" type="range" min="1" max="8" value="2"></label>`,
     'whitespace-remover': `<label>Remove <select name="mode"><option value="all">All blanks</option><option value="spaces-only">Spaces</option><option value="tabs-only">Tabs</option><option value="newlines-only">Line breaks</option></select></label>`,
     'line-sorter': `<label>Sort <select name="mode"><option value="alpha">A to Z</option><option value="reverse-alpha">Z to A</option><option value="length-asc">Short to long</option><option value="length-desc">Long to short</option><option value="numeric-asc">Numbers low to high</option><option value="numeric-desc">Numbers high to low</option><option value="shuffle">Shuffle</option></select></label>`,
     'prefix-suffix': `<label>Prefix <input name="prefix" type="text" value="- "></label><label>Suffix <input name="suffix" type="text"></label>`,
@@ -147,7 +154,9 @@ function toolPage(tool) {
         applicationCategory: 'UtilitiesApplication',
         operatingSystem: 'Any',
         description: tool.description,
-        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        author: ORG,
+        publisher: ORG
       },
       {
         '@type': 'FAQPage',
@@ -164,18 +173,26 @@ function toolPage(tool) {
   };
 
   const cat = CATEGORIES.find(c => c.id === tool.category);
-  const vignette = artFor(tool.category);
   const body = `
   <main id="main">
     <article>
       <header class="tool-mast reveal">
+        <span class="mast-ornament tl" aria-hidden="true"></span>
+        <span class="mast-ornament tr" aria-hidden="true"></span>
+        <span class="mast-ornament bl" aria-hidden="true"></span>
+        <span class="mast-ornament br" aria-hidden="true"></span>
         <div>
           <p class="crumb"><a href="../../index.html">Pig Pen</a> / ${esc(cat?.name || '')} / ${esc(tool.name)}</p>
-          <p class="badge">${esc(cat?.name || '')}</p>
+          <p class="badge ink-stamp">${esc(cat?.name || '')}</p>
           <h1>${esc(tool.name)}</h1>
           <p class="lede">${esc(tool.description)}</p>
         </div>
-        <img class="ink-art" src="../../assets/art/${vignette}" alt="Calligraphic pig for ${esc(cat?.name || 'this tool')}">
+        <div class="tool-pig">
+          <img class="ink-art" src="../../assets/art/${toolArt(tool.slug)}" alt="Calligraphic pig for ${esc(tool.name)}">
+          <svg class="ink-flourish" viewBox="0 0 220 48" aria-hidden="true">
+            <path class="flourish-draw" d="M6 28c22-16 36 12 58-2 20-12 34 10 54-2 18-10 32 8 50-1 16-8 28 6 42 1" fill="none" stroke="#2b2b30" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+        </div>
       </header>
       <section class="workbench reveal">
         <div class="workbench-toolbar">
@@ -185,12 +202,19 @@ function toolPage(tool) {
         ${special.join('\n')}
         <div class="tool-options">${optionControls(tool)}</div>
         <div class="tool-layout">
-          <label>Your text<textarea id="input" spellcheck="false">${esc(tool.sample || '')}</textarea></label>
-          <label>Result<textarea id="output" readonly></textarea></label>
+          <label class="paper-pane input-pane">Your text
+            <span class="pane-badge" id="input-badge">0 chars · 0 lines</span>
+            <textarea id="input" spellcheck="false">${esc(tool.sample || '')}</textarea>
+          </label>
+          <label class="paper-pane output-pane">Result
+            <button type="button" class="pane-copy" id="btn-copy-mini">Copy</button>
+            <span class="pane-badge" id="output-badge">0 chars</span>
+            <textarea id="output" readonly></textarea>
+          </label>
         </div>
-        ${twoInputs ? `<label>${tool.slug === 'three-way-diff' ? 'Left / edited text' : 'Second text'}<textarea id="input-b"></textarea></label>` : ''}
-        ${threeInputs ? `<label>Right / other edit<textarea id="input-c"></textarea></label>` : ''}
-        <div class="actions">
+        ${twoInputs ? `<label class="paper-pane">${tool.slug === 'three-way-diff' ? 'Left / edited text' : 'Second text'}<textarea id="input-b"></textarea></label>` : ''}
+        ${threeInputs ? `<label class="paper-pane">Right / other edit<textarea id="input-c"></textarea></label>` : ''}
+        <div class="command-bar actions">
           <button type="button" id="btn-sample" class="primary">Try a sample</button>
           <button type="button" id="btn-copy">Copy</button>
           <button type="button" id="btn-download">Download</button>
@@ -199,6 +223,7 @@ function toolPage(tool) {
         </div>
         <p class="live-feedback" id="live-feedback" aria-live="polite">Ready when you are.</p>
         <div class="stats-grid" id="stats"></div>
+        <div class="charts-panel" id="charts" hidden></div>
         <div id="extra"></div>
       </section>
       <section class="guide-band reveal">
@@ -208,7 +233,7 @@ function toolPage(tool) {
         </div>
         <div>
           <section class="faq"><h2>FAQ</h2>${tool.faqs.map(f => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('')}</section>
-          <section class="related"><h2>Related tools</h2><ul>${related.map(t => `<li><a href="../${t.slug}/index.html">${esc(t.name)}</a></li>`).join('')}</ul></section>
+          <section class="related"><h2>Related tools</h2><div class="related-grid">${related.map(t => `<a class="related-card" href="../${t.slug}/index.html"><img src="../../assets/art/${toolArt(t.slug)}" alt="" loading="lazy" decoding="async"><span>${esc(t.name)}</span></a>`).join('')}</div></section>
         </div>
       </section>
     </article>
@@ -229,8 +254,9 @@ function homePage() {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
-      { '@type': 'WebSite', name: 'Pig Pen', url: `${SITE}/`, description: 'A private, playful studio of browser text tools drawn in ink.' },
-      { '@type': 'CollectionPage', name: 'Pig Pen tool catalog', url: `${SITE}/`, hasPart: TOOLS.map(t => ({ '@type': 'WebApplication', name: t.name, url: `${SITE}/tools/${t.slug}/` })) }
+      { '@type': 'WebSite', name: 'Pig Pen', url: `${SITE}/`, description: 'A private, playful studio of browser text tools drawn in ink.', author: ORG, publisher: ORG },
+      { '@type': 'CollectionPage', name: 'Pig Pen tool catalog', url: `${SITE}/`, hasPart: TOOLS.map(t => ({ '@type': 'WebApplication', name: t.name, url: `${SITE}/tools/${t.slug}/` })) },
+      { '@type': 'Organization', name: 'Frolicking Piggy' }
     ]
   };
   const featured = ['word-counter', 'json-formatter', 'pipeline-builder', 'unformatter']
@@ -243,6 +269,7 @@ function homePage() {
         <span class="card-bracket tr" aria-hidden="true"></span>
         <span class="card-bracket bl" aria-hidden="true"></span>
         <span class="card-bracket br" aria-hidden="true"></span>
+        <img class="card-pig" src="./assets/art/${toolArt(t.slug)}" alt="" loading="lazy" decoding="async">
         <span class="badge">${esc(cat.name)}</span>
         <h2>${esc(t.name)}</h2>
         <p>${esc(t.quick)}</p>
@@ -261,6 +288,7 @@ function homePage() {
     <section class="hero-studio reveal">
       <div>
         <p class="kicker">Ink studio · private text tools</p>
+        <p class="studio-credit">From the Frolicking Piggy team</p>
         <h1>Pig <em>Pen</em></h1>
         <svg class="flourish-underline" viewBox="0 0 280 28" aria-hidden="true">
           <path class="flourish-draw" d="M6 18c28-16 48 10 78-2 26-10 42 8 70-1 24-8 40 9 68-2 18-7 36 6 52 1" fill="none" stroke="#111" stroke-width="1.6" stroke-linecap="round"/>
@@ -308,7 +336,7 @@ function homePage() {
     <section class="folio" aria-label="Tool catalog">${chapters}</section>
     <section class="about-folio reveal" id="about">
       <h2>Made for curious people</h2>
-      <p>Pig Pen is a friendly ink desk for words. You can count a story, tidy a list, or turn a spreadsheet into JSON. Everything happens on your own computer or tablet. Nothing is uploaded, and you do not need an account.</p>
+      <p>Built by the Frolicking Piggy team. Pig Pen is a friendly ink desk for words. You can count a story, tidy a list, or turn a spreadsheet into JSON. Everything happens on your own computer or tablet. Nothing is uploaded, and you do not need an account.</p>
       <p>Younger readers can tap Try a sample, watch the answer appear, and copy it. Grown-up helpers get the same clear buttons, plus extra tools for patterns, files, and hiding private details.</p>
     </section>
   </main>`;

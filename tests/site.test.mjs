@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { TOOLS } from '../scripts/catalog.mjs';
+import { TOOLS, CATEGORIES } from '../scripts/catalog.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -22,9 +22,13 @@ test('generated site files exist', () => {
   assert.equal(exists('sitemap.xml'), true);
   assert.equal(exists('assets/css/pigpen.css'), true);
   assert.equal(exists('assets/js/motion.js'), true);
-  for (const art of ['pig-hero.webp', 'pig-quill.webp', 'pig-barn.webp', 'pig-detective.webp', 'pig-machine.webp', 'pig-seal.webp', 'og-card.png']) {
+  for (const art of ['pig-hero.webp', 'pig-quill.webp', 'pig-barn.webp', 'pig-detective.webp', 'pig-machine.webp', 'pig-style.webp', 'pig-convert.webp', 'pig-format.webp', 'pig-power.webp', 'pig-seal.webp', 'og-card.png']) {
     assert.equal(exists(`assets/art/${art}`), true, art);
   }
+  for (const font of ['grenze-gotisch-600.woff2', 'grenze-gotisch-700.woff2', 'almendra-400.woff2', 'almendra-700.woff2', 'lora-400.woff2', 'lora-500.woff2', 'lora-600.woff2', 'OFL.txt']) {
+    assert.equal(exists(`assets/fonts/${font}`), true, font);
+  }
+  assert.equal(exists('assets/js/charts.js'), true);
 });
 
 test('each tool page has unique SEO, JSON-LD, and catalog listing', () => {
@@ -80,4 +84,32 @@ test('each tool page has unique SEO, JSON-LD, and catalog listing', () => {
   assert.match(home, /assets\/art\/pig-hero\.webp/);
   assert.match(home, /assets\/js\/motion\.js/);
   assert.match(home, /og:image/);
+  assert.match(home, /Frolicking Piggy/);
+  assert.match(home, /"Frolicking Piggy"/);
+});
+
+test('every tool and category uses a unique existing illustration', () => {
+  const home = read('index.html');
+  const toolImages = new Set();
+  for (const tool of TOOLS) {
+    const html = read(`tools/${tool.slug}/index.html`);
+    const src = html.match(/class="ink-art" src="\.\.\/\.\.\/assets\/art\/(tools\/[^"]+)"/)?.[1];
+    assert.ok(src, `tool art missing for ${tool.slug}`);
+    assert.equal(src, `tools/${tool.slug}.webp`);
+    assert.equal(exists(`assets/art/${src}`), true, src);
+    assert.equal(toolImages.has(src), false, `duplicate tool image ${src}`);
+    toolImages.add(src);
+    assert.match(html, /Frolicking Piggy/);
+    assert.match(html, /"author":\{"@type":"Organization","name":"Frolicking Piggy"\}/);
+    assert.match(html, /id="charts"/);
+    assert.equal(home.includes(`./assets/art/tools/${tool.slug}.webp`), true);
+  }
+  assert.equal(toolImages.size, 72);
+
+  const categoryImages = [...home.matchAll(/<header class="folio-head ink-divider">\s*<img src="\.\/assets\/art\/([^"]+)"/g)].map(m => m[1]);
+  assert.equal(categoryImages.length, CATEGORIES.length);
+  assert.equal(new Set(categoryImages).size, 8);
+  for (const src of categoryImages) {
+    assert.equal(exists(`assets/art/${src}`), true, src);
+  }
 });

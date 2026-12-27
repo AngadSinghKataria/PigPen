@@ -17,7 +17,7 @@
   <meta name="twitter:image" content="https://angadsinghkataria.github.io/PigPen/assets/art/og-card.png">
   <link rel="icon" href="../../assets/art/pig-seal.webp" type="image/webp">
   <link rel="stylesheet" href="../../assets/css/pigpen.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Extra Space Trimmer","url":"https://angadsinghkataria.github.io/PigPen/tools/extra-space-trimmer/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","description":"Trim extra spaces and tidy paragraphs without deleting your words.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does Extra Space Trimmer do?","acceptedAnswer":{"@type":"Answer","text":"The Extra Space Trimmer turns messy gaps into clean single spaces. Trim extra spaces and tidy paragraphs without deleting your words."}},{"@type":"Question","name":"How do I use Extra Space Trimmer?","acceptedAnswer":{"@type":"Answer","text":"Keep paragraph breaks if you want tidy essays instead of one long line. Then copy or download the result."}},{"@type":"Question","name":"When is Extra Space Trimmer useful?","acceptedAnswer":{"@type":"Answer","text":"Extra Space Trimmer helps when you need this exact job: Trim extra spaces and tidy paragraphs without deleting your words."}},{"@type":"Question","name":"Does Extra Space Trimmer upload my text?","acceptedAnswer":{"@type":"Answer","text":"No. Extra Space Trimmer runs only in your browser, so the words stay on this device."}},{"@type":"Question","name":"Can I try Extra Space Trimmer with example text?","acceptedAnswer":{"@type":"Answer","text":"Yes. Try a sample loads example text for Extra Space Trimmer, then the result updates."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pig Pen","item":"https://angadsinghkataria.github.io/PigPen/"},{"@type":"ListItem","position":2,"name":"Extra Space Trimmer","item":"https://angadsinghkataria.github.io/PigPen/tools/extra-space-trimmer/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Extra Space Trimmer","url":"https://angadsinghkataria.github.io/PigPen/tools/extra-space-trimmer/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","description":"Trim extra spaces and tidy paragraphs without deleting your words.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"Frolicking Piggy"},"publisher":{"@type":"Organization","name":"Frolicking Piggy"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does Extra Space Trimmer do?","acceptedAnswer":{"@type":"Answer","text":"The Extra Space Trimmer turns messy gaps into clean single spaces. Trim extra spaces and tidy paragraphs without deleting your words."}},{"@type":"Question","name":"How do I use Extra Space Trimmer?","acceptedAnswer":{"@type":"Answer","text":"Keep paragraph breaks if you want tidy essays instead of one long line. Then copy or download the result."}},{"@type":"Question","name":"When is Extra Space Trimmer useful?","acceptedAnswer":{"@type":"Answer","text":"Extra Space Trimmer helps when you need this exact job: Trim extra spaces and tidy paragraphs without deleting your words."}},{"@type":"Question","name":"Does Extra Space Trimmer upload my text?","acceptedAnswer":{"@type":"Answer","text":"No. Extra Space Trimmer runs only in your browser, so the words stay on this device."}},{"@type":"Question","name":"Can I try Extra Space Trimmer with example text?","acceptedAnswer":{"@type":"Answer","text":"Yes. Try a sample loads example text for Extra Space Trimmer, then the result updates."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pig Pen","item":"https://angadsinghkataria.github.io/PigPen/"},{"@type":"ListItem","position":2,"name":"Extra Space Trimmer","item":"https://angadsinghkataria.github.io/PigPen/tools/extra-space-trimmer/"}]}]}</script>
 </head>
 <body data-tool="extra-space-trimmer" data-sample="  Too    many     spaces.  &#10;&#10;&#10;Next paragraph.  ">
   <div class="scroll-ink" aria-hidden="true"></div>
@@ -35,13 +35,22 @@
   <main id="main">
     <article>
       <header class="tool-mast reveal">
+        <span class="mast-ornament tl" aria-hidden="true"></span>
+        <span class="mast-ornament tr" aria-hidden="true"></span>
+        <span class="mast-ornament bl" aria-hidden="true"></span>
+        <span class="mast-ornament br" aria-hidden="true"></span>
         <div>
           <p class="crumb"><a href="../../index.html">Pig Pen</a> / Clean &amp; Lines / Extra Space Trimmer</p>
-          <p class="badge">Clean &amp; Lines</p>
+          <p class="badge ink-stamp">Clean &amp; Lines</p>
           <h1>Extra Space Trimmer</h1>
           <p class="lede">Trim extra spaces and tidy paragraphs without deleting your words.</p>
         </div>
-        <img class="ink-art" src="../../assets/art/pig-barn.webp" alt="Calligraphic pig for Clean &amp; Lines">
+        <div class="tool-pig">
+          <img class="ink-art" src="../../assets/art/tools/extra-space-trimmer.webp" alt="Calligraphic pig for Extra Space Trimmer">
+          <svg class="ink-flourish" viewBox="0 0 220 48" aria-hidden="true">
+            <path class="flourish-draw" d="M6 28c22-16 36 12 58-2 20-12 34 10 54-2 18-10 32 8 50-1 16-8 28 6 42 1" fill="none" stroke="#2b2b30" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+        </div>
       </header>
       <section class="workbench reveal">
         <div class="workbench-toolbar">
@@ -51,15 +60,22 @@
         
         <div class="tool-options"></div>
         <div class="tool-layout">
-          <label>Your text<textarea id="input" spellcheck="false">  Too    many     spaces.  
+          <label class="paper-pane input-pane">Your text
+            <span class="pane-badge" id="input-badge">0 chars · 0 lines</span>
+            <textarea id="input" spellcheck="false">  Too    many     spaces.  
 
 
-Next paragraph.  </textarea></label>
-          <label>Result<textarea id="output" readonly></textarea></label>
+Next paragraph.  </textarea>
+          </label>
+          <label class="paper-pane output-pane">Result
+            <button type="button" class="pane-copy" id="btn-copy-mini">Copy</button>
+            <span class="pane-badge" id="output-badge">0 chars</span>
+            <textarea id="output" readonly></textarea>
+          </label>
         </div>
         
         
-        <div class="actions">
+        <div class="command-bar actions">
           <button type="button" id="btn-sample" class="primary">Try a sample</button>
           <button type="button" id="btn-copy">Copy</button>
           <button type="button" id="btn-download">Download</button>
@@ -68,6 +84,7 @@ Next paragraph.  </textarea></label>
         </div>
         <p class="live-feedback" id="live-feedback" aria-live="polite">Ready when you are.</p>
         <div class="stats-grid" id="stats"></div>
+        <div class="charts-panel" id="charts" hidden></div>
         <div id="extra"></div>
       </section>
       <section class="guide-band reveal">
@@ -77,7 +94,7 @@ Next paragraph.  </textarea></label>
         </div>
         <div>
           <section class="faq"><h2>FAQ</h2><details><summary>What does Extra Space Trimmer do?</summary><p>The Extra Space Trimmer turns messy gaps into clean single spaces. Trim extra spaces and tidy paragraphs without deleting your words.</p></details><details><summary>How do I use Extra Space Trimmer?</summary><p>Keep paragraph breaks if you want tidy essays instead of one long line. Then copy or download the result.</p></details><details><summary>When is Extra Space Trimmer useful?</summary><p>Extra Space Trimmer helps when you need this exact job: Trim extra spaces and tidy paragraphs without deleting your words.</p></details><details><summary>Does Extra Space Trimmer upload my text?</summary><p>No. Extra Space Trimmer runs only in your browser, so the words stay on this device.</p></details><details><summary>Can I try Extra Space Trimmer with example text?</summary><p>Yes. Try a sample loads example text for Extra Space Trimmer, then the result updates.</p></details></section>
-          <section class="related"><h2>Related tools</h2><ul><li><a href="../whitespace-remover/index.html">Whitespace Remover</a></li><li><a href="../empty-line-remover/index.html">Empty Line Remover</a></li><li><a href="../smart-quotes/index.html">Smart Quotes to Straight Quotes</a></li></ul></section>
+          <section class="related"><h2>Related tools</h2><div class="related-grid"><a class="related-card" href="../whitespace-remover/index.html"><img src="../../assets/art/tools/whitespace-remover.webp" alt="" loading="lazy" decoding="async"><span>Whitespace Remover</span></a><a class="related-card" href="../empty-line-remover/index.html"><img src="../../assets/art/tools/empty-line-remover.webp" alt="" loading="lazy" decoding="async"><span>Empty Line Remover</span></a><a class="related-card" href="../smart-quotes/index.html"><img src="../../assets/art/tools/smart-quotes.webp" alt="" loading="lazy" decoding="async"><span>Smart Quotes to Straight Quotes</span></a></div></section>
         </div>
       </section>
     </article>
@@ -85,7 +102,7 @@ Next paragraph.  </textarea></label>
   <script type="module" src="../../assets/js/tool.js"></script>
   <footer class="site-footer">
     <img class="flourish ink-divider reveal" src="../../assets/svg/ink-flourish.svg" alt="">
-    <p>Pig Pen is a free, private text studio. Every tool runs in your browser with no accounts and no uploads.</p>
+    <p>Pig Pen is a free, private text studio from the Frolicking Piggy team. Every tool runs in your browser with no accounts and no uploads.</p>
   </footer>
   <script src="../../assets/js/motion.js"></script>
   
