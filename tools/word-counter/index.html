@@ -24,15 +24,27 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="paper-grain" aria-hidden="true"></div>
   <header class="site-header">
+    <button type="button" class="menu-toggle" id="menu-toggle" aria-controls="tools-menu" aria-expanded="true" aria-label="Hide tools menu">
+      <span class="menu-toggle-bars" aria-hidden="true"></span>
+      <span class="menu-toggle-label">Tools</span>
+    </button>
     <a class="brand" href="../../index.html"><img src="../../assets/art/pig-seal.webp" alt=""><span class="brand-copy"><span class="brand-name">PIG PEN</span><span class="brand-credit">A project by the Frolicking Piggy team</span></span></a>
     <nav class="nav-links" aria-label="Studio navigation">
-      <a href="../../index.html">All tools</a>
-      <a href="../../index.html#catalog">Catalog</a>
       <a href="../../index.html#about">About</a>
       <span class="kbd" title="Press / to search">/</span>
     </nav>
   </header>
-  
+  <div class="menu-backdrop" id="menu-backdrop" hidden></div>
+  <div class="page-shell">
+    <aside class="tools-menu" id="tools-menu" aria-label="Tools menu">
+    <div class="tools-menu-head">
+      <p class="tools-menu-title">All tools</p>
+      <button type="button" class="menu-collapse" id="menu-collapse" aria-controls="tools-menu" aria-expanded="true" aria-label="Close tools menu">✕ Close</button>
+    </div>
+    <nav class="tools-menu-nav" aria-label="Tools by group"><details class="menu-group" open data-category="count"><summary><span class="menu-group-name">Count &amp; Measure</span><span class="menu-count">12</span><span class="menu-chevron" aria-hidden="true"></span></summary><div class="menu-tools"><a href="../word-counter/index.html" aria-current="page">Word Counter</a><a href="../character-counter/index.html">Character Counter</a><a href="../sentence-counter/index.html">Sentence Counter</a><a href="../paragraph-counter/index.html">Paragraph Counter</a><a href="../line-counter/index.html">Line Counter</a><a href="../reading-time/index.html">Reading Time Estimator</a><a href="../speaking-time/index.html">Speaking Time Estimator</a><a href="../keyword-density/index.html">Keyword Density Analyzer</a><a href="../word-frequency/index.html">Word Frequency Counter</a><a href="../palindrome-checker/index.html">Palindrome Checker</a><a href="../syllable-counter/index.html">Syllable Counter</a><a href="../readability-score/index.html">Readability Score Calculator</a></div></details><details class="menu-group" data-category="style"><summary><span class="menu-group-name">Style &amp; Play</span><span class="menu-count">9</span><span class="menu-chevron" aria-hidden="true"></span></summary><div class="menu-tools"><a href="../case-converter/index.html">Case Converter</a><a href="../text-reverser/index.html">Text Reverser</a><a href="../mirror-text/index.html">Mirror Text Generator</a><a href="../upside-down-text/index.html">Upside-Down Text Generator</a><a href="../strikethrough-text/index.html">Strikethrough Text Generator</a><a href="../bold-italic-unicode/index.html">Bold/Italic Unicode Text Generator</a><a href="../zalgo-text/index.html">Zalgo/Glitch Text Generator</a><a href="../slug-generator/index.html">Slug Generator</a><a href="../anagram-solver/index.html">Anagram Solver</a></div></details><details class="menu-group" data-category="clean"><summary><span class="menu-group-name">Clean &amp; Lines</span><span class="menu-count">15</span><span class="menu-chevron" aria-hidden="true"></span></summary><div class="menu-tools"><a href="../whitespace-remover/index.html">Whitespace Remover</a><a href="../extra-space-trimmer/index.html">Extra Space Trimmer</a><a href="../empty-line-remover/index.html">Empty Line Remover</a><a href="../duplicate-line-remover/index.html">Duplicate Line Remover</a><a href="../line-sorter/index.html">Line Sorter</a><a href="../prefix-suffix/index.html">Add Prefix/Suffix to Lines</a><a href="../add-line-numbers/index.html">Add Line Numbers</a><a href="../find-and-replace/index.html">Find and Replace</a><a href="../regex-tester/index.html">Regex Tester and Matcher</a><a href="../text-splitter/index.html">Text Splitter</a><a href="../text-joiner/index.html">Text Joiner/Merger</a><a href="../column-to-comma/index.html">Column-to-Comma Converter</a><a href="../smart-quotes/index.html">Smart Quotes to Straight Quotes</a><a href="../accent-remover/index.html">Accent / Diacritic Remover</a><a href="../emoji-remover/index.html">Emoji Remover</a></div></details><details class="menu-group" data-category="extract"><summary><span class="menu-group-name">Find &amp; Extract</span><span class="menu-count">6</span><span class="menu-chevron" aria-hidden="true"></span></summary><div class="menu-tools"><a href="../emoji-extractor/index.html">Emoji Extractor</a><a href="../email-extractor/index.html">Email Extractor</a><a href="../url-extractor/index.html">URL / Link Extractor</a><a href="../phone-extractor/index.html">Phone Number Extractor</a><a href="../ip-extractor/index.html">IP Address Extractor</a><a href="../number-extractor/index.html">Number Extractor</a></div></details><details class="menu-group" data-category="convert"><summary><span class="menu-group-name">Convert &amp; Encode</span><span class="menu-count">10</span><span class="menu-chevron" aria-hidden="true"></span></summary><div class="menu-tools"><a href="../csv-to-json/index.html">CSV to JSON Converter</a><a href="../json-to-csv/index.html">JSON to CSV Converter</a><a href="../xml-to-json/index.html">XML to JSON Converter</a><a href="../html-entities/index.html">HTML Entity Encoder/Decoder</a><a href="../url-encoder/index.html">URL Encoder/Decoder</a><a href="../base64/index.html">Base64 Encoder/Decoder</a><a href="../ascii-converter/index.html">ASCII/Binary/Hex/Octal Converter</a><a href="../morse-code/index.html">Morse Code Translator</a><a href="../rot13-caesar/index.html">ROT13 / Caesar Cipher</a><a href="../hash-generator/index.html">MD5 / SHA-1 / SHA-256 Hash Generator</a></div></details><details class="menu-group" data-category="format"><summary><span class="menu-group-name">Format &amp; Markup</span><span class="menu-count">8</span><span class="menu-chevron" aria-hidden="true"></span></summary><div class="menu-tools"><a href="../diff-checker/index.html">Diff Checker</a><a href="../html-tag-stripper/index.html">HTML Tag Stripper</a><a href="../markdown-to-html/index.html">Markdown to HTML Converter</a><a href="../html-to-markdown/index.html">HTML to Markdown Converter</a><a href="../json-formatter/index.html">JSON Formatter / Validator</a><a href="../sql-formatter/index.html">SQL Formatter</a><a href="../xml-formatter/index.html">XML Formatter</a><a href="../css-js-minifier/index.html">CSS / JS Minifier and Beautifier</a></div></details><details class="menu-group" data-category="generate"><summary><span class="menu-group-name">Make &amp; Speak</span><span class="menu-count">5</span><span class="menu-chevron" aria-hidden="true"></span></summary><div class="menu-tools"><a href="../lorem-ipsum/index.html">Lorem Ipsum / Dummy Text Generator</a><a href="../password-generator/index.html">Random String / Password Generator</a><a href="../uuid-generator/index.html">UUID / GUID Generator</a><a href="../text-to-speech/index.html">Text-to-Speech</a><a href="../speech-to-text/index.html">Speech-to-Text Dictation</a></div></details><details class="menu-group" data-category="power"><summary><span class="menu-group-name">Power Text Tools</span><span class="menu-count">7</span><span class="menu-chevron" aria-hidden="true"></span></summary><div class="menu-tools"><a href="../unformatter/index.html">Deterministic Un-Formatter</a><a href="../batch-processor/index.html">Multi-File Batch Text Processor</a><a href="../pipeline-builder/index.html">Visual Pipeline Builder</a><a href="../schema-inferencer/index.html">Structural Schema Inferencer</a><a href="../placeholder-extractor/index.html">Prompt Variable &amp; Placeholder Extractor</a><a href="../three-way-diff/index.html">Move-Aware 3-Way Diff Checker</a><a href="../pii-redactor/index.html">Context-Aware PII &amp; Secret Redactor</a></div></details></nav>
+  </aside>
+    <div class="page-stage">
+      
   <main id="main">
     <article>
       <header class="tool-mast reveal ink-band">
@@ -111,14 +123,17 @@
     </article>
   </main>
   <script type="module" src="../../assets/js/tool.js"></script>
-  <footer class="site-footer ink-colophon">
-    <div class="colophon-inner">
-      <img class="flourish ink-divider reveal" src="../../assets/svg/ink-flourish.svg" alt="">
-      <p class="colophon-kicker">Pig Pen</p>
-      <p>Pig Pen is a free collection of private text utility tools from the Frolicking Piggy team. Every tool runs in your browser with no accounts and no uploads.</p>
+      <footer class="site-footer ink-colophon">
+        <div class="colophon-inner">
+          <img class="flourish ink-divider reveal" src="../../assets/svg/ink-flourish.svg" alt="">
+          <p class="colophon-kicker">Pig Pen</p>
+          <p>Pig Pen is a free collection of private text utility tools from the Frolicking Piggy team. Every tool runs in your browser with no accounts and no uploads.</p>
+        </div>
+      </footer>
     </div>
-  </footer>
+  </div>
   <script src="../../assets/js/motion.js"></script>
+  <script src="../../assets/js/menu.js"></script>
   
 </body>
 </html>
