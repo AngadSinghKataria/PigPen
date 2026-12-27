@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { CATEGORIES, TOOLS, EXCLUDED_LIST2 } from './catalog.mjs';
+import { CATEGORIES, TOOLS } from './catalog.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://angadsinghkataria.github.io/PigPen';
@@ -38,7 +38,7 @@ function layout({ depth, title, description, canonical, jsonLd, body, current = 
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
-    <a class="brand" href="${prefix}index.html"><img src="${prefix}assets/svg/pig-badge.svg" alt=""> Pig Pen</a>
+    <a class="brand" href="${prefix}index.html"><img src="${prefix}assets/svg/pig-count.svg" alt=""> Pig Pen</a>
     <nav class="nav-links" aria-label="Barn navigation">
       <a href="${prefix}index.html"${current === 'home' ? ' aria-current="page"' : ''}>All tools</a>
       <a href="${prefix}index.html#catalog">Catalog</a>
@@ -141,17 +141,18 @@ function toolPage(tool) {
     ]
   };
 
+  const cat = CATEGORIES.find(c => c.id === tool.category);
   const body = `
   <main id="main">
     <nav aria-label="Breadcrumb"><a href="../../index.html">Pig Pen</a> / ${esc(tool.name)}</nav>
     <article>
-      <header class="hero">
+      <header class="hero tool-hero">
         <div>
-          <p class="badge"><img src="../../assets/svg/pig-badge.svg" alt=""> ${esc(CATEGORIES.find(c => c.id === tool.category)?.name || '')}</p>
+          <p class="badge"><img src="../../assets/svg/pig-${esc(tool.category)}.svg" alt=""> ${esc(cat?.name || '')}</p>
           <h1>${esc(tool.name)}</h1>
           <p class="lede">${esc(tool.description)}</p>
         </div>
-        <div class="hero-art"><img src="../../assets/svg/pig-mascot.svg" alt="Ink-drawn pig mascot"></div>
+        <div class="hero-art"><img src="../../assets/svg/pig-hero.svg" alt="Ornate calligraphy pig with ink flourishes"></div>
       </header>
       <img class="flourish" src="../../assets/svg/ink-flourish.svg" alt="">
       <section class="quick-answer"><h2>Quick Answer</h2><p>${esc(tool.quick)}</p></section>
@@ -201,23 +202,41 @@ function homePage() {
       { '@type': 'CollectionPage', name: 'Pig Pen tool catalog', url: `${SITE}/`, hasPart: TOOLS.map(t => ({ '@type': 'WebApplication', name: t.name, url: `${SITE}/tools/${t.slug}/` })) }
     ]
   };
-  const cards = TOOLS.map(t => `
-    <a class="tool-card" href="./tools/${t.slug}/index.html" data-category="${t.category}" data-search="${esc(`${t.name} ${t.description} ${t.category}`)}">
-      <span class="badge"><img src="./assets/svg/pig-badge.svg" alt=""> ${esc(CATEGORIES.find(c => c.id === t.category)?.name || '')}</span>
-      <h2>${esc(t.name)}</h2>
-      <p>${esc(t.quick)}</p>
-    </a>`).join('');
+  const featured = ['word-counter', 'json-formatter', 'pipeline-builder', 'unformatter']
+    .map(slug => TOOLS.find(t => t.slug === slug))
+    .filter(Boolean);
+  const chapters = CATEGORIES.map(cat => {
+    const cards = TOOLS.filter(t => t.category === cat.id).map(t => `
+      <a class="tool-card" href="./tools/${t.slug}/index.html" data-category="${t.category}" data-search="${esc(`${t.name} ${t.description} ${t.category}`)}">
+        <span class="badge"><img src="./assets/svg/pig-${cat.id}.svg" alt=""> ${esc(cat.name)}</span>
+        <h2>${esc(t.name)}</h2>
+        <p>${esc(t.quick)}</p>
+      </a>`).join('');
+    return `<section class="folio-chapter" data-category="${cat.id}">
+      <header class="folio-head">
+        <img src="./assets/svg/pig-${cat.id}.svg" alt="">
+        <div><h2>${esc(cat.name)}</h2><p>${esc(cat.blurb)}</p></div>
+      </header>
+      <div class="catalog">${cards}</div>
+    </section>`;
+  }).join('');
   const body = `
   <main id="main">
-    <section class="hero">
+    <section class="masthead">
+      <img class="corner corner-tl" src="./assets/svg/corner-ornament.svg" alt="">
+      <img class="corner corner-br" src="./assets/svg/corner-ornament.svg" alt="">
       <div>
+        <p class="kicker">Ink folio · private text studio</p>
         <h1>Pig Pen</h1>
-        <p class="lede">A quiet ink studio for words. Count, clean, convert, and play with text in your browser — no accounts, no uploads, just paper, ink, and a calligraphy pig.</p>
+        <p class="lede">A quiet calligraphy desk for words. Count, clean, convert, and play with text in your browser — no accounts, no uploads, just paper, ink, and a pig drawn with a real pen.</p>
       </div>
-      <div class="hero-art"><img src="./assets/svg/pig-mascot.svg" alt="Calligraphy pig blinking and wiggling its snout"></div>
+      <div class="hero-art"><img src="./assets/svg/pig-hero.svg" alt="Ornate calligraphy pig blinking, wiggling its snout, and curling its tail"></div>
     </section>
     <img class="flourish" src="./assets/svg/ink-flourish.svg" alt="">
     <section class="quick-answer"><h2>Quick Answer</h2><p>Pig Pen is a free set of ${TOOLS.length} text tools that run entirely on your device. Search the catalog, open a tool, paste text, and copy the result.</p></section>
+    <section class="featured-ribbon" aria-label="Featured tools">
+      ${featured.map((t, i) => `<a class="feature-card${i === 0 ? ' lead' : ''}" href="./tools/${t.slug}/index.html"><span class="badge">${esc(CATEGORIES.find(c => c.id === t.category)?.name || '')}</span><h2>${esc(t.name)}</h2><p>${esc(t.quick)}</p></a>`).join('')}
+    </section>
     <section class="search-bar" id="catalog">
       <div class="search-row">
         <label>Search tools <input id="tool-search" type="search" placeholder="Try “count”, “json”, or “redact”"></label>
@@ -234,12 +253,11 @@ function homePage() {
       </div>
       <p id="visible-count" class="live-feedback">${TOOLS.length} tools ready</p>
     </section>
-    <section class="catalog" aria-label="Tool catalog">${cards}</section>
-    <section class="panel" id="about">
+    <section class="folio" aria-label="Tool catalog">${chapters}</section>
+    <section class="about-folio" id="about">
       <h2>Made for curious people</h2>
-      <p>Every label is written in plain English. Younger users can tap “Try a sample”, watch the result, and copy it. Power users get regex, pipelines, diffs, and local redaction.</p>
-      <h3>Why some advanced ideas are not here</h3>
-      <ul>${EXCLUDED_LIST2.map(x => `<li><strong>${esc(x.name)}:</strong> ${esc(x.reason)}</li>`).join('')}</ul>
+      <p>Pig Pen is a friendly ink desk for words. You can count a story, tidy a list, or turn a spreadsheet into JSON. Everything happens on your own computer or tablet. Nothing is uploaded, and you do not need an account.</p>
+      <p>Younger readers can tap Try a sample, watch the answer appear, and copy it. Grown-up helpers get the same clear buttons, plus extra tools for patterns, files, and hiding private details.</p>
     </section>
   </main>
   <script src="./assets/js/home.js"></script>`;

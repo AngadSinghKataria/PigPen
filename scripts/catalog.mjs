@@ -10,14 +10,113 @@ const faq = (name, extra = []) => [
 
 const how = (steps) => steps;
 
+const CONTROL_HINTS = {
+  'case-converter': 'Pick UPPERCASE, lowercase, Title Case, Sentence case, alternating case, camelCase, snake_case, or kebab-case.',
+  'word-counter': 'Watch the live totals for words, unique words, average length, and the longest word.',
+  'character-counter': 'Compare characters with spaces, without spaces, letters, digits, and UTF-8 bytes.',
+  'sentence-counter': 'Read the sentence count and the average words in each sentence.',
+  'paragraph-counter': 'See how many paragraphs and non-empty lines your draft contains.',
+  'line-counter': 'Check total lines, empty lines, and the longest line.',
+  'reading-time': 'Change the words-per-minute box to match a slow, average, or fast reader.',
+  'speaking-time': 'Change the speaking speed to match a classroom talk or a quick video.',
+  'keyword-density': 'Choose 1-word, 2-word, or 3-word phrases and hide tiny helper words if you want.',
+  'text-reverser': 'Choose whether to reverse letters, word order, each word, or whole lines.',
+  'mirror-text': 'Copy the mirrored letters into a chat, puzzle, or playful note.',
+  'upside-down-text': 'Copy the flipped letters for a riddle, caption, or joke.',
+  'strikethrough-text': 'Pick strike, slash, tilde, or underline marks.',
+  'bold-italic-unicode': 'Copy a Unicode style such as bold, italic, script, or monospace.',
+  'zalgo-text': 'Raise or lower the intensity to add more or fewer glitch marks.',
+  'whitespace-remover': 'Choose whether to strip all blanks, only spaces, only tabs, or only line breaks.',
+  'extra-space-trimmer': 'Keep paragraph breaks if you want tidy essays instead of one long line.',
+  'empty-line-remover': 'Paste a list with blank gaps and keep only the lines that have words.',
+  'duplicate-line-remover': 'Keep the first copy of each line and drop repeats.',
+  'line-sorter': 'Sort A to Z, Z to A, by length, by number, or shuffle the lines.',
+  'prefix-suffix': 'Type a prefix, a suffix, or both to stamp every line.',
+  'add-line-numbers': 'Set the starting number and turn on zero padding if you want 01, 02, 03.',
+  'find-and-replace': 'Type what to find and what to put in its place. Turn on regex for pattern matching.',
+  'regex-tester': 'Type a pattern and flags, then read every match and capture group.',
+  'text-splitter': 'Split by a delimiter, by character count, or by line count.',
+  'text-joiner': 'Choose a separator such as a comma, space, or custom glue.',
+  'column-to-comma': 'Turn a tall list into one comma-separated line, with optional quotes.',
+  'csv-to-json': 'Paste CSV with headers. Quoted commas and line breaks inside cells are kept.',
+  'json-to-csv': 'Paste a JSON array of objects to make spreadsheet rows.',
+  'xml-to-json': 'Paste XML and read the JSON version, including attributes.',
+  'html-entities': 'Choose Encode to escape symbols, or Decode to turn entities back into characters.',
+  'url-encoder': 'Choose Encode for safe URL text, or Decode to read percent codes.',
+  'base64': 'Choose Encode or Decode. UTF-8 letters and emoji stay intact.',
+  'ascii-converter': 'Pick the input type and the output type: text, binary, hex, octal, or decimal.',
+  'morse-code': 'Translate text to dots and dashes, or decode Morse. Play beeps if you want sound.',
+  'rot13-caesar': 'Use shift 13 for ROT13, or any other Caesar shift. Tick Decode to reverse it.',
+  'hash-generator': 'Read the MD5, SHA-1, and SHA-256 fingerprints of the same text.',
+  'lorem-ipsum': 'Choose how many paragraphs to make, and tick Barn Ipsum for pig-flavored dummy text.',
+  'password-generator': 'Set the length and how many random strings to make.',
+  'uuid-generator': 'Choose how many UUID v4 codes to generate in one batch.',
+  'diff-checker': 'Paste the original on the left and the new text on the right. Compare by lines, words, or characters.',
+  'slug-generator': 'Turn a title into a tidy web address name with hyphens.',
+  'html-tag-stripper': 'Paste HTML and keep the readable words.',
+  'markdown-to-html': 'Write Markdown, then copy the HTML or look at the safe preview.',
+  'html-to-markdown': 'Paste HTML and copy the Markdown notes.',
+  'json-formatter': 'Pretty-print valid JSON, or minify it onto fewer lines.',
+  'sql-formatter': 'Pretty-print a query, or minify it while keeping strings safe.',
+  'xml-formatter': 'Pretty-print, minify, or validate an XML document.',
+  'css-js-minifier': 'Choose CSS or JavaScript, then minify or beautify it.',
+  'smart-quotes': 'Turn curly quotes into straight quotes. Optional boxes also tidy dashes and ellipses.',
+  'accent-remover': 'Paste words with accents, such as café, and get plain letters.',
+  'emoji-remover': 'Paste a caption and strip the emoji while keeping the words.',
+  'emoji-extractor': 'Paste mixed text and collect every emoji, with counts.',
+  'email-extractor': 'Paste a paragraph or list and collect the email addresses.',
+  'url-extractor': 'Paste notes and collect http, https, and www links.',
+  'phone-extractor': 'Paste a page of notes and collect telephone-like numbers.',
+  'ip-extractor': 'Choose IPv4, IPv6, or both, then collect addresses from logs.',
+  'number-extractor': 'Pull numbers from text and read the sum, min, max, and average.',
+  'word-frequency': 'Rank words by how often they appear, or sort them alphabetically.',
+  'anagram-solver': 'Unscramble one word, check two phrases, or find anagram groups in a list.',
+  'palindrome-checker': 'See whether the text reads the same forwards and backwards.',
+  'syllable-counter': 'Read the syllable count for each word and the whole passage.',
+  'readability-score': 'Read Flesch Reading Ease, Flesch-Kincaid Grade, and Gunning Fog.',
+  'text-to-speech': 'Press Speak to hear the text with a voice already on your device.',
+  'speech-to-text': 'Press Listen and talk. If the browser cannot hear, a clear message appears.',
+  'unformatter': 'Paste suspicious text and read the cleaned result plus the hidden-character list.',
+  'batch-processor': 'Drop local text files, save a rule chain, run the batch, and download a ZIP.',
+  'pipeline-builder': 'Add steps such as trim and json-pretty, load a preset, and inspect each node.',
+  'schema-inferencer': 'Paste logs, JSONL, CSV, or key=value notes and export schema, JSON, and CSV.',
+  'placeholder-extractor': 'Paste a template with {{name}} or ${code}, then fill the live form.',
+  'three-way-diff': 'Paste a base text plus two edits. Moved paragraphs are marked instead of delete-plus-add.',
+  'pii-redactor': 'Review each match, tick the ones to hide, and copy the redacted text.'
+};
+
+function uniqueHowTo(partial) {
+  const hint = CONTROL_HINTS[partial.slug] || 'Adjust any options that belong to this tool.';
+  const start = partial.sample
+    ? `Paste your own text into ${partial.name}, or tap Try a sample.`
+    : `Open ${partial.name} and type, generate, or drop the material this tool needs.`;
+  return [start, hint, `Read the live ${partial.name} result, then Copy or Download it.`];
+}
+
+function uniqueFaqs(partial) {
+  const hint = CONTROL_HINTS[partial.slug] || 'Use the controls on this page.';
+  const sampleLine = partial.sample
+    ? `Yes. Try a sample loads example text for ${partial.name}, then the result updates.`
+    : `Yes. ${partial.name} can start from the on-page controls even when the sample box is empty.`;
+  return [
+    { q: `What does ${partial.name} do?`, a: `${partial.quick} ${partial.description}` },
+    { q: `How do I use ${partial.name}?`, a: `${hint} Then copy or download the result.` },
+    { q: `When is ${partial.name} useful?`, a: `${partial.name} helps when you need this exact job: ${partial.description}` },
+    { q: `Does ${partial.name} upload my text?`, a: `No. ${partial.name} runs only in your browser, so the words stay on this device.` },
+    { q: `Can I try ${partial.name} with example text?`, a: sampleLine }
+  ];
+}
+
 function tool(partial) {
   return {
     list: 1,
     ui: 'standard',
     related: [],
-    faqs: faq(partial.name),
-    howTo: how(['Paste or type your text.', 'Adjust any options.', 'Read the live result, then copy or download it.']),
-    ...partial
+    faqs: uniqueFaqs(partial),
+    howTo: uniqueHowTo(partial),
+    ...partial,
+    faqs: partial.faqs || uniqueFaqs(partial),
+    howTo: partial.howTo || uniqueHowTo(partial)
   };
 }
 

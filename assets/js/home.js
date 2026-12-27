@@ -1,6 +1,7 @@
 const search = document.getElementById('tool-search');
 const category = document.getElementById('tool-category');
 const cards = Array.from(document.querySelectorAll('.tool-card'));
+const chapters = Array.from(document.querySelectorAll('.folio-chapter'));
 const pills = Array.from(document.querySelectorAll('.pill[data-category]'));
 const countEl = document.getElementById('visible-count');
 
@@ -15,6 +16,10 @@ function applyFilters() {
     const on = matchQ && matchC;
     card.hidden = !on;
     if (on) shown++;
+  }
+  for (const chapter of chapters) {
+    const any = Array.from(chapter.querySelectorAll('.tool-card')).some(card => !card.hidden);
+    chapter.hidden = !any;
   }
   if (countEl) countEl.textContent = `${shown} tool${shown === 1 ? '' : 's'} ready`;
   pills.forEach(p => p.setAttribute('aria-pressed', p.dataset.category === cat ? 'true' : 'false'));

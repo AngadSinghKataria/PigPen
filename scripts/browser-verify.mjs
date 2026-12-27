@@ -90,10 +90,10 @@ async function main() {
       if (r.exceptionDetails) throw new Error(r.exceptionDetails.text);
       return r.result?.value;
     }
-    async function screenshot(file, width, height) {
+    async function screenshot(file, width, height, fullPage = false) {
       await page.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: width < 500 });
       await wait(200);
-      const shot = await page.send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true });
+      const shot = await page.send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: fullPage });
       fs.writeFileSync(path.join(artifacts, file), Buffer.from(shot.data, 'base64'));
     }
 
@@ -101,12 +101,23 @@ async function main() {
     await goto(`http://127.0.0.1:${httpPort}/index.html`);
     const title = await evalExpr('document.title');
     if (!/Pig Pen/.test(title)) throw new Error('Homepage title missing');
+    await screenshot('homepage-hero.png', 1280, 900, false);
+    await screenshot('homepage-desktop.png', 1280, 900, true);
+    await screenshot('homepage-mobile.png', 390, 844, false);
+
+    await page.send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false });
     await evalExpr(`document.getElementById('tool-search').value='pipeline'; document.getElementById('tool-search').dispatchEvent(new Event('input'));`);
-    const visible = await evalExpr(`[...document.querySelectorAll('.tool-card')].filter(c => !c.hidden).length`);
-    if (visible < 1) throw new Error('Homepage search failed');
-    await screenshot('homepage-desktop.png', 1280, 900);
-    await screenshot('homepage-mobile.png', 390, 844);
-    await screenshot('theme-pig-ink.png', 1280, 900);
+    await wait(150);
+    const visiblePainted = await evalExpr(`[...document.querySelectorAll('.tool-card')].filter(c => getComputedStyle(c).display !== 'none').length`);
+    if (visiblePainted !== 1) throw new Error('Homepage search did not visually hide non-matching cards; painted=' + visiblePainted);
+    const countText = await evalExpr(`document.getElementById('visible-count').textContent`);
+    if (!/1 tool ready/.test(countText)) throw new Error('Homepage count text mismatch: ' + countText);
+    await screenshot('homepage-filtered.png', 1280, 900, true);
+
+    await evalExpr(`document.getElementById('tool-search').value=''; document.getElementById('tool-search').dispatchEvent(new Event('input')); document.querySelector('.pill[data-category="power"]').click();`);
+    await wait(150);
+    const powerPainted = await evalExpr(`[...document.querySelectorAll('.tool-card')].filter(c => getComputedStyle(c).display !== 'none').length`);
+    if (powerPainted !== 7) throw new Error('Category filter failed; painted=' + powerPainted);
 
     const checks = [
       ['word-counter', `document.getElementById('btn-sample').click(); document.getElementById('output').value.includes('Words')`],
@@ -132,7 +143,11 @@ async function main() {
 
     await goto(`http://127.0.0.1:${httpPort}/tools/pipeline-builder/index.html`);
     await evalExpr(`document.getElementById('btn-preset').click()`);
-    await screenshot('pipeline-builder.png', 1280, 900);
+    await wait(150);
+    const nodeCount = await evalExpr(`document.querySelectorAll('.pipe-node').length`);
+    const arrowCount = await evalExpr(`document.querySelectorAll('.pipe-arrow').length`);
+    if (nodeCount !== 2 || arrowCount !== 1) throw new Error('Pipeline nodes/arrows missing');
+    await screenshot('pipeline-builder.png', 1280, 900, true);
 
     await goto(`http://127.0.0.1:${httpPort}/tools/unformatter/index.html`);
     await evalExpr(`document.getElementById('btn-sample').click()`);

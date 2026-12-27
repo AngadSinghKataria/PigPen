@@ -533,12 +533,27 @@ function bindPipeline() {
   const palette = $('pipeline-palette');
   const render = () => {
     const nodes = JSON.parse(localStorage.getItem('pigpen-pipeline') || '[]');
-    canvas.innerHTML = nodes.map((n, i) => `<div class="pipe-node" draggable="true" data-i="${i}">${n.op}<button data-del="${i}" type="button">Remove</button></div>`).join('') || '<p>Drag or tap a step to begin.</p>';
+    canvas.innerHTML = nodes.map((n, i) => `${i ? '<img class="pipe-arrow" src="../../assets/svg/pipe-arrow.svg" alt="">' : ''}<article class="pipe-node" draggable="true" data-i="${i}"><div class="pipe-node-head"><span class="pipe-handle" title="Drag to reorder" aria-hidden="true">⋮⋮</span><span class="pipe-step">${i + 1}</span><button class="pipe-remove" data-del="${i}" type="button">Remove</button></div><div class="pipe-node-body">${n.op}</div></article>`).join('') || '<p>Tap a step above to begin. Arrows show the order.</p>';
     canvas.querySelectorAll('[data-del]').forEach(btn => btn.addEventListener('click', () => {
       const next = nodes.filter((_, i) => i !== Number(btn.dataset.del));
       localStorage.setItem('pigpen-pipeline', JSON.stringify(next));
       render(); run();
     }));
+    let dragFrom = null;
+    canvas.querySelectorAll('.pipe-node').forEach(node => {
+      node.addEventListener('dragstart', () => { dragFrom = Number(node.dataset.i); });
+      node.addEventListener('dragover', (e) => e.preventDefault());
+      node.addEventListener('drop', (e) => {
+        e.preventDefault();
+        const dragTo = Number(node.dataset.i);
+        if (dragFrom === null || dragFrom === dragTo) return;
+        const next = [...nodes];
+        const [moved] = next.splice(dragFrom, 1);
+        next.splice(dragTo, 0, moved);
+        localStorage.setItem('pigpen-pipeline', JSON.stringify(next));
+        render(); run();
+      });
+    });
   };
   palette?.querySelectorAll('[data-op]').forEach(btn => btn.addEventListener('click', () => {
     const nodes = JSON.parse(localStorage.getItem('pigpen-pipeline') || '[]');

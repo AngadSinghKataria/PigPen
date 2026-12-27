@@ -47,6 +47,9 @@ test('each tool page has unique SEO, JSON-LD, and catalog listing', () => {
     assert.match(html, /<main/);
     assert.match(html, /Quick Answer/);
     assert.match(html, /Try a sample/);
+    assert.match(html, new RegExp(`How do I use ${tool.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\?`));
+    assert.equal(html.includes('It helps you work with text right in your browser. Nothing is uploaded to a server.'), false);
+    assert.equal(html.includes('Paste or type your text.'), false);
     assert.equal(home.includes(`./tools/${tool.slug}/index.html`), true);
     assert.equal(sitemap.includes(`/tools/${tool.slug}/`), true);
 
@@ -64,4 +67,6 @@ test('each tool page has unique SEO, JSON-LD, and catalog listing', () => {
   assert.equal(titles.has(homeTitle), false);
   assert.match(home, /"WebSite"/);
   assert.match(home, /"CollectionPage"/);
+  assert.equal(home.includes('Why some advanced ideas are not here'), false);
+  assert.match(read('assets/css/pigpen.css'), /\[hidden\] \{ display: none !important; \}/);
 });
