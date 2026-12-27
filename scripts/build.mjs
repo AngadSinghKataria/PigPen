@@ -77,7 +77,7 @@ function layout({ depth, title, description, canonical, jsonLd, body, current = 
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="paper-grain" aria-hidden="true"></div>
   <header class="site-header">
-    <a class="brand" href="${prefix}index.html"><img src="${prefix}assets/art/pig-seal.webp" alt=""><span class="brand-copy"><span class="brand-name">PIG PEN</span><span class="brand-credit">by the Frolicking Piggy team</span></span></a>
+    <a class="brand" href="${prefix}index.html"><img src="${prefix}assets/art/pig-seal.webp" alt=""><span class="brand-copy"><span class="brand-name">PIG PEN</span><span class="brand-credit">A project by the Frolicking Piggy team</span></span></a>
     <nav class="nav-links" aria-label="Studio navigation">
       <a href="${prefix}index.html"${current === 'home' ? ' aria-current="page"' : ''}>All tools</a>
       <a href="${prefix}index.html#catalog">Catalog</a>

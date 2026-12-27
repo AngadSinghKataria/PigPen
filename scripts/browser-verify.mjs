@@ -143,7 +143,7 @@ async function main() {
       const creditBox = credit.getBoundingClientRect();
       const text = credit.textContent.trim();
       return {
-        ok: text === 'by the Frolicking Piggy team' && creditBox.top >= nameBox.bottom - 1 && creditBox.height < 22 && credit.scrollWidth <= credit.clientWidth + 1,
+        ok: text === 'A project by the Frolicking Piggy team' && creditBox.top >= nameBox.bottom - 1 && creditBox.height < 22 && credit.scrollWidth <= credit.clientWidth + 1,
         text,
         stacked: creditBox.top >= nameBox.bottom - 1,
         height: creditBox.height,
@@ -178,7 +178,7 @@ async function main() {
     const homeMobileCredit = await evalExpr(`(() => {
       const credit = document.querySelector('.site-header .brand-credit');
       if (!credit) return { ok: false };
-      return { ok: credit.textContent.trim() === 'by the Frolicking Piggy team' && credit.scrollWidth <= credit.clientWidth + 1 && credit.getBoundingClientRect().height < 22, wrap: credit.scrollWidth > credit.clientWidth + 1 };
+      return { ok: credit.textContent.trim() === 'A project by the Frolicking Piggy team' && credit.scrollWidth <= credit.clientWidth + 1 && credit.getBoundingClientRect().height < 22, wrap: credit.scrollWidth > credit.clientWidth + 1 };
     })()`);
     if (!homeMobileCredit?.ok) throw new Error('Homepage mobile navbar credit wrapped or missing: ' + JSON.stringify(homeMobileCredit));
 
@@ -262,7 +262,7 @@ async function main() {
       const nameBox = name.getBoundingClientRect();
       const creditBox = credit.getBoundingClientRect();
       return {
-        ok: credit.textContent.trim() === 'by the Frolicking Piggy team' && creditBox.top >= nameBox.bottom - 1 && credit.scrollWidth <= credit.clientWidth + 1 && creditBox.height < 22,
+        ok: credit.textContent.trim() === 'A project by the Frolicking Piggy team' && creditBox.top >= nameBox.bottom - 1 && credit.scrollWidth <= credit.clientWidth + 1 && creditBox.height < 22,
         text: credit.textContent.trim(),
         wrap: credit.scrollWidth > credit.clientWidth + 1,
         height: creditBox.height
@@ -301,7 +301,7 @@ async function main() {
     await page.send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false });
     await goto(`http://127.0.0.1:${httpPort}/tools/morse-code/index.html`);
     const morseCredit = await evalExpr(`document.querySelector('.site-header .brand-credit')?.textContent.trim()`);
-    if (morseCredit !== 'by the Frolicking Piggy team') throw new Error('Morse page navbar credit missing');
+    if (morseCredit !== 'A project by the Frolicking Piggy team') throw new Error('Morse page navbar credit missing');
     await evalExpr(`document.querySelectorAll('.reveal').forEach(el => el.classList.add('is-in'))`);
     await screenshot('morse-code-tool.png', 1280, 900);
 
