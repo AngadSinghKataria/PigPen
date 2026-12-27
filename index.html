@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pig Pen — Private ink-studio text tools in your browser</title>
+  <meta name="description" content="Pig Pen is a free, client-side collection of 72 text tools with a monochrome calligraphy pig theme. No backend, no uploads.">
+  <link rel="canonical" href="https://angadsinghkataria.github.io/PigPen/">
+  <meta property="og:title" content="Pig Pen — Private ink-studio text tools in your browser">
+  <meta property="og:description" content="Pig Pen is a free, client-side collection of 72 text tools with a monochrome calligraphy pig theme. No backend, no uploads.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://angadsinghkataria.github.io/PigPen/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Pig Pen — Private ink-studio text tools in your browser">
+  <meta name="twitter:description" content="Pig Pen is a free, client-side collection of 72 text tools with a monochrome calligraphy pig theme. No backend, no uploads.">
+  <link rel="icon" href="./assets/svg/pig-badge.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/css/pigpen.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Pig Pen","url":"https://angadsinghkataria.github.io/PigPen/","description":"A private, playful studio of browser text tools drawn in ink."},{"@type":"CollectionPage","name":"Pig Pen tool catalog","url":"https://angadsinghkataria.github.io/PigPen/","hasPart":[{"@type":"WebApplication","name":"Case Converter","url":"https://angadsinghkataria.github.io/PigPen/tools/case-converter/"},{"@type":"WebApplication","name":"Word Counter","url":"https://angadsinghkataria.github.io/PigPen/tools/word-counter/"},{"@type":"WebApplication","name":"Character Counter","url":"https://angadsinghkataria.github.io/PigPen/tools/character-counter/"},{"@type":"WebApplication","name":"Sentence Counter","url":"https://angadsinghkataria.github.io/PigPen/tools/sentence-counter/"},{"@type":"WebApplication","name":"Paragraph Counter","url":"https://angadsinghkataria.github.io/PigPen/tools/paragraph-counter/"},{"@type":"WebApplication","name":"Line Counter","url":"https://angadsinghkataria.github.io/PigPen/tools/line-counter/"},{"@type":"WebApplication","name":"Reading Time Estimator","url":"https://angadsinghkataria.github.io/PigPen/tools/reading-time/"},{"@type":"WebApplication","name":"Speaking Time Estimator","url":"https://angadsinghkataria.github.io/PigPen/tools/speaking-time/"},{"@type":"WebApplication","name":"Keyword Density Analyzer","url":"https://angadsinghkataria.github.io/PigPen/tools/keyword-density/"},{"@type":"WebApplication","name":"Text Reverser","url":"https://angadsinghkataria.github.io/PigPen/tools/text-reverser/"},{"@type":"WebApplication","name":"Mirror Text Generator","url":"https://angadsinghkataria.github.io/PigPen/tools/mirror-text/"},{"@type":"WebApplication","name":"Upside-Down Text Generator","url":"https://angadsinghkataria.github.io/PigPen/tools/upside-down-text/"},{"@type":"WebApplication","name":"Strikethrough Text Generator","url":"https://angadsinghkataria.github.io/PigPen/tools/strikethrough-text/"},{"@type":"WebApplication","name":"Bold/Italic Unicode Text Generator","url":"https://angadsinghkataria.github.io/PigPen/tools/bold-italic-unicode/"},{"@type":"WebApplication","name":"Zalgo/Glitch Text Generator","url":"https://angadsinghkataria.github.io/PigPen/tools/zalgo-text/"},{"@type":"WebApplication","name":"Whitespace Remover","url":"https://angadsinghkataria.github.io/PigPen/tools/whitespace-remover/"},{"@type":"WebApplication","name":"Extra Space Trimmer","url":"https://angadsinghkataria.github.io/PigPen/tools/extra-space-trimmer/"},{"@type":"WebApplication","name":"Empty Line Remover","url":"https://angadsinghkataria.github.io/PigPen/tools/empty-line-remover/"},{"@type":"WebApplication","name":"Duplicate Line Remover","url":"https://angadsinghkataria.github.io/PigPen/tools/duplicate-line-remover/"},{"@type":"WebApplication","name":"Line Sorter","url":"https://angadsinghkataria.github.io/PigPen/tools/line-sorter/"},{"@type":"WebApplication","name":"Add Prefix/Suffix to Lines","url":"https://angadsinghkataria.github.io/PigPen/tools/prefix-suffix/"},{"@type":"WebApplication","name":"Add Line Numbers","url":"https://angadsinghkataria.github.io/PigPen/tools/add-line-numbers/"},{"@type":"WebApplication","name":"Find and Replace","url":"https://angadsinghkataria.github.io/PigPen/tools/find-and-replace/"},{"@type":"WebApplication","name":"Regex Tester and Matcher","url":"https://angadsinghkataria.github.io/PigPen/tools/regex-tester/"},{"@type":"WebApplication","name":"Text Splitter","url":"https://angadsinghkataria.github.io/PigPen/tools/text-splitter/"},{"@type":"WebApplication","name":"Text Joiner/Merger","url":"https://angadsinghkataria.github.io/PigPen/tools/text-joiner/"},{"@type":"WebApplication","name":"Column-to-Comma Converter","url":"https://angadsinghkataria.github.io/PigPen/tools/column-to-comma/"},{"@type":"WebApplication","name":"CSV to JSON Converter","url":"https://angadsinghkataria.github.io/PigPen/tools/csv-to-json/"},{"@type":"WebApplication","name":"JSON to CSV Converter","url":"https://angadsinghkataria.github.io/PigPen/tools/json-to-csv/"},{"@type":"WebApplication","name":"XML to JSON Converter","url":"https://angadsinghkataria.github.io/PigPen/tools/xml-to-json/"},{"@type":"WebApplication","name":"HTML Entity Encoder/Decoder","url":"https://angadsinghkataria.github.io/PigPen/tools/html-entities/"},{"@type":"WebApplication","name":"URL Encoder/Decoder","url":"https://angadsinghkataria.github.io/PigPen/tools/url-encoder/"},{"@type":"WebApplication","name":"Base64 Encoder/Decoder","url":"https://angadsinghkataria.github.io/PigPen/tools/base64/"},{"@type":"WebApplication","name":"ASCII/Binary/Hex/Octal Converter","url":"https://angadsinghkataria.github.io/PigPen/tools/ascii-converter/"},{"@type":"WebApplication","name":"Morse Code Translator","url":"https://angadsinghkataria.github.io/PigPen/tools/morse-code/"},{"@type":"WebApplication","name":"ROT13 / Caesar Cipher","url":"https://angadsinghkataria.github.io/PigPen/tools/rot13-caesar/"},{"@type":"WebApplication","name":"MD5 / SHA-1 / SHA-256 Hash Generator","url":"https://angadsinghkataria.github.io/PigPen/tools/hash-generator/"},{"@type":"WebApplication","name":"Lorem Ipsum / Dummy Text Generator","url":"https://angadsinghkataria.github.io/PigPen/tools/lorem-ipsum/"},{"@type":"WebApplication","name":"Random String / Password Generator","url":"https://angadsinghkataria.github.io/PigPen/tools/password-generator/"},{"@type":"WebApplication","name":"UUID / GUID Generator","url":"https://angadsinghkataria.github.io/PigPen/tools/uuid-generator/"},{"@type":"WebApplication","name":"Diff Checker","url":"https://angadsinghkataria.github.io/PigPen/tools/diff-checker/"},{"@type":"WebApplication","name":"Slug Generator","url":"https://angadsinghkataria.github.io/PigPen/tools/slug-generator/"},{"@type":"WebApplication","name":"HTML Tag Stripper","url":"https://angadsinghkataria.github.io/PigPen/tools/html-tag-stripper/"},{"@type":"WebApplication","name":"Markdown to HTML Converter","url":"https://angadsinghkataria.github.io/PigPen/tools/markdown-to-html/"},{"@type":"WebApplication","name":"HTML to Markdown Converter","url":"https://angadsinghkataria.github.io/PigPen/tools/html-to-markdown/"},{"@type":"WebApplication","name":"JSON Formatter / Validator","url":"https://angadsinghkataria.github.io/PigPen/tools/json-formatter/"},{"@type":"WebApplication","name":"SQL Formatter","url":"https://angadsinghkataria.github.io/PigPen/tools/sql-formatter/"},{"@type":"WebApplication","name":"XML Formatter","url":"https://angadsinghkataria.github.io/PigPen/tools/xml-formatter/"},{"@type":"WebApplication","name":"CSS / JS Minifier and Beautifier","url":"https://angadsinghkataria.github.io/PigPen/tools/css-js-minifier/"},{"@type":"WebApplication","name":"Smart Quotes to Straight Quotes","url":"https://angadsinghkataria.github.io/PigPen/tools/smart-quotes/"},{"@type":"WebApplication","name":"Accent / Diacritic Remover","url":"https://angadsinghkataria.github.io/PigPen/tools/accent-remover/"},{"@type":"WebApplication","name":"Emoji Remover","url":"https://angadsinghkataria.github.io/PigPen/tools/emoji-remover/"},{"@type":"WebApplication","name":"Emoji Extractor","url":"https://angadsinghkataria.github.io/PigPen/tools/emoji-extractor/"},{"@type":"WebApplication","name":"Email Extractor","url":"https://angadsinghkataria.github.io/PigPen/tools/email-extractor/"},{"@type":"WebApplication","name":"URL / Link Extractor","url":"https://angadsinghkataria.github.io/PigPen/tools/url-extractor/"},{"@type":"WebApplication","name":"Phone Number Extractor","url":"https://angadsinghkataria.github.io/PigPen/tools/phone-extractor/"},{"@type":"WebApplication","name":"IP Address Extractor","url":"https://angadsinghkataria.github.io/PigPen/tools/ip-extractor/"},{"@type":"WebApplication","name":"Number Extractor","url":"https://angadsinghkataria.github.io/PigPen/tools/number-extractor/"},{"@type":"WebApplication","name":"Word Frequency Counter","url":"https://angadsinghkataria.github.io/PigPen/tools/word-frequency/"},{"@type":"WebApplication","name":"Anagram Solver","url":"https://angadsinghkataria.github.io/PigPen/tools/anagram-solver/"},{"@type":"WebApplication","name":"Palindrome Checker","url":"https://angadsinghkataria.github.io/PigPen/tools/palindrome-checker/"},{"@type":"WebApplication","name":"Syllable Counter","url":"https://angadsinghkataria.github.io/PigPen/tools/syllable-counter/"},{"@type":"WebApplication","name":"Readability Score Calculator","url":"https://angadsinghkataria.github.io/PigPen/tools/readability-score/"},{"@type":"WebApplication","name":"Text-to-Speech","url":"https://angadsinghkataria.github.io/PigPen/tools/text-to-speech/"},{"@type":"WebApplication","name":"Speech-to-Text Dictation","url":"https://angadsinghkataria.github.io/PigPen/tools/speech-to-text/"},{"@type":"WebApplication","name":"Deterministic Un-Formatter","url":"https://angadsinghkataria.github.io/PigPen/tools/unformatter/"},{"@type":"WebApplication","name":"Multi-File Batch Text Processor","url":"https://angadsinghkataria.github.io/PigPen/tools/batch-processor/"},{"@type":"WebApplication","name":"Visual Pipeline Builder","url":"https://angadsinghkataria.github.io/PigPen/tools/pipeline-builder/"},{"@type":"WebApplication","name":"Structural Schema Inferencer","url":"https://angadsinghkataria.github.io/PigPen/tools/schema-inferencer/"},{"@type":"WebApplication","name":"Prompt Variable & Placeholder Extractor","url":"https://angadsinghkataria.github.io/PigPen/tools/placeholder-extractor/"},{"@type":"WebApplication","name":"Move-Aware 3-Way Diff Checker","url":"https://angadsinghkataria.github.io/PigPen/tools/three-way-diff/"},{"@type":"WebApplication","name":"Context-Aware PII & Secret Redactor","url":"https://angadsinghkataria.github.io/PigPen/tools/pii-redactor/"}]}]}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="./index.html"><img src="./assets/svg/pig-badge.svg" alt=""> Pig Pen</a>
+    <nav class="nav-links" aria-label="Barn navigation">
+      <a href="./index.html" aria-current="page">All tools</a>
+      <a href="./index.html#catalog">Catalog</a>
+      <a href="./index.html#about">About</a>
+    </nav>
+  </header>
+  
+  <main id="main">
+    <section class="hero">
+      <div>
+        <h1>Pig Pen</h1>
+        <p class="lede">A quiet ink studio for words. Count, clean, convert, and play with text in your browser — no accounts, no uploads, just paper, ink, and a calligraphy pig.</p>
+      </div>
+      <div class="hero-art"><img src="./assets/svg/pig-mascot.svg" alt="Calligraphy pig blinking and wiggling its snout"></div>
+    </section>
+    <img class="flourish" src="./assets/svg/ink-flourish.svg" alt="">
+    <section class="quick-answer"><h2>Quick Answer</h2><p>Pig Pen is a free set of 72 text tools that run entirely on your device. Search the catalog, open a tool, paste text, and copy the result.</p></section>
+    <section class="search-bar" id="catalog">
+      <div class="search-row">
+        <label>Search tools <input id="tool-search" type="search" placeholder="Try “count”, “json”, or “redact”"></label>
+        <label>Category
+          <select id="tool-category">
+            <option value="all">All categories</option>
+            <option value="count">Count &amp; Measure</option><option value="style">Style &amp; Play</option><option value="clean">Clean &amp; Lines</option><option value="extract">Find &amp; Extract</option><option value="convert">Convert &amp; Encode</option><option value="format">Format &amp; Markup</option><option value="generate">Make &amp; Speak</option><option value="power">Power Ink Tools</option>
+          </select>
+        </label>
+      </div>
+      <div class="category-pills">
+        <button class="pill" type="button" data-category="all" aria-pressed="true">All</button>
+        <button class="pill" type="button" data-category="count" aria-pressed="false">Count &amp; Measure</button><button class="pill" type="button" data-category="style" aria-pressed="false">Style &amp; Play</button><button class="pill" type="button" data-category="clean" aria-pressed="false">Clean &amp; Lines</button><button class="pill" type="button" data-category="extract" aria-pressed="false">Find &amp; Extract</button><button class="pill" type="button" data-category="convert" aria-pressed="false">Convert &amp; Encode</button><button class="pill" type="button" data-category="format" aria-pressed="false">Format &amp; Markup</button><button class="pill" type="button" data-category="generate" aria-pressed="false">Make &amp; Speak</button><button class="pill" type="button" data-category="power" aria-pressed="false">Power Ink Tools</button>
+      </div>
+      <p id="visible-count" class="live-feedback">72 tools ready</p>
+    </section>
+    <section class="catalog" aria-label="Tool catalog">
+    <a class="tool-card" href="./tools/case-converter/index.html" data-category="style" data-search="Case Converter Change text to UPPERCASE, lowercase, Title Case, Sentence case, camelCase, snake_case, or kebab-case in your browser. style">
+      <span class="badge"><img src="./assets/svg/pig-badge.svg" alt=""> Style &amp; Play</span>
+      <h2>Case Converter</h2>
+      <p>The Case Converter rewrites your text into a chosen letter style, such as ALL CAPS or camelCase.</p>
+    </a>
+    <a class="tool-card" href="./tools/word-counter/index.html" data-category="count" data-search="Word Counter Count words, unique words, average word length, and characters as you type. count">
+      <span class="badge"><img src="./assets/svg/pig-badge.svg" alt=""> Count &amp; Measure</span>
+      <h2>Word Counter</h2>
+      <p>The Word Counter tells you how many words are in your text, plus a few handy extras.</p>
+    </a>
+    <a class="tool-card" href="./tools/character-counter/index.html" data-category="count" data-search="Character Counter Count characters with spaces, without spaces, letters, digits, and UTF-8 bytes. count">
+      <span class="badge"><img src="./assets/svg/pig-badge.svg" alt=""> Count &amp; Measure</span>
+      <h2>Character Counter</h2>
+      <p>The Character Counter shows how long your text is, with and without spaces.</p>
+    </a>
+    <a class="tool-card" href="./tools/sentence-counter/index.html" data-category="count" data-search="Sentence Counter Count sentences and see the average words per sentence. count">
+      <span class="badge"><img src="./assets/svg/pig-badge.svg" alt=""> Count &amp; Measure</span>
+      <h2>Sentence Counter</h2>
+      <p>The Sentence Counter finds sentences and shows how long they usually are.</p>
+    </a>
+    <a class="tool-card" href="./tools/paragraph-counter/index.html" data-category="count" data-search="Paragraph Counter Count paragraphs, non-empty lines, and average words per paragraph. count">
+      <span class="badge"><img src="./assets/svg/pig-badge.svg" alt=""> Count &amp; Measure</span>
+      <h2>Paragraph Counter</h2>
+      <p>The Paragraph Counter groups your writing into paragraphs and counts them.</p>
+    </a>
+    <a class="tool-card" href="./tools/line-counter/index.html" data-category="count" data-search="Line Counter Count total lines, empty lines, and the longest line in your text. count">
+      <span class="badge"><img src="./assets/svg/pig-badge.svg" alt=""> Count &amp; Measure</span>
+      <h2>Line Counter</h2>
+      <p>The Line Counter tells you how many lines you have, including blank ones.</p>
+    </a>
+    <a class="tool-card" href="./tools/reading-time/index.html" data-category="count" data-search="Reading Time Estimator Estimate how long it takes to read your text at slow, average, and fast speeds. count">
+      <span class="badge"><img src="./assets/svg/pig-badge.svg" alt=""> Count &amp; Measure</span>
+      <h2>Reading Time Estimator</h2>
+      <p>The Reading Time Estimator guesses how many minutes a reader needs for your text.</p>
+    </a>
+    <a class="tool-card" href="./tools/speaking-time/index.html" data-category="count" data-search="Speaking Time Estimator Estimate speech length for talks, videos, and classroom presentations. count">
+      <span class="badge"><img src="./assets/svg/pig-badge.svg" alt=""> Count &amp; Measure</span>
+      <h2>Speaking Time Estimator</h2>
+      <p>The Speaking Time Estimator guesses how long it takes to say your text out loud.</p>
+    </a>
+    <a class="tool-card" href="./tools/keyword-density/index.html" data-category="count" data-search="Keyword Density Analyzer See the most common words and short phrases, with optional stop-word hiding. count">
+      <span class="badge"><img src="./assets/svg/pig-badge.svg" alt=""> Count &amp; Measure</span>
+      <h2>Keyword Density Analyzer</h2>
+      <p>The Keyword Density Analyzer shows which words appear most often in your text.</p>
+    </a>
+    <a class="tool-card" href="./tools/text-reverser/index.html" data-category="style" data-search="Text Reverser Reverse characters, word order, each word, or whole lines. style">
+      <span class="badge"><img src="./assets/svg/pig-badge.svg" alt=""> Style &amp; Play</span>
+      <h2>Text Reverser</h2>
+      <p>The Text Reverser flips your text backward in the way you choose.</p>
+    </a>
+    <a class="tool-card" href="./tools/mirror-text/index.html" data-category="style" data-search="Mirror Text Generator Turn text into mirrored Unicode letters that look reversed. style">
+      <span class="badge"><img src="./assets/svg/pig-badge.svg" alt=""> Style &amp; Play</span>
+      <h2>Mirror Text Generator</h2>
+      <p>The Mirror Text Generator rewrites letters so they look flipped in a mirror.</p>
+    </a>
+    <a class="tool-card" href="./tools/upside-down-text/index.html" data-category="style" data-search="Upside-Down Text Generator Flip text upside down with Unicode look-alike characters. style">
+      <span class="badge"><img src="./assets/svg/pig-badge.svg" alt=""> Style &amp; Play</span>
+      <h2>Upside-Down Text Generator</h2>
+      <p>The Upside-Down Text Generator turns letters over for playful notes and puzzles.</p>
+    </a>
+    <a class="tool-card" href="./tools/strikethrough-text/index.html" data-category="style" data-search="Strikethrough Text Generator Add strikethrough, slash, tilde, or underline marks to every character. style">
+      <span class="badge"><img src="./assets/svg/pig-badge.svg" alt=""> Style &amp; Play</span>
+      <h2>Strikethrough Text Generator</h2>
+      <p>The Strikethrough Text Generator draws a line through each letter.</p>
+    </a>
+    <a class="tool-card" href="./tools/bold-italic-unicode/index.html" data-category="style" data-search="Bold/Italic Unicode Text Generator Convert plain letters into Unicode bold, italic, script, and monospace styles. style">
+      <span class="badge"><img src="./assets/svg/pig-badge.svg" alt=""> Style &amp; Play</span>
+      <h2>Bold/Italic Unicode Text Generator</h2>
+      <p>This tool turns plain letters into fancy Unicode styles you can paste into chats and bios.</p>
+    </a>
+    <a class="tool-card" href="./tools/zalgo-text/index.html" data-category="style" data-search="Zalgo/Glitch Text Generator Add playful glitch marks above, through, and below letters. Intensity is adjustable. style">
+      <span class="badge"><img src="./assets/svg/pig-badge.svg" alt=""> Style &amp; Play</span>
+      <h2>Zalgo/Glitch Text Generator</h2>
+      <p>The Zalgo Generator stacks tiny marks on letters to make spooky glitch text.</p>
+    </a>
+    <a class="tool-card" href="./tools/whitespace-remover/index.html" data-category="clean" data-search="Whitespace Remover Remove all whitespace, or only spaces, tabs, or newlines. clean">
+      <span class="badge"><img src="./assets/svg/pig-badge.svg" alt=""> Clean &amp; Lines</span>
+      <h2>Whitespace Remover</h2>
+      <p>The Whitespace Remover deletes spaces and other blank characters.</p>
+    </a>
+    <a class="tool-card" href="./tools/extra-space-trimmer/index.html" data-category="clean" data-search="Extra Space Trimmer Trim extra spaces and tidy paragraphs without deleting your words. clean">
+      <span class="badge"><img src="./assets/svg/pig-badge.svg" alt=""> Clean &amp; Lines</span>
+      <h2>Extra Space Trimmer</h2>
+      <p>The Extra Space Trimmer turns messy gaps into clean single spaces.</p>
+    </a>
+    <a class="tool-card" href="./tools/empty-line-remover/index.html" data-category="clean" data-search="Empty Line Remover Remove empty or whitespace-only lines from a list or draft. clean">
+      <span class="badge"><img src="./assets/svg/pig-badge.svg" alt=""> Clean &amp; Lines</span>
+      <h2>Empty Line Remover</h2>
+      <p>The Empty Line Remover deletes blank lines so your list sits closer together.</p>
+    </a>
+    <a class="tool-card" href="./tools/duplicate-line-remover/index.html" data-category="clean" data-search="Duplicate Line Remover Remove repeated lines while keeping the first copy of each line. clean">
+      <span class="badge"><img src="./assets/svg/pig-badge.svg" alt=""> Clean &amp; Lines</span>
+      <h2>Duplicate Line Remover</h2>
+      <p>The Duplicate Line Remover keeps one copy of each line and drops extras.</p>
+    </a>
+    <a class="tool-card" href="./tools/line-sorter/index.html" data-category="clean" data-search="Line Sorter Sort lines alphabetically, by length, numerically, or shuffle them. clean">
+      <span class="badge"><img src="./assets/svg/pig-badge.svg" alt=""> Clean &amp; Lines</span>
+      <h2>Line Sorter</h2>
+      <p>The Line Sorter rearranges lines A to Z, by length, by number, or at random.</p>
+    </a>
+    <a class="tool-card" href="./tools/prefix-suffix/index.html" data-category="clean" data-search="Add Prefix/Suffix to Lines Add the same text to the start or end of every line. clean">
+      <span class="badge"><img src="./assets/svg/pig-badge.svg" alt=""> Clean &amp; Lines</span>
+      <h2>Add Prefix/Suffix to Lines</h2>
+      <p>This tool sticks a prefix or suffix onto every line, handy for lists and quotes.</p>
+    </a>
+    <a class="tool-card" href="./tools/add-line-numbers/index.html" data-category="clean" data-search="Add Line Numbers Number lines starting at any number, with optional zero padding. clean">
+      <span class="badge"><img src="./assets/svg/pig-badge.svg" alt=""> Clean &amp; Lines</span>
+      <h2>Add Line Numbers</h2>
+      <p>Add Line Numbers puts 1, 2, 3… in front of each line.</p>
+    </a>
+    <a class="tool-card" href="./tools/find-and-replace/index.html" data-category="clean" data-search="Find and Replace Find and replace plain text or regular expressions, with match counts. clean">
+      <span class="badge"><img src="./assets/svg/pig-badge.svg" alt=""> Clean &amp; Lines</span>
+      <h2>Find and Replace</h2>
+      <p>Find and Replace swaps matching words for new ones, including regex patterns.</p>
+    </a>
+    <a class="tool-card" href="./tools/regex-tester/index.html" data-category="clean" data-search="Regex Tester and Matcher Test a regular expression against sample text and list every match and group. clean">
+      <span class="badge"><img src="./assets/svg/pig-badge.svg" alt=""> Clean &amp; Lines</span>
+      <h2>Regex Tester and Matcher</h2>
+      <p>The Regex Tester checks a search pattern and shows every match it finds.</p>
+    </a>
+    <a class="tool-card" href="./tools/text-splitter/index.html" data-category="clean" data-search="Text Splitter Split text by a delimiter, character count, or line count. clean">
+      <span class="badge"><img src="./assets/svg/pig-badge.svg" alt=""> Clean &amp; Lines</span>
+      <h2>Text Splitter</h2>
+      <p>The Text Splitter chops text into pieces using a divider or a size.</p>
+    </a>
+    <a class="tool-card" href="./tools/text-joiner/index.html" data-category="clean" data-search="Text Joiner/Merger Join lines into one string with commas, spaces, or any separator. clean">
+      <span class="badge"><img src="./assets/svg/pig-badge.svg" alt=""> Clean &amp; Lines</span>
+      <h2>Text Joiner/Merger</h2>
+      <p>The Text Joiner glues lines together with the separator you pick.</p>
+    </a>
+    <a class="tool-card" href="./tools/column-to-comma/index.html" data-category="clean" data-search="Column-to-Comma Converter Turn a vertical list into a comma-separated line, with optional quotes. clean">
+      <span class="badge"><img src="./assets/svg/pig-badge.svg" alt=""> Clean &amp; Lines</span>
+      <h2>Column-to-Comma Converter</h2>
+      <p>Column-to-Comma turns a tall list into one comma-separated line.</p>
+    </a>
+    <a class="tool-card" href="./tools/csv-to-json/index.html" data-category="convert" data-search="CSV to JSON Converter Convert CSV to JSON with quoted fields, escaped quotes, and newlines inside cells. convert">
+      <span class="badge"><img src="./assets/svg/pig-badge.svg" alt=""> Convert &amp; Encode</span>
+      <h2>CSV to JSON Converter</h2>
+      <p>CSV to JSON turns spreadsheet rows into JSON objects your apps can read.</p>
+    </a>
+    <a class="tool-card" href="./tools/json-to-csv/index.html" data-category="convert" data-search="JSON to CSV Converter Convert a JSON array of objects into CSV with a header row. convert">
+      <span class="badge"><img src="./assets/svg/pig-badge.svg" alt=""> Convert &amp; Encode</span>
+      <h2>JSON to CSV Converter</h2>
+      <p>JSON to CSV turns a list of JSON objects into spreadsheet rows.</p>
+    </a>
+    <a class="tool-card" href="./tools/xml-to-json/index.html" data-category="convert" data-search="XML to JSON Converter Convert XML into JSON, keeping attributes and nested elements. convert">
+      <span class="badge"><img src="./assets/svg/pig-badge.svg" alt=""> Convert &amp; Encode</span>
+      <h2>XML to JSON Converter</h2>
+      <p>XML to JSON rewrites tagged XML into JSON that is easier to inspect.</p>
+    </a>
+    <a class="tool-card" href="./tools/html-entities/index.html" data-category="convert" data-search="HTML Entity Encoder/Decoder Encode or decode HTML entities such as &amp;amp; and &amp;#169;. convert">
+      <span class="badge"><img src="./assets/svg/pig-badge.svg" alt=""> Convert &amp; Encode</span>
+      <h2>HTML Entity Encoder/Decoder</h2>
+      <p>This tool turns special characters into HTML entities, or back into normal text.</p>
+    </a>
+    <a class="tool-card" href="./tools/url-encoder/index.html" data-category="convert" data-search="URL Encoder/Decoder Encode or decode URL text, including UTF-8 characters. convert">
+      <span class="badge"><img src="./assets/svg/pig-badge.svg" alt=""> Convert &amp; Encode</span>
+      <h2>URL Encoder/Decoder</h2>
+      <p>The URL Encoder turns spaces and symbols into safe percent codes, or reverses them.</p>
+    </a>
+    <a class="tool-card" href="./tools/base64/index.html" data-category="convert" data-search="Base64 Encoder/Decoder Encode or decode Base64 with full UTF-8 support. convert">
+      <span class="badge"><img src="./assets/svg/pig-badge.svg" alt=""> Convert &amp; Encode</span>
+      <h2>Base64 Encoder/Decoder</h2>
+      <p>Base64 turns text into a compact ASCII form, or turns it back into readable text.</p>
+    </a>
+    <a class="tool-card" href="./tools/ascii-converter/index.html" data-category="convert" data-search="ASCII/Binary/Hex/Octal Converter Convert text to binary, hex, octal, or decimal codes, and back again. convert">
+      <span class="badge"><img src="./assets/svg/pig-badge.svg" alt=""> Convert &amp; Encode</span>
+      <h2>ASCII/Binary/Hex/Octal Converter</h2>
+      <p>This converter shows the number codes behind each character.</p>
+    </a>
+    <a class="tool-card" href="./tools/morse-code/index.html" data-category="convert" data-search="Morse Code Translator Translate text to Morse code and back, with optional beep playback. convert">
+      <span class="badge"><img src="./assets/svg/pig-badge.svg" alt=""> Convert &amp; Encode</span>
+      <h2>Morse Code Translator</h2>
+      <p>The Morse Translator turns letters into dots and dashes, and can beep them aloud.</p>
+    </a>
+    <a class="tool-card" href="./tools/rot13-caesar/index.html" data-category="convert" data-search="ROT13 / Caesar Cipher Shift letters with ROT13 or any Caesar cipher amount. convert">
+      <span class="badge"><img src="./assets/svg/pig-badge.svg" alt=""> Convert &amp; Encode</span>
+      <h2>ROT13 / Caesar Cipher</h2>
+      <p>ROT13 and Caesar ciphers slide each letter forward or backward in the alphabet.</p>
+    </a>
+    <a class="tool-card" href="./tools/hash-generator/index.html" data-category="convert" data-search="MD5 / SHA-1 / SHA-256 Hash Generator Make MD5, SHA-1, and SHA-256 fingerprints of text, with a local fallback for non-HTTPS previews. convert">
+      <span class="badge"><img src="./assets/svg/pig-badge.svg" alt=""> Convert &amp; Encode</span>
+      <h2>MD5 / SHA-1 / SHA-256 Hash Generator</h2>
+      <p>The Hash Generator makes a fingerprint of your text using MD5, SHA-1, or SHA-256.</p>
+    </a>
+    <a class="tool-card" href="./tools/lorem-ipsum/index.html" data-category="generate" data-search="Lorem Ipsum / Dummy Text Generator Generate classic Lorem Ipsum or playful Pig Pen Barn Ipsum dummy text. generate">
+      <span class="badge"><img src="./assets/svg/pig-badge.svg" alt=""> Make &amp; Speak</span>
+      <h2>Lorem Ipsum / Dummy Text Generator</h2>
+      <p>The Dummy Text Generator fills a page with placeholder sentences for layouts.</p>
+    </a>
+    <a class="tool-card" href="./tools/password-generator/index.html" data-category="generate" data-search="Random String / Password Generator Generate random passwords and strings with crypto.getRandomValues. generate">
+      <span class="badge"><img src="./assets/svg/pig-badge.svg" alt=""> Make &amp; Speak</span>
+      <h2>Random String / Password Generator</h2>
+      <p>The Password Generator makes random strings using your browser’s secure random numbers.</p>
+    </a>
+    <a class="tool-card" href="./tools/uuid-generator/index.html" data-category="generate" data-search="UUID / GUID Generator Generate UUID v4 identifiers one at a time or in batches. generate">
+      <span class="badge"><img src="./assets/svg/pig-badge.svg" alt=""> Make &amp; Speak</span>
+      <h2>UUID / GUID Generator</h2>
+      <p>The UUID Generator makes unique ID codes you can paste into apps and lists.</p>
+    </a>
+    <a class="tool-card" href="./tools/diff-checker/index.html" data-category="format" data-search="Diff Checker Compare two texts with a Myers diff at line, word, or character level. format">
+      <span class="badge"><img src="./assets/svg/pig-badge.svg" alt=""> Format &amp; Markup</span>
+      <h2>Diff Checker</h2>
+      <p>The Diff Checker highlights what changed between two pieces of text.</p>
+    </a>
+    <a class="tool-card" href="./tools/slug-generator/index.html" data-category="style" data-search="Slug Generator Turn titles into clean URL slugs with hyphens or underscores. style">
+      <span class="badge"><img src="./assets/svg/pig-badge.svg" alt=""> Style &amp; Play</span>
+      <h2>Slug Generator</h2>
+      <p>The Slug Generator turns a title into a tidy web address name.</p>
+    </a>
+    <a class="tool-card" href="./tools/html-tag-stripper/index.html" data-category="format" data-search="HTML Tag Stripper Remove HTML tags and keep readable text, with optional line breaks. format">
+      <span class="badge"><img src="./assets/svg/pig-badge.svg" alt=""> Format &amp; Markup</span>
+      <h2>HTML Tag Stripper</h2>
+      <p>The HTML Tag Stripper peels away tags and leaves the words behind.</p>
+    </a>
+    <a class="tool-card" href="./tools/markdown-to-html/index.html" data-category="format" data-search="Markdown to HTML Converter Convert Markdown to HTML and preview a sanitized result. format">
+      <span class="badge"><img src="./assets/svg/pig-badge.svg" alt=""> Format &amp; Markup</span>
+      <h2>Markdown to HTML Converter</h2>
+      <p>Markdown to HTML turns headings, lists, and links into web page markup.</p>
+    </a>
+    <a class="tool-card" href="./tools/html-to-markdown/index.html" data-category="format" data-search="HTML to Markdown Converter Convert HTML into Markdown using the browser DOM parser. format">
+      <span class="badge"><img src="./assets/svg/pig-badge.svg" alt=""> Format &amp; Markup</span>
+      <h2>HTML to Markdown Converter</h2>
+      <p>HTML to Markdown rewrites web markup into simpler Markdown notes.</p>
+    </a>
+    <a class="tool-card" href="./tools/json-formatter/index.html" data-category="format" data-search="JSON Formatter / Validator Validate JSON, pretty-print it, minify it, and optionally sort keys. format">
+      <span class="badge"><img src="./assets/svg/pig-badge.svg" alt=""> Format &amp; Markup</span>
+      <h2>JSON Formatter / Validator</h2>
+      <p>The JSON Formatter checks JSON and reprints it with neat indentation.</p>
+    </a>
+    <a class="tool-card" href="./tools/sql-formatter/index.html" data-category="format" data-search="SQL Formatter Format or minify SQL with a tokenizer that keeps strings and comments safe. format">
+      <span class="badge"><img src="./assets/svg/pig-badge.svg" alt=""> Format &amp; Markup</span>
+      <h2>SQL Formatter</h2>
+      <p>The SQL Formatter reprints queries with clearer line breaks and keyword casing.</p>
+    </a>
+    <a class="tool-card" href="./tools/xml-formatter/index.html" data-category="format" data-search="XML Formatter Pretty-print, minify, and validate XML documents. format">
+      <span class="badge"><img src="./assets/svg/pig-badge.svg" alt=""> Format &amp; Markup</span>
+      <h2>XML Formatter</h2>
+      <p>The XML Formatter checks XML and reprints it with tidy indentation.</p>
+    </a>
+    <a class="tool-card" href="./tools/css-js-minifier/index.html" data-category="format" data-search="CSS / JS Minifier and Beautifier Minify or beautify CSS and JavaScript while preserving strings, comments, and regex literals. format">
+      <span class="badge"><img src="./assets/svg/pig-badge.svg" alt=""> Format &amp; Markup</span>
+      <h2>CSS / JS Minifier and Beautifier</h2>
+      <p>This tool squeezes CSS or JavaScript, or reprints it with readable spacing.</p>
+    </a>
+    <a class="tool-card" href="./tools/smart-quotes/index.html" data-category="clean" data-search="Smart Quotes to Straight Quotes Replace curly quotes with straight quotes, with optional dash and ellipsis cleanup. clean">
+      <span class="badge"><img src="./assets/svg/pig-badge.svg" alt=""> Clean &amp; Lines</span>
+      <h2>Smart Quotes to Straight Quotes</h2>
+      <p>This tool turns curly “smart” quotes into plain straight quotes.</p>
+    </a>
+    <a class="tool-card" href="./tools/accent-remover/index.html" data-category="clean" data-search="Accent / Diacritic Remover Remove accents and convert special Latin letters such as ø and ß. clean">
+      <span class="badge"><img src="./assets/svg/pig-badge.svg" alt=""> Clean &amp; Lines</span>
+      <h2>Accent / Diacritic Remover</h2>
+      <p>The Accent Remover turns letters like é and ñ into plain e and n.</p>
+    </a>
+    <a class="tool-card" href="./tools/emoji-remover/index.html" data-category="clean" data-search="Emoji Remover Remove emoji, including joined sequences, from your text. clean">
+      <span class="badge"><img src="./assets/svg/pig-badge.svg" alt=""> Clean &amp; Lines</span>
+      <h2>Emoji Remover</h2>
+      <p>The Emoji Remover deletes emoji and leaves the surrounding words.</p>
+    </a>
+    <a class="tool-card" href="./tools/emoji-extractor/index.html" data-category="extract" data-search="Emoji Extractor Extract emoji from text and count how often each one appears. extract">
+      <span class="badge"><img src="./assets/svg/pig-badge.svg" alt=""> Find &amp; Extract</span>
+      <h2>Emoji Extractor</h2>
+      <p>The Emoji Extractor pulls every emoji out of your text and lists them.</p>
+    </a>
+    <a class="tool-card" href="./tools/email-extractor/index.html" data-category="extract" data-search="Email Extractor Extract email addresses from pasted text. extract">
+      <span class="badge"><img src="./assets/svg/pig-badge.svg" alt=""> Find &amp; Extract</span>
+      <h2>Email Extractor</h2>
+      <p>The Email Extractor finds email addresses hiding in a paragraph or list.</p>
+    </a>
+    <a class="tool-card" href="./tools/url-extractor/index.html" data-category="extract" data-search="URL / Link Extractor Extract http, https, and www links from text. extract">
+      <span class="badge"><img src="./assets/svg/pig-badge.svg" alt=""> Find &amp; Extract</span>
+      <h2>URL / Link Extractor</h2>
+      <p>The URL Extractor finds web links in your text and lists them.</p>
+    </a>
+    <a class="tool-card" href="./tools/phone-extractor/index.html" data-category="extract" data-search="Phone Number Extractor Extract likely phone numbers from text. extract">
+      <span class="badge"><img src="./assets/svg/pig-badge.svg" alt=""> Find &amp; Extract</span>
+      <h2>Phone Number Extractor</h2>
+      <p>The Phone Number Extractor finds telephone-like numbers in your text.</p>
+    </a>
+    <a class="tool-card" href="./tools/ip-extractor/index.html" data-category="extract" data-search="IP Address Extractor Extract valid IPv4 and IPv6 addresses from logs or notes. extract">
+      <span class="badge"><img src="./assets/svg/pig-badge.svg" alt=""> Find &amp; Extract</span>
+      <h2>IP Address Extractor</h2>
+      <p>The IP Extractor finds IPv4 and IPv6 addresses in logs and notes.</p>
+    </a>
+    <a class="tool-card" href="./tools/number-extractor/index.html" data-category="extract" data-search="Number Extractor Extract numbers and show sum, min, max, and average. extract">
+      <span class="badge"><img src="./assets/svg/pig-badge.svg" alt=""> Find &amp; Extract</span>
+      <h2>Number Extractor</h2>
+      <p>The Number Extractor pulls numbers from text and adds simple stats.</p>
+    </a>
+    <a class="tool-card" href="./tools/word-frequency/index.html" data-category="count" data-search="Word Frequency Counter Count how often each word appears and sort by count or alphabet. count">
+      <span class="badge"><img src="./assets/svg/pig-badge.svg" alt=""> Count &amp; Measure</span>
+      <h2>Word Frequency Counter</h2>
+      <p>The Word Frequency Counter ranks words by how often they appear.</p>
+    </a>
+    <a class="tool-card" href="./tools/anagram-solver/index.html" data-category="style" data-search="Anagram Solver Check anagrams, group anagram words, and unscramble with an offline dictionary. style">
+      <span class="badge"><img src="./assets/svg/pig-badge.svg" alt=""> Style &amp; Play</span>
+      <h2>Anagram Solver</h2>
+      <p>The Anagram Solver checks letter twins and can unscramble a word using a built-in word list.</p>
+    </a>
+    <a class="tool-card" href="./tools/palindrome-checker/index.html" data-category="count" data-search="Palindrome Checker Check whether text is a palindrome and find palindrome words. count">
+      <span class="badge"><img src="./assets/svg/pig-badge.svg" alt=""> Count &amp; Measure</span>
+      <h2>Palindrome Checker</h2>
+      <p>The Palindrome Checker sees if text reads the same forwards and backwards.</p>
+    </a>
+    <a class="tool-card" href="./tools/syllable-counter/index.html" data-category="count" data-search="Syllable Counter Count syllables in words, lines, and a whole passage. count">
+      <span class="badge"><img src="./assets/svg/pig-badge.svg" alt=""> Count &amp; Measure</span>
+      <h2>Syllable Counter</h2>
+      <p>The Syllable Counter estimates how many beats each word has.</p>
+    </a>
+    <a class="tool-card" href="./tools/readability-score/index.html" data-category="count" data-search="Readability Score Calculator Calculate Flesch Reading Ease, Flesch-Kincaid Grade, and Gunning Fog. count">
+      <span class="badge"><img src="./assets/svg/pig-badge.svg" alt=""> Count &amp; Measure</span>
+      <h2>Readability Score Calculator</h2>
+      <p>The Readability Calculator scores how easy your writing is to read.</p>
+    </a>
+    <a class="tool-card" href="./tools/text-to-speech/index.html" data-category="generate" data-search="Text-to-Speech Read text aloud with the browser Web Speech API, with a clear fallback if speech is missing. generate">
+      <span class="badge"><img src="./assets/svg/pig-badge.svg" alt=""> Make &amp; Speak</span>
+      <h2>Text-to-Speech</h2>
+      <p>Text-to-Speech reads your words aloud using voices already on your device.</p>
+    </a>
+    <a class="tool-card" href="./tools/speech-to-text/index.html" data-category="generate" data-search="Speech-to-Text Dictation Dictate into the page with the browser Speech Recognition API, with a fallback message when unsupported. generate">
+      <span class="badge"><img src="./assets/svg/pig-badge.svg" alt=""> Make &amp; Speak</span>
+      <h2>Speech-to-Text Dictation</h2>
+      <p>Speech-to-Text listens through your microphone and types what you say, if your browser supports it.</p>
+    </a>
+    <a class="tool-card" href="./tools/unformatter/index.html" data-category="power" data-search="Deterministic Un-Formatter Detect and strip zero-width characters, bidi marks, tag characters, variation selectors, and common homoglyphs. power">
+      <span class="badge"><img src="./assets/svg/pig-badge.svg" alt=""> Power Ink Tools</span>
+      <h2>Deterministic Un-Formatter</h2>
+      <p>The Un-Formatter finds invisible characters and look-alike letters, then cleans them out.</p>
+    </a>
+    <a class="tool-card" href="./tools/batch-processor/index.html" data-category="power" data-search="Multi-File Batch Text Processor Drop many local text files, run a saved chain of cleanup rules, preview diffs, and download a ZIP. power">
+      <span class="badge"><img src="./assets/svg/pig-badge.svg" alt=""> Power Ink Tools</span>
+      <h2>Multi-File Batch Text Processor</h2>
+      <p>The Batch Processor applies the same cleanup steps to many files on your computer and packs the results into a ZIP.</p>
+    </a>
+    <a class="tool-card" href="./tools/pipeline-builder/index.html" data-category="power" data-search="Visual Pipeline Builder Drag text-processing steps into a pipeline, inspect each node, and save or load JSON recipes. power">
+      <span class="badge"><img src="./assets/svg/pig-badge.svg" alt=""> Power Ink Tools</span>
+      <h2>Visual Pipeline Builder</h2>
+      <p>The Pipeline Builder lets you chain steps like trim, replace, and JSON pretty-print, and peek at every stage.</p>
+    </a>
+    <a class="tool-card" href="./tools/schema-inferencer/index.html" data-category="power" data-search="Structural Schema Inferencer Infer fields and types from JSONL, key=value logs, CSV, or Apache/syslog lines, then export schema, JSON, and CSV. power">
+      <span class="badge"><img src="./assets/svg/pig-badge.svg" alt=""> Power Ink Tools</span>
+      <h2>Structural Schema Inferencer</h2>
+      <p>The Schema Inferencer reads messy logs or notes and guesses the fields and data types.</p>
+    </a>
+    <a class="tool-card" href="./tools/placeholder-extractor/index.html" data-category="power" data-search="Prompt Variable &amp; Placeholder Extractor Find placeholders like {{name}}, ${name}, &lt;NAME&gt;, [NAME], %name%, and $NAME, then fill a live form. power">
+      <span class="badge"><img src="./assets/svg/pig-badge.svg" alt=""> Power Ink Tools</span>
+      <h2>Prompt Variable &amp; Placeholder Extractor</h2>
+      <p>The Placeholder Extractor finds fill-in-the-blank markers and builds a form so you can complete them.</p>
+    </a>
+    <a class="tool-card" href="./tools/three-way-diff/index.html" data-category="power" data-search="Move-Aware 3-Way Diff Checker Compare two or three texts, notice moved paragraphs, and resolve merge conflicts. power">
+      <span class="badge"><img src="./assets/svg/pig-badge.svg" alt=""> Power Ink Tools</span>
+      <h2>Move-Aware 3-Way Diff Checker</h2>
+      <p>The 3-Way Diff compares a base text with two edits, spots moved paragraphs, and helps you merge.</p>
+    </a>
+    <a class="tool-card" href="./tools/pii-redactor/index.html" data-category="power" data-search="Context-Aware PII &amp; Secret Redactor Find emails, phones, payment cards, IDs, IPs, IBANs, tokens, and optional heuristic names or addresses, then redact chosen matches. power">
+      <span class="badge"><img src="./assets/svg/pig-badge.svg" alt=""> Power Ink Tools</span>
+      <h2>Context-Aware PII &amp; Secret Redactor</h2>
+      <p>The Redactor finds private details in text on your device and lets you tick which matches to hide.</p>
+    </a></section>
+    <section class="panel" id="about">
+      <h2>Made for curious people</h2>
+      <p>Every label is written in plain English. Younger users can tap “Try a sample”, watch the result, and copy it. Power users get regex, pipelines, diffs, and local redaction.</p>
+      <h3>Why some advanced ideas are not here</h3>
+      <ul><li><strong>Local OCR on messy screenshots:</strong> Reliable OCR needs a heavy model or remote service. Pig Pen stays zero-backend.</li><li><strong>True semantic deduplicator:</strong> Meaning-based duplicate detection needs an ML model, not deterministic browser code.</li><li><strong>Live multi-user collaborative scratchpad:</strong> Live collaboration needs a signaling server and shared backend.</li><li><strong>Open-ended NL-to-regex:</strong> Free-form language to regex needs a remote language model to be trustworthy.</li><li><strong>Full cross-lingual transliteration:</strong> Broad language transliteration needs large linguistic models or remote APIs.</li><li><strong>Zero-hallucination prose-to-bullet synthesizer:</strong> Faithful summarization of open prose needs an ML model.</li><li><strong>Nuanced tone/register adjuster:</strong> Tone rewriting is an open-ended language task that needs a remote model.</li></ul>
+    </section>
+  </main>
+  <script src="./assets/js/home.js"></script>
+  <footer class="site-footer">
+    <img class="flourish" src="./assets/svg/ink-flourish.svg" alt="">
+    <p>Pig Pen is a free, private text studio. Every tool runs in your browser with no accounts and no uploads.</p>
+  </footer>
+</body>
+</html>

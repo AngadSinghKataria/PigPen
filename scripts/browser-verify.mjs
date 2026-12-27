@@ -1,0 +1,159 @@
+import { spawn } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import net from 'node:net';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const artifacts = '/opt/cursor/artifacts';
+fs.mkdirSync(artifacts, { recursive: true });
+
+function wait(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+function getFreePort() {
+  return new Promise((resolve, reject) => {
+    const s = net.createServer();
+    s.listen(0, '127.0.0.1', () => {
+      const { port } = s.address();
+      s.close(() => resolve(port));
+    });
+    s.on('error', reject);
+  });
+}
+
+async function cdp(wsUrl) {
+  const ws = new WebSocket(wsUrl);
+  await new Promise((res, rej) => { ws.onopen = res; ws.onerror = rej; });
+  let id = 0;
+  const pending = new Map();
+  const events = [];
+  ws.onmessage = (ev) => {
+    const msg = JSON.parse(ev.data);
+    if (msg.id && pending.has(msg.id)) {
+      const { resolve, reject } = pending.get(msg.id);
+      pending.delete(msg.id);
+      if (msg.error) reject(new Error(msg.error.message));
+      else resolve(msg.result);
+    } else if (msg.method) {
+      events.push(msg);
+    }
+  };
+  const send = (method, params = {}) => new Promise((resolve, reject) => {
+    const next = ++id;
+    pending.set(next, { resolve, reject });
+    ws.send(JSON.stringify({ id: next, method, params }));
+  });
+  return { send, events, close: () => ws.close() };
+}
+
+async function main() {
+  const httpPort = 4173;
+  const debugPort = await getFreePort();
+  const server = spawn('python3', ['-m', 'http.server', String(httpPort)], { cwd: root, stdio: 'ignore' });
+  const chrome = spawn('/usr/local/bin/google-chrome', [
+    '--headless=new', '--disable-gpu', '--no-sandbox', '--disable-dev-shm-usage',
+    `--remote-debugging-port=${debugPort}`, 'about:blank'
+  ], { stdio: 'ignore' });
+
+  const errors = [];
+  try {
+    await wait(800);
+    const version = await fetch(`http://127.0.0.1:${debugPort}/json/version`).then(r => r.json());
+    const browser = await cdp(version.webSocketDebuggerUrl);
+    const { targetId } = await browser.send('Target.createTarget', { url: 'about:blank' });
+    const targets = await fetch(`http://127.0.0.1:${debugPort}/json/list`).then(r => r.json());
+    const pageInfo = targets.find(t => t.id === targetId) || targets.find(t => t.type === 'page');
+    const page = await cdp(pageInfo.webSocketDebuggerUrl);
+    await page.send('Runtime.enable');
+    await page.send('Page.enable');
+    await page.send('Console.enable').catch(() => {});
+
+    const collectErrors = () => {
+      for (const ev of page.events) {
+        if (ev.method === 'Runtime.exceptionThrown') {
+          errors.push(ev.params.exceptionDetails?.text || 'exception');
+        }
+        if (ev.method === 'Runtime.consoleAPICalled' && ev.params.type === 'error') {
+          errors.push((ev.params.args || []).map(a => a.value || a.description).join(' '));
+        }
+      }
+      page.events.length = 0;
+    };
+
+    async function goto(url) {
+      await page.send('Page.navigate', { url });
+      await wait(700);
+      collectErrors();
+    }
+    async function evalExpr(expression) {
+      const r = await page.send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true });
+      if (r.exceptionDetails) throw new Error(r.exceptionDetails.text);
+      return r.result?.value;
+    }
+    async function screenshot(file, width, height) {
+      await page.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: width < 500 });
+      await wait(200);
+      const shot = await page.send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true });
+      fs.writeFileSync(path.join(artifacts, file), Buffer.from(shot.data, 'base64'));
+    }
+
+    await page.send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false });
+    await goto(`http://127.0.0.1:${httpPort}/index.html`);
+    const title = await evalExpr('document.title');
+    if (!/Pig Pen/.test(title)) throw new Error('Homepage title missing');
+    await evalExpr(`document.getElementById('tool-search').value='pipeline'; document.getElementById('tool-search').dispatchEvent(new Event('input'));`);
+    const visible = await evalExpr(`[...document.querySelectorAll('.tool-card')].filter(c => !c.hidden).length`);
+    if (visible < 1) throw new Error('Homepage search failed');
+    await screenshot('homepage-desktop.png', 1280, 900);
+    await screenshot('homepage-mobile.png', 390, 844);
+    await screenshot('theme-pig-ink.png', 1280, 900);
+
+    const checks = [
+      ['word-counter', `document.getElementById('btn-sample').click(); document.getElementById('output').value.includes('Words')`],
+      ['case-converter', `document.getElementById('btn-sample').click(); document.getElementById('output').value.includes('PIG')`],
+      ['unformatter', `document.getElementById('btn-sample').click(); document.getElementById('output').value.includes('PigPen')`],
+      ['schema-inferencer', `document.getElementById('btn-sample').click(); document.getElementById('output').value.includes('properties')`],
+      ['pipeline-builder', `document.getElementById('btn-preset').click(); document.getElementById('output').value.length > 0`],
+      ['three-way-diff', `document.getElementById('btn-sample').click(); document.getElementById('output').value.length > 0`],
+      ['batch-processor', `document.getElementById('dropzone') !== null`],
+      ['json-formatter', `document.getElementById('btn-sample').click(); document.getElementById('output').value.includes('barn')`],
+      ['pii-redactor', `document.getElementById('btn-sample').click(); !document.getElementById('output').value.includes('pip@example.test')`]
+    ];
+
+    for (const [slug, expr] of checks) {
+      await goto(`http://127.0.0.1:${httpPort}/tools/${slug}/index.html`);
+      const ok = await evalExpr(expr);
+      if (!ok) throw new Error(`Interactive check failed for ${slug}`);
+    }
+
+    await goto(`http://127.0.0.1:${httpPort}/tools/word-counter/index.html`);
+    await evalExpr(`document.getElementById('btn-sample').click()`);
+    await screenshot('classic-tool.png', 1280, 900);
+
+    await goto(`http://127.0.0.1:${httpPort}/tools/pipeline-builder/index.html`);
+    await evalExpr(`document.getElementById('btn-preset').click()`);
+    await screenshot('pipeline-builder.png', 1280, 900);
+
+    await goto(`http://127.0.0.1:${httpPort}/tools/unformatter/index.html`);
+    await evalExpr(`document.getElementById('btn-sample').click()`);
+    await screenshot('unformatter-tool.png', 1280, 900);
+
+    collectErrors();
+    const realErrors = errors.filter(e => e && !/favicon|SpeechRecognition|speechSynthesis/i.test(e));
+    if (realErrors.length) {
+      console.error(realErrors);
+      throw new Error('Console/page errors found');
+    }
+    console.log('Browser verification passed.');
+    page.close();
+    browser.close();
+  } finally {
+    chrome.kill();
+    server.kill();
+  }
+}
+
+main().catch(err => {
+  console.error(err);
+  process.exit(1);
+});

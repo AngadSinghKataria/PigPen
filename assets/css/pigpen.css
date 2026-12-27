@@ -1,0 +1,275 @@
+/* Pig Pen — monochrome calligraphy ink theme */
+:root {
+  --ink: #0b0b0b;
+  --charcoal: #1a1a1a;
+  --graphite: #3d3d3d;
+  --slate: #5c5c5c;
+  --silver: #8d8d8d;
+  --mist: #d4d4d4;
+  --paper: #f6f5f2;
+  --chalk: #ffffff;
+  --line: #1f1f1f;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  --radius: 18px;
+  --font-display: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --font-body: "Segoe UI", "Trebuchet MS", sans-serif;
+  --font-mono: "Cascadia Mono", "Consolas", "Lucida Console", monospace;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 12% 8%, #fff 0, transparent 28%),
+    radial-gradient(circle at 88% 0%, #ececec 0, transparent 26%),
+    repeating-linear-gradient(0deg, transparent, transparent 27px, rgba(0,0,0,0.025) 28px),
+    var(--paper);
+  font-family: var(--font-body);
+  line-height: 1.55;
+  min-height: 100vh;
+}
+
+img, svg { max-width: 100%; height: auto; }
+a { color: var(--ink); text-underline-offset: 3px; }
+a:hover { color: var(--graphite); }
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: var(--ink);
+  color: var(--chalk);
+  padding: 8px 12px;
+}
+.skip-link:focus { left: 8px; z-index: 20; }
+
+.site-header, .site-footer, main { width: min(1120px, calc(100% - 32px)); margin-inline: auto; }
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 0 8px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  letter-spacing: 0.02em;
+}
+.brand img { width: 52px; height: 52px; }
+.nav-links { display: flex; gap: 14px; flex-wrap: wrap; }
+.nav-links a {
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  font-weight: 600;
+}
+.nav-links a:hover, .nav-links a[aria-current="page"] { border-bottom-color: var(--ink); }
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 24px;
+  align-items: center;
+  padding: 12px 0 8px;
+}
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  line-height: 1.05;
+  margin: 0 0 12px;
+}
+.lede { font-size: 1.12rem; color: var(--graphite); max-width: 42rem; }
+.hero-art {
+  background: var(--chalk);
+  border: 2px solid var(--ink);
+  border-radius: 28px 8px 28px 8px;
+  box-shadow: var(--shadow);
+  padding: 8px;
+  position: relative;
+}
+.hero-art::before, .panel::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid var(--mist);
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.flourish { display: block; width: min(640px, 100%); margin: 8px auto 18px; }
+
+.search-bar, .panel, .tool-card, .quick-answer, .faq, .how-to, .related {
+  background: var(--chalk);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.search-bar { padding: 16px; margin: 8px 0 18px; }
+.search-bar input, .search-bar select, .tool-options input, .tool-options select, .tool-options textarea, textarea, input[type="text"], input[type="number"], input[type="search"] {
+  width: 100%;
+  border: 1.5px solid var(--graphite);
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font: inherit;
+}
+.search-row { display: grid; grid-template-columns: 1fr 220px; gap: 12px; }
+
+.category-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.pill, button, .btn {
+  appearance: none;
+  border: 1.5px solid var(--ink);
+  background: var(--chalk);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+.pill[aria-pressed="true"], button.primary, .btn.primary {
+  background: var(--ink);
+  color: var(--chalk);
+}
+button:hover, .btn:hover, .pill:hover { transform: translateY(-1px); }
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 3px solid #111;
+  outline-offset: 2px;
+}
+
+.catalog { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; padding-bottom: 32px; }
+.tool-card { padding: 16px; text-decoration: none; display: block; color: inherit; position: relative; }
+.tool-card h2 { font-family: var(--font-display); font-size: 1.2rem; margin: 8px 0; }
+.tool-card p { margin: 0; color: var(--graphite); }
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--slate);
+}
+.badge img { width: 22px; height: 22px; }
+
+.panel { padding: 18px; margin: 16px 0; position: relative; }
+.tool-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+textarea { min-height: 220px; resize: vertical; font-family: var(--font-mono); font-size: 0.95rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.live-feedback {
+  min-height: 1.4em;
+  color: var(--graphite);
+  font-weight: 600;
+}
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+.stat {
+  border: 1px dashed var(--graphite);
+  border-radius: 12px;
+  padding: 10px;
+  background: var(--paper);
+}
+.stat strong { display: block; font-size: 1.3rem; font-family: var(--font-display); }
+
+.quick-answer, .how-to, .faq, .related { padding: 16px 18px; margin: 14px 0; }
+.quick-answer h2, .how-to h2, .faq h2, .related h2, .panel h2 {
+  font-family: var(--font-display);
+  margin-top: 0;
+}
+.faq details { border-top: 1px solid var(--mist); padding: 8px 0; }
+.faq summary { cursor: pointer; font-weight: 700; }
+
+.diff-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-family: var(--font-mono); font-size: 0.88rem; }
+.diff-row .del { background: #e8e8e8; text-decoration: line-through; }
+.diff-row .ins { background: #dcdcdc; }
+.diff-row .move { background: #f0f0f0; outline: 1px dashed #333; }
+.pipeline-canvas {
+  min-height: 180px;
+  border: 1.5px dashed var(--ink);
+  border-radius: 16px;
+  padding: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  background:
+    linear-gradient(#fafafa, #fafafa),
+    repeating-linear-gradient(90deg, transparent, transparent 18px, rgba(0,0,0,0.04) 19px);
+}
+.pipe-node {
+  min-width: 140px;
+  border: 1.5px solid var(--ink);
+  border-radius: 12px;
+  padding: 8px;
+  background: var(--chalk);
+  cursor: grab;
+}
+.dropzone {
+  border: 2px dashed var(--ink);
+  border-radius: 16px;
+  padding: 24px;
+  text-align: center;
+  background: var(--paper);
+}
+.preview-frame {
+  width: 100%;
+  min-height: 180px;
+  border: 1px solid var(--mist);
+  background: #fff;
+}
+.match-list label { display: flex; gap: 8px; align-items: flex-start; margin: 6px 0; }
+.site-footer {
+  padding: 24px 0 40px;
+  color: var(--slate);
+  border-top: 1px solid var(--mist);
+  margin-top: 24px;
+}
+
+.pig-eye { transform-origin: center; animation: blink 4.8s infinite; }
+.pig-snout { transform-origin: 186px 146px; animation: snout 2.8s ease-in-out infinite; }
+.pig-ear-left { transform-origin: 130px 90px; animation: ear 3.4s ease-in-out infinite; }
+.pig-ear-right { transform-origin: 214px 88px; animation: ear 3.8s ease-in-out infinite reverse; }
+.pig-tail { transform-origin: 78px 128px; animation: tail 2.6s ease-in-out infinite; }
+.flourish-draw { stroke-dasharray: 900; stroke-dashoffset: 900; animation: draw 2.4s ease forwards; }
+.quill { transform-origin: 52px 18px; animation: quill 3s ease-in-out infinite; }
+
+@keyframes blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  96% { transform: scaleY(0.08); }
+}
+@keyframes snout {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(2px); }
+}
+@keyframes ear {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-6deg); }
+}
+@keyframes tail {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(12deg); }
+}
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes quill {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-8deg); }
+}
+
+@media (max-width: 820px) {
+  .hero, .tool-layout, .search-row, .diff-row { grid-template-columns: 1fr; }
+  .site-header { flex-direction: column; align-items: flex-start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .flourish-draw { stroke-dashoffset: 0; }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "pig-pen",
+  "version": "1.0.0",
+  "description": "Pig Pen — 72 purely client-side, zero-backend online text utilities in a joyful pig-and-barn theme for GitHub Pages.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "verify:browser": "node scripts/browser-verify.mjs"
+  }
+}

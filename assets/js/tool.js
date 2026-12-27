@@ -1,0 +1,602 @@
+import * as stats from './core/stats.js';
+import * as style from './core/style.js';
+import * as lines from './core/lines.js';
+import * as extract from './core/extract.js';
+import * as encode from './core/encode.js';
+import * as convert from './core/convert.js';
+import * as markup from './core/markup.js';
+import * as generate from './core/generate.js';
+import * as diff from './core/diff.js';
+import * as power from './core/power.js';
+
+const $ = (id) => document.getElementById(id);
+const inputEl = $('input');
+const inputB = $('input-b');
+const inputC = $('input-c');
+const outputEl = $('output');
+const feedback = $('live-feedback');
+const statsEl = $('stats');
+const extraEl = $('extra');
+const slug = document.body.dataset.tool;
+
+function opt(name, fallback = '') {
+  const el = document.querySelector(`[name="${name}"]`);
+  if (!el) return fallback;
+  if (el.type === 'checkbox') return el.checked;
+  return el.value;
+}
+
+function setFeedback(msg) {
+  if (feedback) feedback.textContent = msg;
+}
+
+function setStats(pairs) {
+  if (!statsEl) return;
+  statsEl.innerHTML = pairs.map(([k, v]) => `<div class="stat"><span>${k}</span><strong>${escapeHtml(String(v))}</strong></div>`).join('');
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function download(filename, content, type = 'text/plain') {
+  const blob = content instanceof Blob ? content : new Blob([content], { type });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    setFeedback('Copied to the clipboard.');
+  } catch {
+    setFeedback('Copy did not work in this browser. Select the result and copy it yourself.');
+  }
+}
+
+function listText(items) {
+  return (items || []).join('\n');
+}
+
+async function run() {
+  const text = inputEl ? inputEl.value : '';
+  const textB = inputB ? inputB.value : '';
+  const textC = inputC ? inputC.value : '';
+  let output = '';
+  let note = 'Updated just now.';
+  let pairs = [];
+
+  try {
+    switch (slug) {
+      case 'case-converter':
+        output = style.convertCase(text, opt('mode', 'upper'));
+        break;
+      case 'word-counter': {
+        const r = stats.countWords(text);
+        pairs = [['Words', r.words], ['Unique', r.uniqueWords], ['Avg length', r.avgWordLength], ['Longest', r.longestWord || '—']];
+        output = `Words: ${r.words}\nUnique words: ${r.uniqueWords}\nAverage word length: ${r.avgWordLength}\nLongest word: ${r.longestWord}`;
+        break;
+      }
+      case 'character-counter': {
+        const r = stats.countCharacters(text);
+        pairs = [['Characters', r.total], ['No spaces', r.withoutSpaces], ['Letters', r.letters], ['UTF-8 bytes', r.utf8Bytes]];
+        output = JSON.stringify(r, null, 2);
+        break;
+      }
+      case 'sentence-counter': {
+        const r = stats.countSentences(text);
+        pairs = [['Sentences', r.sentences], ['Avg words', r.avgWordsPerSentence]];
+        output = r.list.join('\n');
+        break;
+      }
+      case 'paragraph-counter': {
+        const r = stats.countParagraphs(text);
+        pairs = [['Paragraphs', r.paragraphs], ['Non-empty lines', r.nonEmptyLines]];
+        output = r.list.join('\n\n');
+        break;
+      }
+      case 'line-counter': {
+        const r = stats.countLines(text);
+        pairs = [['Lines', r.totalLines], ['Non-empty', r.nonEmptyLines], ['Empty', r.emptyLines], ['Longest', r.longestLineChars]];
+        output = JSON.stringify(r, null, 2);
+        break;
+      }
+      case 'reading-time': {
+        const r = stats.estimateReadingTime(text, opt('wpm', 225));
+        pairs = [['Words', r.words], ['Time', r.formatted]];
+        output = `Average: ${r.average}\nSlow: ${r.slow}\nFast: ${r.fast}`;
+        break;
+      }
+      case 'speaking-time': {
+        const r = stats.estimateSpeakingTime(text, opt('wpm', 135));
+        pairs = [['Words', r.words], ['Time', r.formatted]];
+        output = `Average: ${r.average}\nSlow: ${r.slow}\nFast: ${r.fast}`;
+        break;
+      }
+      case 'keyword-density': {
+        const r = stats.analyzeKeywordDensity(text, { ngram: Number(opt('ngram', 1)), excludeStopWords: opt('stopwords', true) });
+        output = r.entries.map(e => `${e.term}\t${e.count}\t${e.density}%`).join('\n');
+        pairs = [['Words', r.totalWords], ['Shown', r.entries.length]];
+        break;
+      }
+      case 'text-reverser':
+        output = style.reverseText(text, opt('mode', 'chars'));
+        break;
+      case 'mirror-text':
+        output = style.mirrorText(text, true);
+        break;
+      case 'upside-down-text':
+        output = style.upsideDownText(text, true);
+        break;
+      case 'strikethrough-text':
+        output = style.strikethroughText(text, opt('mode', 'single'));
+        break;
+      case 'bold-italic-unicode': {
+        const all = style.boldItalicUnicode(text, 'all');
+        output = Object.entries(all).map(([k, v]) => `${k}: ${v}`).join('\n');
+        break;
+      }
+      case 'zalgo-text':
+        output = style.zalgoText(text, { intensity: Number(opt('intensity', 2)), seed: 7 });
+        break;
+      case 'whitespace-remover':
+        output = lines.removeWhitespace(text, opt('mode', 'all'));
+        break;
+      case 'extra-space-trimmer':
+        output = lines.trimExtraSpaces(text, { preserveParagraphs: opt('paragraphs', true) });
+        break;
+      case 'empty-line-remover':
+        output = lines.removeEmptyLines(text);
+        break;
+      case 'duplicate-line-remover': {
+        const r = lines.removeDuplicateLines(text, { caseSensitive: opt('caseSensitive', true), trimBeforeCompare: opt('trim', false) });
+        output = r.output;
+        pairs = [['Kept', r.keptCount], ['Removed', r.removedCount]];
+        break;
+      }
+      case 'line-sorter':
+        output = lines.sortLines(text, opt('mode', 'alpha'), { caseInsensitive: opt('ignoreCase', true), removeEmpty: opt('removeEmpty', false) });
+        break;
+      case 'prefix-suffix':
+        output = lines.addPrefixSuffix(text, { prefix: opt('prefix', ''), suffix: opt('suffix', ''), skipEmpty: opt('skipEmpty', false) });
+        break;
+      case 'add-line-numbers':
+        output = lines.addLineNumbers(text, { startAt: Number(opt('start', 1)), padZeros: opt('pad', false), skipEmpty: opt('skipEmpty', false) });
+        break;
+      case 'find-and-replace': {
+        const r = lines.findAndReplace(text, opt('find', ''), opt('replace', ''), { useRegex: opt('regex', false), caseSensitive: opt('caseSensitive', false), wholeWord: opt('whole', false) });
+        if (r.error) throw new Error(r.error);
+        output = r.output;
+        pairs = [['Replacements', r.replacements]];
+        break;
+      }
+      case 'regex-tester': {
+        const r = lines.testRegex(opt('pattern', ''), opt('flags', 'g'), text);
+        if (!r.valid) throw new Error(r.error);
+        output = r.matches.map((m, i) => `#${i + 1} @${m.index}: ${m.match}${m.groups.length ? ' | groups: ' + m.groups.join(', ') : ''}`).join('\n');
+        pairs = [['Matches', r.matches.length]];
+        break;
+      }
+      case 'text-splitter': {
+        const r = lines.splitText(text, { mode: opt('mode', 'delimiter'), delimiter: opt('delimiter', ','), chunkSize: Number(opt('chunk', 20)) });
+        output = r.output;
+        pairs = [['Parts', r.parts.length]];
+        break;
+      }
+      case 'text-joiner':
+        output = lines.joinText(text, { separator: opt('separator', ', '), wrapEach: opt('wrap', '') });
+        break;
+      case 'column-to-comma':
+        output = lines.columnToComma(text, { delimiter: opt('delimiter', ', '), quoteStyle: opt('quotes', 'none'), deduplicate: opt('dedupe', false) });
+        break;
+      case 'csv-to-json': {
+        const r = convert.csvToJson(text, { delimiter: opt('delimiter', ','), header: opt('header', true) });
+        if (r.error) throw new Error(r.error);
+        output = r.output;
+        break;
+      }
+      case 'json-to-csv': {
+        const r = convert.jsonToCsv(text);
+        if (r.error) throw new Error(r.error);
+        output = r.output;
+        break;
+      }
+      case 'xml-to-json': {
+        const r = convert.xmlToJson(text);
+        if (r.error) throw new Error(r.error);
+        output = r.output;
+        break;
+      }
+      case 'html-entities':
+        output = opt('mode', 'encode') === 'decode' ? encode.decodeHtmlEntities(text) : encode.encodeHtmlEntities(text, { encodeAllNonAscii: opt('nonascii', false) });
+        break;
+      case 'url-encoder': {
+        const r = opt('mode', 'encode') === 'decode' ? encode.decodeUrl(text) : encode.encodeUrl(text);
+        if (r.error) throw new Error(r.error);
+        output = r.output;
+        break;
+      }
+      case 'base64': {
+        const r = opt('mode', 'encode') === 'decode' ? encode.decodeBase64(text) : encode.encodeBase64(text);
+        if (r.error) throw new Error(r.error);
+        output = r.output;
+        break;
+      }
+      case 'ascii-converter': {
+        const r = encode.convertAsciiBinaryHexOctal(text, { from: opt('from', 'text'), to: opt('to', 'hex') });
+        if (r.error) throw new Error(r.error);
+        output = r.output;
+        break;
+      }
+      case 'morse-code':
+        output = opt('mode', 'encode') === 'decode' ? encode.decodeMorse(text) : encode.encodeMorse(text);
+        break;
+      case 'rot13-caesar':
+        output = encode.caesarCipher(text, Number(opt('shift', 13)), { decrypt: opt('decrypt', false) });
+        break;
+      case 'hash-generator': {
+        const all = await encode.hashAll(text);
+        output = `MD5: ${all.md5.hex}\nSHA-1: ${all.sha1.hex} (${all.sha1.source})\nSHA-256: ${all.sha256.hex} (${all.sha256.source})`;
+        break;
+      }
+      case 'lorem-ipsum':
+        output = generate.generateLoremIpsum({ paragraphs: Number(opt('paragraphs', 3)), barnMode: opt('barn', false), seed: 11 });
+        break;
+      case 'password-generator':
+        output = Array.from({ length: Number(opt('count', 5)) }, () => encode.generateRandomString({ length: Number(opt('length', 16)), symbols: opt('symbols', true) })).join('\n');
+        break;
+      case 'uuid-generator':
+        output = encode.generateUuidBatch(Number(opt('count', 5)), { uppercase: opt('upper', false), hyphens: opt('hyphens', true) }).join('\n');
+        break;
+      case 'diff-checker': {
+        const r = diff.diffTexts(text, textB, opt('mode', 'line'));
+        output = r.rows.map(row => `${row.type.padEnd(7)} | ${row.left} || ${row.right}`).join('\n');
+        note = r.summary;
+        if (extraEl) {
+          extraEl.innerHTML = r.rows.map(row => `<div class="diff-row"><div class="${row.type === 'delete' ? 'del' : ''}">${escapeHtml(row.left)}</div><div class="${row.type === 'insert' ? 'ins' : ''}">${escapeHtml(row.right)}</div></div>`).join('');
+        }
+        break;
+      }
+      case 'slug-generator':
+        output = style.generateSlug(text, { separator: opt('separator', '-'), maxLength: Number(opt('max', 0)) });
+        break;
+      case 'html-tag-stripper':
+        output = markup.stripHtmlTags(text);
+        break;
+      case 'markdown-to-html': {
+        const r = markup.markdownToHtml(text);
+        output = r.html;
+        if (extraEl) extraEl.innerHTML = `<iframe class="preview-frame" title="Safe HTML preview" sandbox="" srcdoc="${escapeHtml(r.safeHtml)}"></iframe>`;
+        break;
+      }
+      case 'html-to-markdown':
+        output = markup.htmlToMarkdown(text);
+        break;
+      case 'json-formatter': {
+        const r = opt('mode', 'pretty') === 'minify' ? convert.minifyJson(text) : convert.formatJson(text, { indent: Number(opt('indent', 2)), sortKeys: opt('sort', false) });
+        if (!r.valid && r.error) throw new Error(r.error);
+        output = r.output;
+        note = 'JSON looks valid.';
+        break;
+      }
+      case 'sql-formatter':
+        output = opt('mode', 'pretty') === 'minify' ? convert.minifySql(text).output : convert.formatSql(text).output;
+        break;
+      case 'xml-formatter': {
+        const r = opt('mode', 'pretty') === 'minify' ? convert.minifyXml(text) : convert.formatXml(text);
+        if (!r.valid) throw new Error(r.error);
+        output = r.output;
+        break;
+      }
+      case 'css-js-minifier': {
+        const lang = opt('lang', 'css');
+        const mode = opt('mode', 'minify');
+        if (lang === 'js') output = mode === 'beautify' ? convert.beautifyJs(text) : convert.minifyJs(text);
+        else output = mode === 'beautify' ? convert.beautifyCss(text) : convert.minifyCss(text);
+        break;
+      }
+      case 'smart-quotes':
+        output = style.smartQuotesToStraight(text, { convertDashes: opt('dashes', false), convertEllipsis: opt('ellipsis', false) });
+        break;
+      case 'accent-remover':
+        output = lines.removeAccentsDiacritics(text);
+        break;
+      case 'emoji-remover':
+        output = lines.removeEmojis(text, { collapseSpaces: opt('collapse', true) });
+        break;
+      case 'emoji-extractor': {
+        const r = extract.extractEmojis(text);
+        output = r.items.join(' ');
+        pairs = [['Unique emoji', r.count], ['Total found', r.totalFound]];
+        break;
+      }
+      case 'email-extractor':
+        output = listText(extract.extractEmails(text, { unique: true }).items);
+        break;
+      case 'url-extractor':
+        output = listText(extract.extractUrls(text, { unique: true }).items);
+        break;
+      case 'phone-extractor':
+        output = listText(extract.extractPhoneNumbers(text, { unique: true }).items);
+        break;
+      case 'ip-extractor': {
+        const r = extract.extractIpAddresses(text, { version: opt('version', 'both') });
+        output = listText(r.items);
+        pairs = [['IPv4', r.ipv4Count], ['IPv6', r.ipv6Count]];
+        break;
+      }
+      case 'number-extractor': {
+        const r = extract.extractNumbers(text);
+        output = listText(r.items);
+        pairs = [['Count', r.count], ['Sum', r.stats.sum], ['Avg', r.stats.avg]];
+        break;
+      }
+      case 'word-frequency': {
+        const r = stats.countWordFrequency(text, { ignoreStopWords: opt('stopwords', false), sortBy: opt('sort', 'count') });
+        output = r.entries.map(e => `${e.word}\t${e.count}\t${e.percent}%`).join('\n');
+        break;
+      }
+      case 'anagram-solver': {
+        const mode = opt('mode', 'unscramble');
+        if (mode === 'check') {
+          const r = style.areAnagrams(text, textB);
+          output = r.isAnagram ? 'Yes, those phrases are anagrams.' : 'No, those phrases are not anagrams.';
+        } else if (mode === 'groups') {
+          output = style.findAnagramGroupsInText(text).map(g => g.join(', ')).join('\n') || 'No anagram groups found.';
+        } else {
+          const r = style.unscrambleWord(text, { includeSubAnagrams: opt('subs', false) });
+          output = `Exact: ${r.exact.join(', ') || 'none'}\nShorter: ${r.subAnagrams.join(', ') || 'none'}\nDictionary words: ${r.dictionarySize}`;
+        }
+        break;
+      }
+      case 'palindrome-checker': {
+        const r = stats.checkPalindrome(text);
+        output = `${r.isPalindrome ? 'Yes, this is a palindrome.' : 'No, this is not a palindrome.'}\nNormalized: ${r.normalized}\nWord palindromes: ${r.wordPalindromes.join(', ') || 'none'}`;
+        break;
+      }
+      case 'syllable-counter': {
+        const r = stats.countSyllablesInText(text);
+        output = r.breakdown.map(b => `${b.word}: ${b.syllables}`).join('\n');
+        pairs = [['Syllables', r.totalSyllables], ['Words', r.totalWords]];
+        break;
+      }
+      case 'readability-score': {
+        const r = stats.calculateReadability(text);
+        output = `Flesch Reading Ease: ${r.fleschReadingEase}\nFlesch-Kincaid Grade: ${r.fleschKincaidGrade}\nGunning Fog: ${r.gunningFog}\n${r.label}`;
+        pairs = [['Ease', r.fleschReadingEase], ['Grade', r.fleschKincaidGrade], ['Fog', r.gunningFog]];
+        break;
+      }
+      case 'text-to-speech':
+        output = text;
+        note = window.speechSynthesis ? 'Press Speak to hear the text.' : 'This browser cannot speak text aloud.';
+        break;
+      case 'speech-to-text':
+        output = text;
+        note = (window.SpeechRecognition || window.webkitSpeechRecognition) ? 'Press Listen, then speak.' : 'This browser does not support speech dictation.';
+        break;
+      case 'unformatter': {
+        const r = power.unformatText(text);
+        output = r.cleaned;
+        if (extraEl) extraEl.innerHTML = `<pre>${escapeHtml(r.highlighted)}</pre><p>${r.count} hidden or look-alike marks found.</p>`;
+        pairs = [['Findings', r.count]];
+        break;
+      }
+      case 'schema-inferencer': {
+        const r = power.inferSchema(text);
+        output = JSON.stringify(r.schema, null, 2);
+        if (extraEl) extraEl.innerHTML = `<h3>JSON</h3><pre>${escapeHtml(r.json)}</pre><h3>CSV</h3><pre>${escapeHtml(r.csv)}</pre>`;
+        pairs = [['Records', r.recordCount], ['Fields', r.fieldCount]];
+        break;
+      }
+      case 'placeholder-extractor': {
+        const found = power.extractPlaceholders(text);
+        const values = {};
+        found.forEach(p => { values[p.name] = document.querySelector(`[data-ph="${p.name}"]`)?.value || ''; });
+        output = power.fillPlaceholders(text, values);
+        if (extraEl && !extraEl.dataset.built) {
+          extraEl.innerHTML = found.map(p => `<label>${escapeHtml(p.token)} <input data-ph="${escapeHtml(p.name)}" type="text"></label>`).join('') +
+            `<pre>${escapeHtml(power.placeholdersToJson(found))}</pre>`;
+          extraEl.dataset.built = '1';
+          extraEl.querySelectorAll('input').forEach(inp => inp.addEventListener('input', run));
+        }
+        pairs = [['Placeholders', found.length]];
+        break;
+      }
+      case 'three-way-diff': {
+        const two = !textC;
+        if (two) {
+          const r = diff.diffWithMoves(text, textB);
+          output = r.rows.map(row => `${row.type}: ${row.note || ''} ${row.left} => ${row.right}`).join('\n');
+          note = `${r.movedCount} moved paragraph(s) detected.`;
+        } else {
+          const r = diff.threeWayDiff(text, textB, textC);
+          output = r.hunks.map(h => `#${h.index + 1} ${h.status}\nBASE: ${h.base}\nLEFT: ${h.left}\nRIGHT: ${h.right}`).join('\n\n');
+          note = `${r.conflicts} conflict(s).`;
+          window.__pigHunks = r.hunks;
+        }
+        break;
+      }
+      case 'pii-redactor': {
+        const matches = power.findSensitiveMatches(text, {
+          honorificNames: opt('names', false),
+          streetAddresses: opt('address', false),
+          customRegex: opt('custom', ''),
+          selectOptional: false
+        });
+        window.__pigMatches = matches;
+        if (extraEl) {
+          extraEl.innerHTML = matches.map(m => `<label><input type="checkbox" data-mid="${escapeHtml(m.id)}" ${m.selected ? 'checked' : ''}> ${escapeHtml(m.type)}: ${escapeHtml(m.value)} <small>${m.confidence}</small></label>`).join('') || '<p>No matches yet.</p>';
+          extraEl.querySelectorAll('input').forEach(inp => inp.addEventListener('change', run));
+        }
+        const selected = new Set(Array.from(document.querySelectorAll('[data-mid]:checked')).map(el => el.dataset.mid));
+        output = power.redactText(text, matches, { selectedIds: selected.size ? selected : null });
+        pairs = [['Matches', matches.length]];
+        break;
+      }
+      case 'pipeline-builder': {
+        const nodes = JSON.parse(localStorage.getItem('pigpen-pipeline') || '[]');
+        const r = power.runPipeline(text, nodes);
+        output = r.output;
+        if (extraEl) extraEl.innerHTML = r.steps.map(s => `<div class="stat"><strong>${escapeHtml(s.op)}</strong><pre>${escapeHtml(s.error || s.output)}</pre></div>`).join('');
+        break;
+      }
+      case 'batch-processor':
+        output = 'Drop files above, then run the saved rule chain.';
+        break;
+      default:
+        output = text;
+    }
+  } catch (err) {
+    output = '';
+    note = err.message || 'Something went wrong.';
+  }
+
+  if (outputEl) outputEl.value = output;
+  setStats(pairs);
+  setFeedback(note);
+}
+
+function bindCommon() {
+  ['input', 'change'].forEach(evt => {
+    document.querySelectorAll('#input, #input-b, #input-c, .tool-options input, .tool-options select, .tool-options textarea').forEach(el => {
+      el.addEventListener(evt, () => {
+        if (slug === 'placeholder-extractor' && extraEl) extraEl.dataset.built = '';
+        run();
+      });
+    });
+  });
+  $('btn-sample')?.addEventListener('click', () => {
+    if (inputEl) inputEl.value = document.body.dataset.sample || '';
+    if (slug === 'diff-checker' && inputB) inputB.value = 'The pig sat in the ink.\nInk dried on the page.';
+    if (slug === 'three-way-diff') {
+      if (inputEl) inputEl.value = 'Alpha paragraph.\n\nBeta paragraph.\n\nGamma paragraph.';
+      if (inputB) inputB.value = 'Gamma paragraph.\n\nAlpha paragraph.\n\nBeta paragraph.';
+      if (inputC) inputC.value = 'Alpha paragraph.\n\nBeta changed.\n\nGamma paragraph.';
+    }
+    if (slug === 'anagram-solver' && inputB) inputB.value = 'silent';
+    run();
+  });
+  $('btn-clear')?.addEventListener('click', () => {
+    if (inputEl) inputEl.value = '';
+    if (inputB) inputB.value = '';
+    if (inputC) inputC.value = '';
+    if (outputEl) outputEl.value = '';
+    if (extraEl) { extraEl.innerHTML = ''; extraEl.dataset.built = ''; }
+    setFeedback('Cleared.');
+  });
+  $('btn-copy')?.addEventListener('click', () => copyText(outputEl?.value || ''));
+  $('btn-download')?.addEventListener('click', () => download(`${slug || 'pig-pen'}.txt`, outputEl?.value || ''));
+  $('btn-speak')?.addEventListener('click', () => {
+    if (!window.speechSynthesis) return setFeedback('This browser cannot speak text aloud.');
+    const u = new SpeechSynthesisUtterance(inputEl.value);
+    speechSynthesis.cancel();
+    speechSynthesis.speak(u);
+    setFeedback('Speaking…');
+  });
+  $('btn-listen')?.addEventListener('click', () => {
+    const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!Rec) return setFeedback('This browser does not support speech dictation.');
+    const rec = new Rec();
+    rec.onresult = (e) => {
+      inputEl.value = Array.from(e.results).map(r => r[0].transcript).join(' ');
+      run();
+    };
+    rec.onerror = () => setFeedback('Dictation stopped.');
+    rec.start();
+    setFeedback('Listening…');
+  });
+  $('btn-morse')?.addEventListener('click', async () => {
+    const morse = encode.encodeMorse(inputEl.value);
+    const plan = encode.morseToAudioPlan(morse);
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    let t = ctx.currentTime;
+    for (const step of plan) {
+      if (step.on) {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.frequency.value = 620;
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(t); osc.stop(t + step.ms / 1000);
+      }
+      t += step.ms / 1000;
+    }
+    setFeedback('Playing Morse beeps.');
+  });
+}
+
+function bindPipeline() {
+  const canvas = $('pipeline-canvas');
+  if (!canvas) return;
+  const palette = $('pipeline-palette');
+  const render = () => {
+    const nodes = JSON.parse(localStorage.getItem('pigpen-pipeline') || '[]');
+    canvas.innerHTML = nodes.map((n, i) => `<div class="pipe-node" draggable="true" data-i="${i}">${n.op}<button data-del="${i}" type="button">Remove</button></div>`).join('') || '<p>Drag or tap a step to begin.</p>';
+    canvas.querySelectorAll('[data-del]').forEach(btn => btn.addEventListener('click', () => {
+      const next = nodes.filter((_, i) => i !== Number(btn.dataset.del));
+      localStorage.setItem('pigpen-pipeline', JSON.stringify(next));
+      render(); run();
+    }));
+  };
+  palette?.querySelectorAll('[data-op]').forEach(btn => btn.addEventListener('click', () => {
+    const nodes = JSON.parse(localStorage.getItem('pigpen-pipeline') || '[]');
+    nodes.push({ id: String(Date.now()), op: btn.dataset.op });
+    localStorage.setItem('pigpen-pipeline', JSON.stringify(nodes));
+    render(); run();
+  }));
+  $('btn-preset')?.addEventListener('click', () => {
+    localStorage.setItem('pigpen-pipeline', JSON.stringify([{ id: '1', op: 'trim' }, { id: '2', op: 'json-pretty' }]));
+    render(); run();
+  });
+  $('btn-export-pipe')?.addEventListener('click', () => download('pipeline.json', localStorage.getItem('pigpen-pipeline') || '[]', 'application/json'));
+  $('btn-import-pipe')?.addEventListener('click', () => {
+    const raw = prompt('Paste pipeline JSON');
+    if (!raw) return;
+    localStorage.setItem('pigpen-pipeline', raw);
+    render(); run();
+  });
+  render();
+}
+
+function bindBatch() {
+  const zone = $('dropzone');
+  const fileInput = $('file-input');
+  if (!zone) return;
+  let files = [];
+  const readFiles = async (list) => {
+    files = [];
+    for (const file of list) {
+      files.push({ name: file.name, content: await file.text() });
+    }
+    setFeedback(`${files.length} file(s) loaded.`);
+  };
+  zone.addEventListener('dragover', (e) => { e.preventDefault(); });
+  zone.addEventListener('drop', (e) => { e.preventDefault(); readFiles(e.dataTransfer.files); });
+  fileInput?.addEventListener('change', () => readFiles(fileInput.files));
+  $('btn-run-batch')?.addEventListener('click', () => {
+    const rules = JSON.parse(localStorage.getItem('pigpen-batch-rules') || '[{"type":"trim"},{"type":"remove-empty-lines"}]');
+    const results = power.processBatchFiles(files, rules);
+    if (outputEl) outputEl.value = results.map(r => `${r.name}: ${r.error || 'ok'}\n${r.output}`).join('\n\n----\n\n');
+    window.__pigBatch = results;
+    setFeedback(`Processed ${results.length} file(s).`);
+  });
+  $('btn-zip')?.addEventListener('click', () => {
+    const results = window.__pigBatch || [];
+    const zip = power.createZip(results.map(r => ({ name: r.name.replace(/[^\w.-]+/g, '_') + '.txt', data: r.output })));
+    download('pig-pen-batch.zip', new Blob([zip], { type: 'application/zip' }));
+  });
+  $('btn-save-rules')?.addEventListener('click', () => {
+    const type = opt('rule', 'trim');
+    const rules = JSON.parse(localStorage.getItem('pigpen-batch-rules') || '[]');
+    rules.push({ type, find: opt('find', ''), replace: opt('replace', '') });
+    localStorage.setItem('pigpen-batch-rules', JSON.stringify(rules));
+    setFeedback('Saved rule chain in this browser.');
+  });
+}
+
+bindCommon();
+bindPipeline();
+bindBatch();
+run();

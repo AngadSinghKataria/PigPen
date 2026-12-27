@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" aria-hidden="true">
+  <path d="M18 50c0-16 10-28 22-28s22 12 22 28v10H18V50z" fill="#f3f3f3" stroke="#111" stroke-width="2.2"/>
+  <ellipse cx="40" cy="50" rx="22" ry="8" fill="#111"/>
+  <path class="quill" d="M52 18c10 8 8 22-2 30" fill="none" stroke="#333" stroke-width="2" stroke-linecap="round"/>
+  <path d="M50 46l8-4" stroke="#111" stroke-width="1.6"/>
+</svg>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Visual Pipeline Builder — Chain text steps | Pig Pen</title>
+  <meta name="description" content="Drag text-processing steps into a pipeline, inspect each node, and save or load JSON recipes.">
+  <link rel="canonical" href="https://angadsinghkataria.github.io/PigPen/tools/pipeline-builder/">
+  <meta property="og:title" content="Visual Pipeline Builder — Chain text steps | Pig Pen">
+  <meta property="og:description" content="Drag text-processing steps into a pipeline, inspect each node, and save or load JSON recipes.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://angadsinghkataria.github.io/PigPen/tools/pipeline-builder/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Visual Pipeline Builder — Chain text steps | Pig Pen">
+  <meta name="twitter:description" content="Drag text-processing steps into a pipeline, inspect each node, and save or load JSON recipes.">
+  <link rel="icon" href="../../assets/svg/pig-badge.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/css/pigpen.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Visual Pipeline Builder","url":"https://angadsinghkataria.github.io/PigPen/tools/pipeline-builder/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","description":"Drag text-processing steps into a pipeline, inspect each node, and save or load JSON recipes.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does the Visual Pipeline Builder do?","acceptedAnswer":{"@type":"Answer","text":"It helps you work with text right in your browser. Nothing is uploaded to a server."}},{"@type":"Question","name":"Is my text private?","acceptedAnswer":{"@type":"Answer","text":"Yes. Pig Pen runs only on your device. You can even use it offline after the page loads."}},{"@type":"Question","name":"Can I try it with sample text?","acceptedAnswer":{"@type":"Answer","text":"Yes. Tap “Try a sample” to fill the box, then watch the result update."}},{"@type":"Question","name":"How do I save the result?","acceptedAnswer":{"@type":"Answer","text":"Use Copy to put it on your clipboard, or Download to save a text file."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pig Pen","item":"https://angadsinghkataria.github.io/PigPen/"},{"@type":"ListItem","position":2,"name":"Visual Pipeline Builder","item":"https://angadsinghkataria.github.io/PigPen/tools/pipeline-builder/"}]}]}</script>
+</head>
+<body data-tool="pipeline-builder" data-sample="  {&quot;barn&quot;:&quot;north&quot;}  ">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="../../index.html"><img src="../../assets/svg/pig-badge.svg" alt=""> Pig Pen</a>
+    <nav class="nav-links" aria-label="Barn navigation">
+      <a href="../../index.html">All tools</a>
+      <a href="../../index.html#catalog">Catalog</a>
+      <a href="../../index.html#about">About</a>
+    </nav>
+  </header>
+  
+  <main id="main">
+    <nav aria-label="Breadcrumb"><a href="../../index.html">Pig Pen</a> / Visual Pipeline Builder</nav>
+    <article>
+      <header class="hero">
+        <div>
+          <p class="badge"><img src="../../assets/svg/pig-badge.svg" alt=""> Power Ink Tools</p>
+          <h1>Visual Pipeline Builder</h1>
+          <p class="lede">Drag text-processing steps into a pipeline, inspect each node, and save or load JSON recipes.</p>
+        </div>
+        <div class="hero-art"><img src="../../assets/svg/pig-mascot.svg" alt="Ink-drawn pig mascot"></div>
+      </header>
+      <img class="flourish" src="../../assets/svg/ink-flourish.svg" alt="">
+      <section class="quick-answer"><h2>Quick Answer</h2><p>The Pipeline Builder lets you chain steps like trim, replace, and JSON pretty-print, and peek at every stage.</p></section>
+      <section class="how-to"><h2>How to use it</h2><ol><li>Paste or type your text.</li><li>Adjust any options.</li><li>Read the live result, then copy or download it.</li></ol></section>
+      <div class="panel"><h2>Pipeline steps</h2><div id="pipeline-palette" class="actions">
+      <button type="button" data-op="trim">trim</button><button type="button" data-op="dedupe-lines">dedupe-lines</button><button type="button" data-op="sort-lines">sort-lines</button><button type="button" data-op="uppercase">uppercase</button><button type="button" data-op="lowercase">lowercase</button><button type="button" data-op="json-pretty">json-pretty</button><button type="button" data-op="csv-to-json">csv-to-json</button><button type="button" data-op="base64-encode">base64-encode</button><button type="button" data-op="strip-html">strip-html</button><button type="button" data-op="regex-replace">regex-replace</button>
+    </div><div id="pipeline-canvas" class="pipeline-canvas" aria-label="Pipeline canvas"></div></div>
+      <section class="panel">
+        <h2>Try it</h2>
+        <div class="tool-options"></div>
+        <div class="tool-layout">
+          <label>Your text<textarea id="input" spellcheck="false">  {&quot;barn&quot;:&quot;north&quot;}  </textarea></label>
+          <label>Result<textarea id="output" readonly></textarea></label>
+        </div>
+        
+        
+        <div class="actions">
+          <button type="button" id="btn-sample" class="primary">Try a sample</button>
+          <button type="button" id="btn-copy">Copy</button>
+          <button type="button" id="btn-download">Download</button>
+          <button type="button" id="btn-clear">Clear</button>
+          <button type="button" id="btn-preset">Load preset</button><button type="button" id="btn-export-pipe">Export JSON</button><button type="button" id="btn-import-pipe">Import JSON</button>
+        </div>
+        <p class="live-feedback" id="live-feedback" aria-live="polite">Ready when you are.</p>
+        <div class="stats-grid" id="stats"></div>
+        <div id="extra"></div>
+      </section>
+      <section class="faq"><h2>FAQ</h2><details><summary>What does the Visual Pipeline Builder do?</summary><p>It helps you work with text right in your browser. Nothing is uploaded to a server.</p></details><details><summary>Is my text private?</summary><p>Yes. Pig Pen runs only on your device. You can even use it offline after the page loads.</p></details><details><summary>Can I try it with sample text?</summary><p>Yes. Tap “Try a sample” to fill the box, then watch the result update.</p></details><details><summary>How do I save the result?</summary><p>Use Copy to put it on your clipboard, or Download to save a text file.</p></details></section>
+      <section class="related"><h2>Related tools</h2><ul><li><a href="../batch-processor/index.html">Multi-File Batch Text Processor</a></li><li><a href="../json-formatter/index.html">JSON Formatter / Validator</a></li><li><a href="../find-and-replace/index.html">Find and Replace</a></li></ul></section>
+    </article>
+  </main>
+  <script type="module" src="../../assets/js/tool.js"></script>
+  <footer class="site-footer">
+    <img class="flourish" src="../../assets/svg/ink-flourish.svg" alt="">
+    <p>Pig Pen is a free, private text studio. Every tool runs in your browser with no accounts and no uploads.</p>
+  </footer>
+</body>
+</html>
