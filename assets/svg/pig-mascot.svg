@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" role="img" aria-labelledby="pigTitle pigDesc">
-  <title id="pigTitle">Ink pig mascot</title>
-  <desc id="pigDesc">An ink-drawn pig with a curly tail, blinking eyes, and a wiggling snout.</desc>
+  <title id="pigTitle">Pig mascot</title>
+  <desc id="pigDesc">A drawn pig with a curly tail, blinking eyes, and a wiggling snout.</desc>
   <g fill="none" stroke="#111" stroke-linecap="round" stroke-linejoin="round">
     <path class="flourish flourish-a" d="M18 196c28-38 46-18 62-44 10-16 4-34-12-36" stroke="#6b6b6b" stroke-width="1.6"/>
     <path class="flourish flourish-b" d="M292 42c-22 8-18 28-40 34-18 5-28-10-22-24" stroke="#6b6b6b" stroke-width="1.6"/>

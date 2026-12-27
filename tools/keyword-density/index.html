@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="../../assets/css/pigpen.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Keyword Density Analyzer","url":"https://angadsinghkataria.github.io/PigPen/tools/keyword-density/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","description":"See the most common words and short phrases, with optional stop-word hiding.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"Frolicking Piggy"},"publisher":{"@type":"Organization","name":"Frolicking Piggy"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does Keyword Density Analyzer do?","acceptedAnswer":{"@type":"Answer","text":"The Keyword Density Analyzer shows which words appear most often in your text. See the most common words and short phrases, with optional stop-word hiding."}},{"@type":"Question","name":"How do I use Keyword Density Analyzer?","acceptedAnswer":{"@type":"Answer","text":"Choose 1-word, 2-word, or 3-word phrases and hide tiny helper words if you want. Then copy or download the result."}},{"@type":"Question","name":"When is Keyword Density Analyzer useful?","acceptedAnswer":{"@type":"Answer","text":"Keyword Density Analyzer helps when you need this exact job: See the most common words and short phrases, with optional stop-word hiding."}},{"@type":"Question","name":"Does Keyword Density Analyzer upload my text?","acceptedAnswer":{"@type":"Answer","text":"No. Keyword Density Analyzer runs only in your browser, so the words stay on this device."}},{"@type":"Question","name":"Can I try Keyword Density Analyzer with example text?","acceptedAnswer":{"@type":"Answer","text":"Yes. Try a sample loads example text for Keyword Density Analyzer, then the result updates."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pig Pen","item":"https://angadsinghkataria.github.io/PigPen/"},{"@type":"ListItem","position":2,"name":"Keyword Density Analyzer","item":"https://angadsinghkataria.github.io/PigPen/tools/keyword-density/"}]}]}</script>
 </head>
-<body data-tool="keyword-density" data-sample="ink ink pig barn ink studio pig pen ink">
+<body data-tool="keyword-density" data-sample="pen pen pig barn pen tools pig pen pen">
   <div class="scroll-ink" aria-hidden="true"></div>
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="paper-grain" aria-hidden="true"></div>
@@ -78,17 +78,17 @@
         <div class="tool-options"><label>Phrase size <select name="ngram"><option value="1">1 word</option><option value="2">2 words</option><option value="3">3 words</option></select></label><label><input name="stopwords" type="checkbox" checked> Hide tiny helper words</label></div>
         <div class="tool-layout">
           <label class="paper-pane input-pane">
-            <span class="plate-head">Manuscript · Input</span>
+            <span class="plate-head">Input</span>
             <span class="pane-badge" id="input-badge">0 chars · 0 lines</span>
-            <textarea id="input" spellcheck="false">ink ink pig barn ink studio pig pen ink</textarea>
-            <span class="plate-foot" id="input-ticker">Archival sheet · 0 chars · 0 lines</span>
+            <textarea id="input" spellcheck="false">pen pen pig barn pen tools pig pen pen</textarea>
+            <span class="plate-foot" id="input-ticker">Local input · 0 chars · 0 lines</span>
           </label>
           <label class="paper-pane output-pane">
-            <span class="plate-head">Proof plate · Result</span>
+            <span class="plate-head">Result</span>
             <button type="button" class="pane-copy" id="btn-copy-mini">Copy</button>
             <span class="pane-badge" id="output-badge">0 chars</span>
             <textarea id="output" readonly></textarea>
-            <span class="plate-foot" id="output-ticker">Ink proof · 0 chars</span>
+            <span class="plate-foot" id="output-ticker">Output · 0 chars</span>
           </label>
         </div>
         
@@ -114,8 +114,8 @@
   <footer class="site-footer ink-colophon">
     <div class="colophon-inner">
       <img class="flourish ink-divider reveal" src="../../assets/svg/ink-flourish.svg" alt="">
-      <p class="colophon-kicker">Press colophon</p>
-      <p>Pig Pen is a free, private text studio from the Frolicking Piggy team. Every tool runs in your browser with no accounts and no uploads.</p>
+      <p class="colophon-kicker">Pig Pen</p>
+      <p>Pig Pen is a free collection of private text utility tools from the Frolicking Piggy team. Every tool runs in your browser with no accounts and no uploads.</p>
     </div>
   </footer>
   <script src="../../assets/js/motion.js"></script>

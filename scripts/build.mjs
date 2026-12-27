@@ -25,7 +25,7 @@ const CATEGORY_ART = {
   power: 'pig-power.webp'
 };
 
-const CREDIT = 'Pig Pen is a free, private text studio from the Frolicking Piggy team. Every tool runs in your browser with no accounts and no uploads.';
+const CREDIT = 'Pig Pen is a free collection of private text utility tools from the Frolicking Piggy team. Every tool runs in your browser with no accounts and no uploads.';
 const ORG = { '@type': 'Organization', name: 'Frolicking Piggy' };
 
 function filigree(pos) {
@@ -89,7 +89,7 @@ function layout({ depth, title, description, canonical, jsonLd, body, current = 
   <footer class="site-footer ink-colophon">
     <div class="colophon-inner">
       <img class="flourish ink-divider reveal" src="${prefix}assets/svg/ink-flourish.svg" alt="">
-      <p class="colophon-kicker">Press colophon</p>
+      <p class="colophon-kicker">Pig Pen</p>
       <p>${CREDIT}</p>
     </div>
   </footer>
@@ -235,17 +235,17 @@ function toolPage(tool) {
         <div class="tool-options">${optionControls(tool)}</div>
         <div class="tool-layout">
           <label class="paper-pane input-pane">
-            <span class="plate-head">Manuscript · Input</span>
+            <span class="plate-head">Input</span>
             <span class="pane-badge" id="input-badge">0 chars · 0 lines</span>
             <textarea id="input" spellcheck="false">${esc(tool.sample || '')}</textarea>
-            <span class="plate-foot" id="input-ticker">Archival sheet · 0 chars · 0 lines</span>
+            <span class="plate-foot" id="input-ticker">Local input · 0 chars · 0 lines</span>
           </label>
           <label class="paper-pane output-pane">
-            <span class="plate-head">Proof plate · Result</span>
+            <span class="plate-head">Result</span>
             <button type="button" class="pane-copy" id="btn-copy-mini">Copy</button>
             <span class="pane-badge" id="output-badge">0 chars</span>
             <textarea id="output" readonly></textarea>
-            <span class="plate-foot" id="output-ticker">Ink proof · 0 chars</span>
+            <span class="plate-foot" id="output-ticker">Output · 0 chars</span>
           </label>
         </div>
         ${twoInputs ? `<label class="paper-pane">${tool.slug === 'three-way-diff' ? 'Left / edited text' : 'Second text'}<textarea id="input-b"></textarea></label>` : ''}
@@ -283,7 +283,7 @@ function homePage() {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
-      { '@type': 'WebSite', name: 'Pig Pen', url: `${SITE}/`, description: 'A private, playful studio of browser text tools drawn in ink.', author: ORG, publisher: ORG },
+      { '@type': 'WebSite', name: 'Pig Pen', url: `${SITE}/`, description: 'Private text utility tools from the Frolicking Piggy team. Everything runs in your browser.', author: ORG, publisher: ORG },
       { '@type': 'CollectionPage', name: 'Pig Pen tool catalog', url: `${SITE}/`, hasPart: TOOLS.map(t => ({ '@type': 'WebApplication', name: t.name, url: `${SITE}/tools/${t.slug}/` })) },
       { '@type': 'Organization', name: 'Frolicking Piggy' }
     ]
@@ -320,7 +320,7 @@ function homePage() {
     <section class="hero-studio reveal press-sheet">
       ${cropMarks()}
       <div>
-        <p class="kicker">Ink studio · private text tools</p>
+        <p class="kicker">Private text utility tools</p>
         <p class="studio-credit">From the Frolicking Piggy team</p>
         <p class="stamp-row"><span class="ink-stamp">72 tools</span><span class="ink-stamp">No uploads</span><span class="ink-stamp">Runs offline</span></p>
         <div class="title-frame">
@@ -335,7 +335,7 @@ function homePage() {
         <p class="lede">A quiet workspace for words. Count, clean, convert, and play with text right in your browser — no accounts, no uploads, just a simple desk for everyday writing.</p>
       </div>
       <div class="hero-pig">
-        <img class="ink-art ink-float" src="./assets/art/pig-hero.webp" alt="Pig standing among ornamental ink flourishes">
+        <img class="ink-art ink-float" src="./assets/art/pig-hero.webp" alt="Pig standing among ornamental flourishes">
         <svg class="ink-flourish" viewBox="0 0 420 80" aria-hidden="true">
           <path class="flourish-draw" d="M8 48c40-28 70 22 112-4 38-24 62 18 104-6 40-22 68 16 110-4 32-16 58 12 78 2" fill="none" stroke="#2b2b30" stroke-width="1.5" stroke-linecap="round"/>
           <circle class="ink-dot" cx="36" cy="52" r="2.4" fill="#2b2b30"/>
@@ -374,14 +374,14 @@ function homePage() {
     <section class="folio" aria-label="Tool catalog">${chapters}</section>
     <section class="about-folio reveal ink-band" id="about">
       <h2>Made for curious people</h2>
-      <p>Built by the Frolicking Piggy team. Pig Pen is a friendly ink desk for words. You can count a story, tidy a list, or turn a spreadsheet into JSON. Everything happens on your own computer or tablet. Nothing is uploaded, and you do not need an account.</p>
+      <p>Built by the Frolicking Piggy team. Pig Pen is a set of private text utility tools. You can count a story, tidy a list, or turn a spreadsheet into JSON. Everything happens on your own computer or tablet. Nothing is uploaded, and you do not need an account.</p>
       <p>Younger readers can tap Try a sample, watch the answer appear, and copy it. Grown-up helpers get the same clear buttons, plus extra tools for patterns, files, and hiding private details.</p>
     </section>
   </main>`;
   return layout({
     depth: 0,
-    title: 'Pig Pen — Private ink-studio text tools in your browser',
-    description: 'Pig Pen is a free, private collection of 72 text tools that run in your browser. No backend, no uploads.',
+    title: 'Pig Pen — Private text utility tools in your browser',
+    description: 'Pig Pen is a free collection of 72 private text utility tools from the Frolicking Piggy team. Everything runs in your browser. No backend, no uploads.',
     canonical: `${SITE}/`,
     jsonLd,
     current: 'home',

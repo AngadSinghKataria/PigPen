@@ -12,7 +12,7 @@ const LOREM_WORDS = [
 
 const BARN_WORDS = [
   'oink', 'snout', 'trotter', 'piglet', 'barn', 'hay', 'trough', 'mud', 'puddle', 'squeal',
-  'curly', 'tail', 'ink', 'quill', 'scroll', 'flourish', 'nib', 'parchment', 'lantern',
+  'curly', 'tail', 'hay', 'trough', 'scroll', 'flourish', 'gate', 'blanket', 'lantern',
   'fence', 'pasture', 'acorn', 'apple', 'nap', 'sunny', 'cozy', 'giggle', 'wiggle',
   'snuffle', 'root', 'pen', 'gate', 'breeze', 'meadow', 'straw', 'bucket', 'whistle',
   'doodle', 'sketch', 'margin', 'story', 'rhyme', 'glee', 'nibble', 'crumb', 'blanket'
