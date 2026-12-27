@@ -135,6 +135,24 @@ async function main() {
     if (!fontsOk) throw new Error('Self-hosted fonts did not load');
     const creditOk = await evalExpr(`document.body.innerText.includes('Frolicking Piggy')`);
     if (!creditOk) throw new Error('Frolicking Piggy credit missing');
+    const navbarCredit = await evalExpr(`(() => {
+      const name = document.querySelector('.site-header .brand-name');
+      const credit = document.querySelector('.site-header .brand-credit');
+      if (!name || !credit) return { ok: false, reason: 'missing lockup' };
+      const nameBox = name.getBoundingClientRect();
+      const creditBox = credit.getBoundingClientRect();
+      const text = credit.textContent.trim();
+      return {
+        ok: text === 'by the Frolicking Piggy team' && creditBox.top >= nameBox.bottom - 1 && creditBox.height < 22 && credit.scrollWidth <= credit.clientWidth + 1,
+        text,
+        stacked: creditBox.top >= nameBox.bottom - 1,
+        height: creditBox.height,
+        wrap: credit.scrollWidth > credit.clientWidth + 1
+      };
+    })()`);
+    if (!navbarCredit?.ok) throw new Error('Navbar Frolicking Piggy credit is not stacked cleanly: ' + JSON.stringify(navbarCredit));
+    const heroDup = await evalExpr(`document.querySelector('.hero-studio .studio-credit') !== null`);
+    if (heroDup) throw new Error('Homepage hero still repeats the navbar team credit');
     const uniqueCards = await evalExpr(`new Set([...document.querySelectorAll('.tool-card .card-pig')].map(img => img.getAttribute('src'))).size`);
     if (uniqueCards !== 72) throw new Error('Homepage tool thumbnails are not unique: ' + uniqueCards);
     const motionReady = await evalExpr(`typeof window.PigPenMotion === 'object' && document.querySelector('.scroll-ink') !== null`);
@@ -157,6 +175,12 @@ async function main() {
     await screenshot('homepage-mobile.png', 390, 844, false);
     const homeOverflow = await evalExpr(`document.documentElement.scrollWidth > document.documentElement.clientWidth + 1`);
     if (homeOverflow) throw new Error('Homepage mobile layout overflowed');
+    const homeMobileCredit = await evalExpr(`(() => {
+      const credit = document.querySelector('.site-header .brand-credit');
+      if (!credit) return { ok: false };
+      return { ok: credit.textContent.trim() === 'by the Frolicking Piggy team' && credit.scrollWidth <= credit.clientWidth + 1 && credit.getBoundingClientRect().height < 22, wrap: credit.scrollWidth > credit.clientWidth + 1 };
+    })()`);
+    if (!homeMobileCredit?.ok) throw new Error('Homepage mobile navbar credit wrapped or missing: ' + JSON.stringify(homeMobileCredit));
 
     await page.send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false });
     await evalExpr(`document.getElementById('tool-search').value='pipeline'; document.getElementById('tool-search').dispatchEvent(new Event('input'));`);
@@ -231,6 +255,20 @@ async function main() {
     }
     const overflow = await evalExpr(`document.documentElement.scrollWidth > document.documentElement.clientWidth + 1`);
     if (overflow) throw new Error('Word Counter mobile layout overflowed');
+    const mobileCredit = await evalExpr(`(() => {
+      const name = document.querySelector('.site-header .brand-name');
+      const credit = document.querySelector('.site-header .brand-credit');
+      if (!name || !credit) return { ok: false };
+      const nameBox = name.getBoundingClientRect();
+      const creditBox = credit.getBoundingClientRect();
+      return {
+        ok: credit.textContent.trim() === 'by the Frolicking Piggy team' && creditBox.top >= nameBox.bottom - 1 && credit.scrollWidth <= credit.clientWidth + 1 && creditBox.height < 22,
+        text: credit.textContent.trim(),
+        wrap: credit.scrollWidth > credit.clientWidth + 1,
+        height: creditBox.height
+      };
+    })()`);
+    if (!mobileCredit?.ok) throw new Error('Mobile navbar credit wrapped or missing: ' + JSON.stringify(mobileCredit));
 
     await page.send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false });
     await goto(`http://127.0.0.1:${httpPort}/tools/readability-score/index.html`);
@@ -262,6 +300,8 @@ async function main() {
 
     await page.send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false });
     await goto(`http://127.0.0.1:${httpPort}/tools/morse-code/index.html`);
+    const morseCredit = await evalExpr(`document.querySelector('.site-header .brand-credit')?.textContent.trim()`);
+    if (morseCredit !== 'by the Frolicking Piggy team') throw new Error('Morse page navbar credit missing');
     await evalExpr(`document.querySelectorAll('.reveal').forEach(el => el.classList.add('is-in'))`);
     await screenshot('morse-code-tool.png', 1280, 900);
 
