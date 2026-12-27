@@ -36,12 +36,27 @@ function cropMarks() {
   return `<span class="crop-mark tl" aria-hidden="true"></span><span class="crop-mark tr" aria-hidden="true"></span><span class="crop-mark bl" aria-hidden="true"></span><span class="crop-mark br" aria-hidden="true"></span>${filigree('tl')}${filigree('tr')}${filigree('bl')}${filigree('br')}`;
 }
 
+function ornamentSvg(file, className) {
+  return fs.readFileSync(path.join(root, 'assets/svg', file), 'utf8')
+    .replace(/<\?xml[^>]*>\s*/, '')
+    .replace('<svg ', `<svg class="${className}" `)
+    .trim();
+}
+
 function cabinetFlourish(pos) {
-  return `<svg class="cabinet-flourish ${pos}" viewBox="0 0 120 120" aria-hidden="true"><path d="M10 78c8-34 30-18 46-42 10-14 24-8 34 4" fill="none" stroke="currentColor" stroke-width="2.35" stroke-linecap="round"/><path d="M16 22c4 22-12 30 10 46 14 10 10 24 2 34" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><path d="M34 12c16 6 10 22 28 26 14 3 22-12 38-6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M22 58c12-8 18 10 32 4 10-4 14 8 24 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M48 86c8 10 20 8 28-2 6-8 16-4 22 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="18" cy="18" r="2.8" fill="currentColor"/><circle cx="96" cy="34" r="2.2" fill="currentColor"/><circle cx="78" cy="98" r="2.4" fill="currentColor"/></svg>`;
+  return ornamentSvg('filigree-corner.svg', `cabinet-flourish ${pos}`);
 }
 
 function cabinetCartouche() {
-  return `<svg class="cabinet-cartouche" viewBox="0 0 420 36" aria-hidden="true"><path d="M10 20c36-18 58 12 98-2 32-12 50 10 88-2 30-10 52 12 88-2 28-10 50 8 78 2" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><path d="M168 10c12 12 28 12 42 0 12 12 28 12 42 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M196 26c8-8 20-8 28 0" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="210" cy="20" r="3.1" fill="currentColor"/><circle cx="22" cy="20" r="2.2" fill="currentColor"/><circle cx="398" cy="19" r="2.2" fill="currentColor"/><path d="M40 12c8 6 8 12 0 18M380 12c-8 6-8 12 0 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`;
+  return ornamentSvg('filigree-crest.svg', 'cabinet-cartouche');
+}
+
+function cabinetFinial() {
+  return ornamentSvg('filigree-finial.svg', 'cabinet-cartouche');
+}
+
+function cabinetClasp(side) {
+  return ornamentSvg('filigree-clasp.svg', `cabinet-clasp ${side}`);
 }
 
 function artFor(category) {
@@ -329,28 +344,26 @@ function homePage() {
   const chapters = CATEGORIES.map(cat => {
     const cards = TOOLS.filter(t => t.category === cat.id).map(t => `
       <a class="tool-card" href="./tools/${t.slug}/index.html" data-category="${t.category}" data-search="${esc(`${t.name} ${t.description} ${t.category}`)}">
-        <span class="card-bracket tl" aria-hidden="true"></span>
-        <span class="card-bracket tr" aria-hidden="true"></span>
-        <span class="card-bracket bl" aria-hidden="true"></span>
-        <span class="card-bracket br" aria-hidden="true"></span>
         <span class="card-medallion"><img class="card-pig" src="./assets/art/${toolArt(t.slug)}" alt="" loading="lazy" decoding="async"></span>
-        <span class="badge">${esc(cat.name)}</span>
-        <h2>${esc(t.name)}</h2>
-        <p>${esc(t.quick)}</p>
-        <span class="card-open">Open</span>
-        <span class="card-nib" aria-hidden="true">✒</span>
+        <span class="card-copy">
+          <h2>${esc(t.name)}</h2>
+          <p>${esc(t.quick)}</p>
+        </span>
       </a>`).join('');
     const count = TOOLS.filter(t => t.category === cat.id).length;
     return `<section class="folio-chapter cabinet-group" data-category="${cat.id}">
       ${cabinetFlourish('tl')}${cabinetFlourish('tr')}${cabinetFlourish('bl')}${cabinetFlourish('br')}
-      ${cabinetCartouche()}
-      <header class="cabinet-head">
-        <img src="./assets/art/${artFor(cat.id)}" alt="Pig illustration for ${esc(cat.name)}">
-        <h2>${esc(cat.name)}</h2>
-        <span class="chapter-count" aria-label="${count} tools">${count}</span>
-      </header>
+      ${cabinetClasp('left')}${cabinetClasp('right')}
+      <div class="cabinet-crest">
+        ${cabinetCartouche()}
+        <header class="cabinet-head">
+          <img src="./assets/art/${artFor(cat.id)}" alt="Pig illustration for ${esc(cat.name)}">
+          <h2>${esc(cat.name)}</h2>
+          <span class="chapter-count" aria-label="${count} tools">${count}</span>
+        </header>
+      </div>
       <div class="catalog">${cards}</div>
-      ${cabinetCartouche()}
+      ${cabinetFinial()}
     </section>`;
   }).join('');
   const body = `

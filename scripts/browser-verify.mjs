@@ -177,16 +177,21 @@ async function main() {
           && cabinet.querySelectorAll('.cabinet-group').length === 8
           && [...cabinet.querySelectorAll('.cabinet-group')].every(group => group.querySelectorAll('.cabinet-flourish').length === 4 && group.querySelectorAll('.cabinet-cartouche').length === 2 && getComputedStyle(group).opacity === '1')
           && cabinet.querySelector('#tool-search') !== null
-          && avg > 0 && avg < 140,
+          && cabinet.querySelector('.card-open') === null
+          && avg > 0 && avg < 78
+          && Math.max(...heights) < 92,
         catalogInNav: nav.textContent.includes('Catalog'),
         menuGroups: menu.querySelectorAll('.menu-group').length,
         menuTools: menu.querySelectorAll('.menu-tools a').length,
         cards: cards.length,
         groups: groups.length,
-        avgCard: Math.round(avg)
+        avgCard: Math.round(avg),
+        maxCard: Math.round(Math.max(...heights)),
+        countGroup: Math.round(cabinet.querySelector('.cabinet-group[data-category="count"]')?.getBoundingClientRect().height || 0)
       };
     })()`);
     if (!listing?.ok) throw new Error('Homepage listing or side menu is incomplete: ' + JSON.stringify(listing));
+    if (listing.countGroup > 460) throw new Error('Count group enclosure is not compact enough: ' + listing.countGroup);
     await evalExpr(`document.querySelector('#tools-menu .menu-group')?.setAttribute('open', '')`);
     const groupToggle = await evalExpr(`(() => {
       const group = document.querySelector('#tools-menu .menu-group');
@@ -227,7 +232,7 @@ async function main() {
       });
       const opacities = groups.map(group => getComputedStyle(group).opacity);
       return {
-        ok: visibleGroups.length >= 2 && cards.length > 0 && opacities.every(opacity => opacity === '1') && groups.every(group => group.querySelectorAll('.cabinet-flourish').length === 4 && group.querySelectorAll('.cabinet-cartouche').length === 2),
+        ok: visibleGroups.length >= 2 && cards.length > 0 && opacities.every(opacity => opacity === '1') && groups.every(group => group.querySelectorAll('.cabinet-flourish').length === 4 && group.querySelectorAll('.cabinet-cartouche').length === 2 && group.querySelectorAll('.cabinet-clasp').length === 2 && group.querySelector('.card-open') === null),
         visibleGroups: visibleGroups.length,
         visibleCards: cards.length,
         opacities,
@@ -236,6 +241,13 @@ async function main() {
     })()`);
     if (!enclosureVisible?.ok) throw new Error('Filigree group enclosures are not immediately visible: ' + JSON.stringify(enclosureVisible));
     await screenshot('filigree-tools-listing.png', 1280, 900, false);
+    const closeup = await evalExpr(`(() => {
+      const group = document.querySelector('.cabinet-group');
+      const box = group.getBoundingClientRect();
+      return { x: Math.max(0, box.x + window.scrollX), y: Math.max(0, box.y + window.scrollY), width: Math.max(1, box.width), height: Math.max(1, Math.min(box.height, 460)), scale: 1 };
+    })()`);
+    const closeShot = await page.send('Page.captureScreenshot', { format: 'png', clip: closeup, captureBeyondViewport: true });
+    fs.writeFileSync(path.join(artifacts, 'filigree-enclosure-closeup.png'), Buffer.from(closeShot.data, 'base64'));
     const motionReady = await evalExpr(`typeof window.PigPenMotion === 'object' && document.querySelector('.scroll-ink') !== null`);
     if (!motionReady) throw new Error('Motion runtime missing');
     await wait(400);
@@ -326,8 +338,8 @@ async function main() {
     const { nodeId } = await page.send('DOM.querySelector', { nodeId: root.nodeId, selector: '.tool-card' });
     await page.send('CSS.forcePseudoState', { nodeId, forcedPseudoClasses: ['hover'] });
     await wait(280);
-    const cardHover = await evalExpr(`(() => { const el = [...document.querySelectorAll('.tool-card')].find(c => !c.hidden); return { match: el.matches(':hover'), shadow: getComputedStyle(el).boxShadow, bg: getComputedStyle(el).backgroundColor, bracket: getComputedStyle(el.querySelector('.card-bracket')).opacity }; })()`);
-    if (!cardHover.match || !/[6-8]px [6-8]px 0/.test(cardHover.shadow)) throw new Error('Card hover state missing: ' + JSON.stringify(cardHover));
+    const cardHover = await evalExpr(`(() => { const el = [...document.querySelectorAll('.tool-card')].find(c => !c.hidden); return { match: el.matches(':hover'), shadow: getComputedStyle(el).boxShadow, bg: getComputedStyle(el).backgroundColor, color: getComputedStyle(el).color }; })()`);
+    if (!cardHover.match || cardHover.bg === 'rgba(0, 0, 0, 0)' || !/3px 3px 0/.test(cardHover.shadow)) throw new Error('Card hover state missing: ' + JSON.stringify(cardHover));
     await screenshot('homepage-hover-card.png', 1280, 900, false);
     await page.send('CSS.forcePseudoState', { nodeId, forcedPseudoClasses: [] });
 

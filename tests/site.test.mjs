@@ -234,7 +234,10 @@ test('homepage lists every tool inside eight compact filigree enclosures', () =>
     assert.equal((group.match(/class="cabinet-cartouche"/g) || []).length, 2);
     assert.match(group, /class="cabinet-head"/);
     assert.match(group, /class="tool-card"/);
+    assert.equal((group.match(/class="cabinet-clasp /g) || []).length, 2);
+    assert.equal(group.includes('card-open'), false);
   }
+  assert.equal(cabinet.includes('card-open'), false);
   for (const tool of TOOLS) {
     assert.equal(cabinet.includes(`./tools/${tool.slug}/index.html`), true, tool.slug);
     assert.equal(cabinet.includes(`./assets/art/tools/${tool.slug}.webp`), true, tool.slug);
