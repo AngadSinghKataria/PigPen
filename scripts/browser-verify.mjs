@@ -167,13 +167,15 @@ async function main() {
       const avg = heights.reduce((a, b) => a + b, 0) / (heights.length || 1);
       return {
         ok: !nav.textContent.includes('Catalog')
+          && !nav.textContent.includes('All tools')
           && menu.querySelectorAll('.menu-group').length === 8
           && menu.querySelectorAll('.menu-tools a').length === 72
           && cards.length === 72
           && groups.length === 8
           && categoryArt.length === 8
           && new Set(categoryArt.map(img => img.getAttribute('src'))).size === 8
-          && cabinet.querySelectorAll('.cabinet-flourish').length === 4
+          && cabinet.querySelectorAll('.cabinet-group').length === 8
+          && [...cabinet.querySelectorAll('.cabinet-group')].every(group => group.querySelectorAll('.cabinet-flourish').length === 4 && group.querySelectorAll('.cabinet-cartouche').length === 2 && getComputedStyle(group).opacity === '1')
           && cabinet.querySelector('#tool-search') !== null
           && avg > 0 && avg < 140,
         catalogInNav: nav.textContent.includes('Catalog'),
@@ -204,8 +206,35 @@ async function main() {
     await wait(120);
     const reopenedMenu = await evalExpr(`!document.body.classList.contains('menu-collapsed') && getComputedStyle(document.querySelector('#tools-menu')).display !== 'none'`);
     if (!reopenedMenu) throw new Error('Desktop tools menu did not expand again');
-    await evalExpr(`document.querySelector('.tools-cabinet')?.scrollIntoView({ block: 'start' })`);
-    await wait(150);
+    await evalExpr(`(() => {
+      const group = document.querySelector('.cabinet-group');
+      const header = document.querySelector('.site-header');
+      if (!group) return;
+      const top = group.getBoundingClientRect().top + window.scrollY - (header?.getBoundingClientRect().height || 72) - 10;
+      window.scrollTo({ top, behavior: 'instant' });
+    })()`);
+    await wait(200);
+    const enclosureVisible = await evalExpr(`(() => {
+      const groups = [...document.querySelectorAll('.cabinet-group')];
+      if (groups.length !== 8) return { ok: false, reason: 'expected 8 group enclosures', groups: groups.length };
+      const visibleGroups = groups.filter(group => {
+        const box = group.getBoundingClientRect();
+        return getComputedStyle(group).opacity === '1' && box.width > 0 && box.height > 0 && box.bottom > 0 && box.top < innerHeight;
+      });
+      const cards = [...document.querySelectorAll('.cabinet-group .tool-card')].filter(card => {
+        const box = card.getBoundingClientRect();
+        return box.width > 0 && box.height > 0 && box.bottom > 0 && box.top < innerHeight && box.right > 0 && box.left < innerWidth;
+      });
+      const opacities = groups.map(group => getComputedStyle(group).opacity);
+      return {
+        ok: visibleGroups.length >= 2 && cards.length > 0 && opacities.every(opacity => opacity === '1') && groups.every(group => group.querySelectorAll('.cabinet-flourish').length === 4 && group.querySelectorAll('.cabinet-cartouche').length === 2),
+        visibleGroups: visibleGroups.length,
+        visibleCards: cards.length,
+        opacities,
+        sample: cards[0] ? { width: cards[0].getBoundingClientRect().width, height: cards[0].getBoundingClientRect().height, top: cards[0].getBoundingClientRect().top } : null
+      };
+    })()`);
+    if (!enclosureVisible?.ok) throw new Error('Filigree group enclosures are not immediately visible: ' + JSON.stringify(enclosureVisible));
     await screenshot('filigree-tools-listing.png', 1280, 900, false);
     const motionReady = await evalExpr(`typeof window.PigPenMotion === 'object' && document.querySelector('.scroll-ink') !== null`);
     if (!motionReady) throw new Error('Motion runtime missing');
@@ -236,6 +265,16 @@ async function main() {
       return { ok: credit.textContent.trim() === 'A project by the Frolicking Piggy team' && credit.scrollWidth <= credit.clientWidth + 1 && credit.getBoundingClientRect().height < 22, wrap: credit.scrollWidth > credit.clientWidth + 1 };
     })()`);
     if (!homeMobileCredit?.ok) throw new Error('Homepage mobile navbar credit wrapped or missing: ' + JSON.stringify(homeMobileCredit));
+    const mobileHeader = await evalExpr(`(() => {
+      const header = document.querySelector('.site-header');
+      const toggle = document.querySelector('#menu-toggle').getBoundingClientRect();
+      const brand = document.querySelector('.brand').getBoundingClientRect();
+      const nav = document.querySelector('.nav-links').getBoundingClientRect();
+      const firstRow = Math.abs(toggle.top - brand.top) < 18;
+      const secondRow = nav.top >= Math.max(toggle.bottom, brand.bottom) - 6;
+      return { ok: header.getBoundingClientRect().height <= 120 && firstRow && secondRow, height: Math.round(header.getBoundingClientRect().height), firstRow, secondRow, toggleTop: Math.round(toggle.top), brandTop: Math.round(brand.top), navTop: Math.round(nav.top) };
+    })()`);
+    if (!mobileHeader?.ok) throw new Error('Mobile header is not compact: ' + JSON.stringify(mobileHeader));
     await evalExpr(`document.getElementById('menu-toggle').click()`);
     await wait(360);
     const drawerOpen = await evalExpr(`(() => {
@@ -246,10 +285,11 @@ async function main() {
         visible: getComputedStyle(menu).display !== 'none' && box.left >= -1 && box.width > 180,
         left: box.left,
         width: box.width,
-        tools: menu.querySelectorAll('.menu-tools a').length
+        tools: menu.querySelectorAll('.menu-tools a').length,
+        closeVisible: getComputedStyle(document.querySelector('#menu-collapse')).display !== 'none'
       };
     })()`);
-    if (!drawerOpen?.open || !drawerOpen?.visible || drawerOpen.tools !== 72) throw new Error('Mobile tools drawer did not open: ' + JSON.stringify(drawerOpen));
+    if (!drawerOpen?.open || !drawerOpen?.visible || drawerOpen.tools !== 72 || !drawerOpen.closeVisible) throw new Error('Mobile tools drawer did not open: ' + JSON.stringify(drawerOpen));
     await screenshot('side-menu-mobile.png', 390, 844, false);
     await evalExpr(`document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))`);
     await wait(360);
@@ -269,6 +309,12 @@ async function main() {
 
     await evalExpr(`document.getElementById('tool-search').value=''; document.getElementById('tool-search').dispatchEvent(new Event('input')); document.querySelector('.pill[data-category="power"]').click();`);
     await wait(150);
+    const filteredGroups = await evalExpr(`(() => {
+      const groups = [...document.querySelectorAll('.cabinet-group')];
+      const visible = groups.filter(group => !group.hidden && getComputedStyle(group).display !== 'none');
+      return { ok: visible.length === 1 && visible[0].dataset.category === 'power' && groups.filter(group => group.hidden).length === 7, visible: visible.map(group => group.dataset.category) };
+    })()`);
+    if (!filteredGroups?.ok) throw new Error('Empty group enclosures stayed visible after filtering: ' + JSON.stringify(filteredGroups));
     const powerPainted = await evalExpr(`[...document.querySelectorAll('.tool-card')].filter(c => getComputedStyle(c).display !== 'none').length`);
     if (powerPainted !== 7) throw new Error('Category filter failed; painted=' + powerPainted);
 
@@ -385,6 +431,7 @@ async function main() {
       const open = [...(menu?.querySelectorAll('.menu-group') || [])].filter(group => group.open);
       return {
         ok: !nav.textContent.includes('Catalog')
+          && !nav.textContent.includes('All tools')
           && menu.querySelectorAll('.menu-tools a').length === 72
           && current?.textContent.trim() === 'Morse Code Translator'
           && open.length === 1

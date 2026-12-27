@@ -37,11 +37,11 @@ function cropMarks() {
 }
 
 function cabinetFlourish(pos) {
-  return `<svg class="cabinet-flourish ${pos}" viewBox="0 0 88 88" aria-hidden="true"><path d="M8 52c10-28 28 8 42-10 8-10 16 6 24 2" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/><path d="M14 18c2 16-10 22 8 32 10 6 8 16 2 22" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/><path d="M28 10c12 4 8 16 20 18 10 2 16-8 26-4" fill="none" stroke="currentColor" stroke-width="1.05" stroke-linecap="round"/><circle cx="16" cy="16" r="1.7" fill="currentColor"/><circle cx="70" cy="58" r="1.3" fill="currentColor"/></svg>`;
+  return `<svg class="cabinet-flourish ${pos}" viewBox="0 0 120 120" aria-hidden="true"><path d="M10 78c8-34 30-18 46-42 10-14 24-8 34 4" fill="none" stroke="currentColor" stroke-width="2.35" stroke-linecap="round"/><path d="M16 22c4 22-12 30 10 46 14 10 10 24 2 34" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><path d="M34 12c16 6 10 22 28 26 14 3 22-12 38-6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M22 58c12-8 18 10 32 4 10-4 14 8 24 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M48 86c8 10 20 8 28-2 6-8 16-4 22 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="18" cy="18" r="2.8" fill="currentColor"/><circle cx="96" cy="34" r="2.2" fill="currentColor"/><circle cx="78" cy="98" r="2.4" fill="currentColor"/></svg>`;
 }
 
 function cabinetCartouche() {
-  return `<svg class="cabinet-cartouche" viewBox="0 0 320 28" aria-hidden="true"><path d="M8 16c28-14 46 10 78-2 26-10 40 8 70-1 24-8 42 9 70-2 22-8 40 6 62 1" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/><path d="M148 8c8 8 16 8 24 0" fill="none" stroke="currentColor" stroke-width="1.1"/><circle cx="160" cy="16" r="2.1" fill="currentColor"/><circle cx="18" cy="16" r="1.4" fill="currentColor"/><circle cx="302" cy="15" r="1.4" fill="currentColor"/></svg>`;
+  return `<svg class="cabinet-cartouche" viewBox="0 0 420 36" aria-hidden="true"><path d="M10 20c36-18 58 12 98-2 32-12 50 10 88-2 30-10 52 12 88-2 28-10 50 8 78 2" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><path d="M168 10c12 12 28 12 42 0 12 12 28 12 42 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M196 26c8-8 20-8 28 0" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="210" cy="20" r="3.1" fill="currentColor"/><circle cx="22" cy="20" r="2.2" fill="currentColor"/><circle cx="398" cy="19" r="2.2" fill="currentColor"/><path d="M40 12c8 6 8 12 0 18M380 12c-8 6-8 12 0 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`;
 }
 
 function artFor(category) {
@@ -67,7 +67,7 @@ function toolsMenu({ depth, currentSlug = '' }) {
   return `<aside class="tools-menu" id="tools-menu" aria-label="Tools menu">
     <div class="tools-menu-head">
       <p class="tools-menu-title">All tools</p>
-      <button type="button" class="menu-collapse" id="menu-collapse" aria-controls="tools-menu" aria-expanded="true">Hide</button>
+      <button type="button" class="menu-collapse" id="menu-collapse" aria-controls="tools-menu" aria-expanded="true" aria-label="Close tools menu">✕ Close</button>
     </div>
     <nav class="tools-menu-nav" aria-label="Tools by group">${groups}</nav>
   </aside>`;
@@ -108,7 +108,6 @@ function layout({ depth, title, description, canonical, jsonLd, body, current = 
     </button>
     <a class="brand" href="${prefix}index.html"><img src="${prefix}assets/art/pig-seal.webp" alt=""><span class="brand-copy"><span class="brand-name">PIG PEN</span><span class="brand-credit">A project by the Frolicking Piggy team</span></span></a>
     <nav class="nav-links" aria-label="Studio navigation">
-      <a href="${prefix}index.html"${current === 'home' ? ' aria-current="page"' : ''}>All tools</a>
       <a href="${prefix}index.html#about">About</a>
       <span class="kbd" title="Press / to search">/</span>
     </nav>
@@ -329,7 +328,7 @@ function homePage() {
     .filter(Boolean);
   const chapters = CATEGORIES.map(cat => {
     const cards = TOOLS.filter(t => t.category === cat.id).map(t => `
-      <a class="tool-card reveal" href="./tools/${t.slug}/index.html" data-category="${t.category}" data-search="${esc(`${t.name} ${t.description} ${t.category}`)}">
+      <a class="tool-card" href="./tools/${t.slug}/index.html" data-category="${t.category}" data-search="${esc(`${t.name} ${t.description} ${t.category}`)}">
         <span class="card-bracket tl" aria-hidden="true"></span>
         <span class="card-bracket tr" aria-hidden="true"></span>
         <span class="card-bracket bl" aria-hidden="true"></span>
@@ -343,12 +342,15 @@ function homePage() {
       </a>`).join('');
     const count = TOOLS.filter(t => t.category === cat.id).length;
     return `<section class="folio-chapter cabinet-group" data-category="${cat.id}">
+      ${cabinetFlourish('tl')}${cabinetFlourish('tr')}${cabinetFlourish('bl')}${cabinetFlourish('br')}
+      ${cabinetCartouche()}
       <header class="cabinet-head">
         <img src="./assets/art/${artFor(cat.id)}" alt="Pig illustration for ${esc(cat.name)}">
         <h2>${esc(cat.name)}</h2>
         <span class="chapter-count" aria-label="${count} tools">${count}</span>
       </header>
       <div class="catalog">${cards}</div>
+      ${cabinetCartouche()}
     </section>`;
   }).join('');
   const body = `
@@ -386,9 +388,7 @@ function homePage() {
         <p>${esc(t.quick)}</p>
       </a>`).join('')}
     </section>
-    <section class="tools-cabinet reveal" id="catalog" aria-label="All tools">
-      ${cabinetFlourish('tl')}${cabinetFlourish('tr')}${cabinetFlourish('bl')}${cabinetFlourish('br')}
-      ${cabinetCartouche()}
+    <section class="tools-cabinet" id="catalog" aria-label="All tools">
       <div class="hero-search press-console">
         <label class="kicker" for="tool-search">Search the tools</label>
         <div class="search-ink">
@@ -410,7 +410,6 @@ function homePage() {
         </div>
       </div>
       <div class="cabinet-groups">${chapters}</div>
-      ${cabinetCartouche()}
     </section>
     <section class="about-folio reveal ink-band" id="about">
       <h2>Made for curious people</h2>

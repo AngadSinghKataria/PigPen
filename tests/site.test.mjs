@@ -127,7 +127,7 @@ test('navbar drops Catalog and every page lists all tools in the side menu', () 
     const nav = navLinks(html);
     const menu = toolsMenu(html);
     assert.equal(nav.includes('Catalog'), false, `${page.rel} navbar still has Catalog`);
-    assert.match(nav, />All tools</);
+    assert.equal(nav.includes('All tools'), false, `${page.rel} navbar still has All tools`);
     assert.match(nav, />About</);
     assert.match(html, /id="tools-menu"/);
     assert.match(html, /id="menu-toggle"/);
@@ -211,19 +211,30 @@ test('every tool and category uses a unique existing illustration', () => {
   }
 });
 
-test('homepage lists every tool inside one compact filigree enclosure', () => {
+test('homepage lists every tool inside eight compact filigree enclosures', () => {
   const home = read('index.html');
   const start = home.indexOf('<section class="tools-cabinet');
   const end = home.indexOf('<section class="about-folio');
   const cabinet = start >= 0 && end > start ? home.slice(start, end) : '';
-  assert.match(home, /class="tools-cabinet reveal" id="catalog"/);
-  assert.equal((cabinet.match(/class="cabinet-flourish /g) || []).length, 4);
-  assert.equal((cabinet.match(/class="cabinet-cartouche"/g) || []).length, 2);
+  assert.match(home, /class="tools-cabinet" id="catalog"/);
+  assert.equal(home.includes('tools-cabinet reveal'), false);
+  assert.equal(home.includes('cabinet-group reveal'), false);
   assert.equal((cabinet.match(/class="folio-chapter cabinet-group"/g) || []).length, CATEGORIES.length);
-  assert.equal((cabinet.match(/class="tool-card /g) || []).length, TOOLS.length);
+  assert.equal((cabinet.match(/class="cabinet-flourish /g) || []).length, CATEGORIES.length * 4);
+  assert.equal((cabinet.match(/class="cabinet-cartouche"/g) || []).length, CATEGORIES.length * 2);
+  assert.equal((cabinet.match(/class="tool-card"/g) || []).length, TOOLS.length);
   assert.match(cabinet, /id="tool-search"/);
+  assert.equal(cabinet.indexOf('id="tool-search"') < cabinet.indexOf('class="folio-chapter cabinet-group"'), true);
   assert.equal(home.includes('class="folio"'), false);
   assert.equal(home.includes('folio-head ink-divider'), false);
+  const groups = cabinet.split('<section class="folio-chapter cabinet-group"').slice(1);
+  assert.equal(groups.length, CATEGORIES.length);
+  for (const group of groups) {
+    assert.equal((group.match(/class="cabinet-flourish /g) || []).length, 4);
+    assert.equal((group.match(/class="cabinet-cartouche"/g) || []).length, 2);
+    assert.match(group, /class="cabinet-head"/);
+    assert.match(group, /class="tool-card"/);
+  }
   for (const tool of TOOLS) {
     assert.equal(cabinet.includes(`./tools/${tool.slug}/index.html`), true, tool.slug);
     assert.equal(cabinet.includes(`./assets/art/tools/${tool.slug}.webp`), true, tool.slug);
