@@ -20,6 +20,7 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Number Extractor","url":"https://angadsinghkataria.github.io/PigPen/tools/number-extractor/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","description":"Extract numbers and show sum, min, max, and average.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does Number Extractor do?","acceptedAnswer":{"@type":"Answer","text":"The Number Extractor pulls numbers from text and adds simple stats. Extract numbers and show sum, min, max, and average."}},{"@type":"Question","name":"How do I use Number Extractor?","acceptedAnswer":{"@type":"Answer","text":"Pull numbers from text and read the sum, min, max, and average. Then copy or download the result."}},{"@type":"Question","name":"When is Number Extractor useful?","acceptedAnswer":{"@type":"Answer","text":"Number Extractor helps when you need this exact job: Extract numbers and show sum, min, max, and average."}},{"@type":"Question","name":"Does Number Extractor upload my text?","acceptedAnswer":{"@type":"Answer","text":"No. Number Extractor runs only in your browser, so the words stay on this device."}},{"@type":"Question","name":"Can I try Number Extractor with example text?","acceptedAnswer":{"@type":"Answer","text":"Yes. Try a sample loads example text for Number Extractor, then the result updates."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pig Pen","item":"https://angadsinghkataria.github.io/PigPen/"},{"@type":"ListItem","position":2,"name":"Number Extractor","item":"https://angadsinghkataria.github.io/PigPen/tools/number-extractor/"}]}]}</script>
 </head>
 <body data-tool="number-extractor" data-sample="Pens: 3, ink: 12.5, paper: 40">
+  <div class="scroll-ink" aria-hidden="true"></div>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <a class="brand" href="../../index.html"><img src="../../assets/art/pig-seal.webp" alt=""> PIG PEN</a>
@@ -33,7 +34,7 @@
   
   <main id="main">
     <article>
-      <header class="tool-mast">
+      <header class="tool-mast reveal">
         <div>
           <p class="crumb"><a href="../../index.html">Pig Pen</a> / Find &amp; Extract / Number Extractor</p>
           <p class="badge">Find &amp; Extract</p>
@@ -42,7 +43,7 @@
         </div>
         <img class="ink-art" src="../../assets/art/pig-detective.webp" alt="Calligraphic pig for Find &amp; Extract">
       </header>
-      <section class="workbench">
+      <section class="workbench reveal">
         <div class="workbench-toolbar">
           <h2>Workbench</h2>
           <p>Paste, try a sample, and copy the result. Everything stays on this device.</p>
@@ -66,7 +67,7 @@
         <div class="stats-grid" id="stats"></div>
         <div id="extra"></div>
       </section>
-      <section class="guide-band">
+      <section class="guide-band reveal">
         <div>
           <section class="quick-answer"><h2>Quick Answer</h2><p>The Number Extractor pulls numbers from text and adds simple stats.</p></section>
           <section class="how-to"><h2>How to use it</h2><ol><li>Paste your own text into Number Extractor, or tap Try a sample.</li><li>Pull numbers from text and read the sum, min, max, and average.</li><li>Read the live Number Extractor result, then Copy or Download it.</li></ol></section>
@@ -80,8 +81,10 @@
   </main>
   <script type="module" src="../../assets/js/tool.js"></script>
   <footer class="site-footer">
-    <img class="flourish" src="../../assets/svg/ink-flourish.svg" alt="">
+    <img class="flourish ink-divider reveal" src="../../assets/svg/ink-flourish.svg" alt="">
     <p>Pig Pen is a free, private text studio. Every tool runs in your browser with no accounts and no uploads.</p>
   </footer>
+  <script src="../../assets/js/motion.js"></script>
+  
 </body>
 </html>

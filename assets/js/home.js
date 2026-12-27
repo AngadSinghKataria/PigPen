@@ -21,8 +21,12 @@ function applyFilters() {
     const any = Array.from(chapter.querySelectorAll('.tool-card')).some(card => !card.hidden);
     chapter.hidden = !any;
   }
-  if (countEl) countEl.textContent = `${shown} tool${shown === 1 ? '' : 's'} ready`;
+  if (countEl) {
+    countEl.textContent = `${shown} tool${shown === 1 ? '' : 's'} ready`;
+    window.PigPenMotion?.pop(countEl);
+  }
   pills.forEach(p => p.setAttribute('aria-pressed', p.dataset.category === cat ? 'true' : 'false'));
+  window.PigPenMotion?.restagger(cards);
 }
 
 search?.addEventListener('input', applyFilters);

@@ -21,6 +21,7 @@ test('generated site files exist', () => {
   assert.equal(exists('robots.txt'), true);
   assert.equal(exists('sitemap.xml'), true);
   assert.equal(exists('assets/css/pigpen.css'), true);
+  assert.equal(exists('assets/js/motion.js'), true);
   for (const art of ['pig-hero.webp', 'pig-quill.webp', 'pig-barn.webp', 'pig-detective.webp', 'pig-machine.webp', 'pig-seal.webp', 'og-card.png']) {
     assert.equal(exists(`assets/art/${art}`), true, art);
   }
@@ -50,8 +51,8 @@ test('each tool page has unique SEO, JSON-LD, and catalog listing', () => {
     assert.match(html, /<main/);
     assert.match(html, /Quick Answer/);
     assert.match(html, /Try a sample/);
-    assert.match(html, /class="workbench"/);
-    assert.ok(html.indexOf('class="workbench"') < html.indexOf('Quick Answer'), `${tool.slug} workbench should appear before Quick Answer`);
+    assert.match(html, /class="workbench/);
+    assert.ok(html.indexOf('class="workbench') < html.indexOf('Quick Answer'), `${tool.slug} workbench should appear before Quick Answer`);
     assert.match(html, new RegExp(`How do I use ${tool.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\?`));
     assert.equal(html.includes('It helps you work with text right in your browser. Nothing is uploaded to a server.'), false);
     assert.equal(html.includes('Paste or type your text.'), false);
@@ -75,6 +76,8 @@ test('each tool page has unique SEO, JSON-LD, and catalog listing', () => {
   assert.equal(home.includes('Why some advanced ideas are not here'), false);
   assert.match(read('assets/css/pigpen.css'), /\[hidden\] \{ display: none !important; \}/);
   assert.match(read('assets/css/pigpen.css'), /mix-blend-mode: multiply/);
+  assert.match(read('assets/css/pigpen.css'), /prefers-reduced-motion: reduce/);
   assert.match(home, /assets\/art\/pig-hero\.webp/);
+  assert.match(home, /assets\/js\/motion\.js/);
   assert.match(home, /og:image/);
 });

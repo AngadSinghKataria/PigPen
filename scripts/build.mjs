@@ -54,6 +54,7 @@ function layout({ depth, title, description, canonical, jsonLd, body, current = 
   <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
 </head>
 <body>
+  <div class="scroll-ink" aria-hidden="true"></div>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <a class="brand" href="${prefix}index.html"><img src="${prefix}assets/art/pig-seal.webp" alt=""> PIG PEN</a>
@@ -66,9 +67,11 @@ function layout({ depth, title, description, canonical, jsonLd, body, current = 
   </header>
   ${body}
   <footer class="site-footer">
-    <img class="flourish" src="${prefix}assets/svg/ink-flourish.svg" alt="">
+    <img class="flourish ink-divider reveal" src="${prefix}assets/svg/ink-flourish.svg" alt="">
     <p>Pig Pen is a free, private text studio. Every tool runs in your browser with no accounts and no uploads.</p>
   </footer>
+  <script src="${prefix}assets/js/motion.js"></script>
+  ${current === 'home' ? '<script src="./assets/js/home.js"></script>' : ''}
 </body>
 </html>
 `;
@@ -165,7 +168,7 @@ function toolPage(tool) {
   const body = `
   <main id="main">
     <article>
-      <header class="tool-mast">
+      <header class="tool-mast reveal">
         <div>
           <p class="crumb"><a href="../../index.html">Pig Pen</a> / ${esc(cat?.name || '')} / ${esc(tool.name)}</p>
           <p class="badge">${esc(cat?.name || '')}</p>
@@ -174,7 +177,7 @@ function toolPage(tool) {
         </div>
         <img class="ink-art" src="../../assets/art/${vignette}" alt="Calligraphic pig for ${esc(cat?.name || 'this tool')}">
       </header>
-      <section class="workbench">
+      <section class="workbench reveal">
         <div class="workbench-toolbar">
           <h2>Workbench</h2>
           <p>Paste, try a sample, and copy the result. Everything stays on this device.</p>
@@ -198,7 +201,7 @@ function toolPage(tool) {
         <div class="stats-grid" id="stats"></div>
         <div id="extra"></div>
       </section>
-      <section class="guide-band">
+      <section class="guide-band reveal">
         <div>
           <section class="quick-answer"><h2>Quick Answer</h2><p>${esc(tool.quick)}</p></section>
           <section class="how-to"><h2>How to use it</h2><ol>${tool.howTo.map(s => `<li>${esc(s)}</li>`).join('')}</ol></section>
@@ -235,13 +238,18 @@ function homePage() {
     .filter(Boolean);
   const chapters = CATEGORIES.map(cat => {
     const cards = TOOLS.filter(t => t.category === cat.id).map(t => `
-      <a class="tool-card" href="./tools/${t.slug}/index.html" data-category="${t.category}" data-search="${esc(`${t.name} ${t.description} ${t.category}`)}">
+      <a class="tool-card reveal" href="./tools/${t.slug}/index.html" data-category="${t.category}" data-search="${esc(`${t.name} ${t.description} ${t.category}`)}">
+        <span class="card-bracket tl" aria-hidden="true"></span>
+        <span class="card-bracket tr" aria-hidden="true"></span>
+        <span class="card-bracket bl" aria-hidden="true"></span>
+        <span class="card-bracket br" aria-hidden="true"></span>
         <span class="badge">${esc(cat.name)}</span>
         <h2>${esc(t.name)}</h2>
         <p>${esc(t.quick)}</p>
+        <span class="card-nib" aria-hidden="true">✒</span>
       </a>`).join('');
-    return `<section class="folio-chapter" data-category="${cat.id}">
-      <header class="folio-head">
+    return `<section class="folio-chapter reveal" data-category="${cat.id}">
+      <header class="folio-head ink-divider">
         <img src="./assets/art/${artFor(cat.id)}" alt="Calligraphic pig for ${esc(cat.name)}">
         <div><h2>${esc(cat.name)}</h2><p>${esc(cat.blurb)}</p></div>
       </header>
@@ -250,12 +258,13 @@ function homePage() {
   }).join('');
   const body = `
   <main id="main">
-    <section class="hero-studio">
+    <section class="hero-studio reveal">
       <div>
         <p class="kicker">Ink studio · private text tools</p>
         <h1>Pig <em>Pen</em></h1>
         <svg class="flourish-underline" viewBox="0 0 280 28" aria-hidden="true">
           <path class="flourish-draw" d="M6 18c28-16 48 10 78-2 26-10 42 8 70-1 24-8 40 9 68-2 18-7 36 6 52 1" fill="none" stroke="#111" stroke-width="1.6" stroke-linecap="round"/>
+          <circle class="ink-dot" cx="268" cy="16" r="2.2" fill="#111"/>
         </svg>
         <p class="lede">A quiet calligraphy desk for words. Count, clean, convert, and play with text in your browser — no accounts, no uploads, just paper, ink, and a pig drawn with a real pen.</p>
       </div>
@@ -263,11 +272,16 @@ function homePage() {
         <img class="ink-art ink-float" src="./assets/art/pig-hero.webp" alt="Calligraphic pig standing on ornamental ink flourishes">
         <svg class="ink-flourish" viewBox="0 0 420 80" aria-hidden="true">
           <path class="flourish-draw" d="M8 48c40-28 70 22 112-4 38-24 62 18 104-6 40-22 68 16 110-4 32-16 58 12 78 2" fill="none" stroke="#2b2b30" stroke-width="1.5" stroke-linecap="round"/>
+          <circle class="ink-dot" cx="36" cy="52" r="2.4" fill="#2b2b30"/>
+          <circle class="ink-dot" cx="392" cy="46" r="1.8" fill="#2b2b30"/>
         </svg>
       </div>
       <div class="hero-search" id="catalog">
         <label class="kicker" for="tool-search">Search the catalog</label>
-        <input id="tool-search" type="search" placeholder="Search ${TOOLS.length} text tools..." autocomplete="off">
+        <div class="search-ink">
+          <input id="tool-search" type="search" placeholder="Search ${TOOLS.length} text tools..." autocomplete="off">
+          <span class="search-ink-line" aria-hidden="true"></span>
+        </div>
         <div class="category-pills">
           <button class="pill" type="button" data-category="all" aria-pressed="true">All</button>
           ${CATEGORIES.map(c => `<button class="pill" type="button" data-category="${c.id}" aria-pressed="false">${esc(c.name)}</button>`).join('')}
@@ -283,8 +297,8 @@ function homePage() {
         </div>
       </div>
     </section>
-    <section class="folio-showcase" aria-label="Featured tools">
-      ${featured.map((t, i) => `<a class="folio-tile${i === 0 ? ' lead' : ''}" href="./tools/${t.slug}/index.html">
+    <section class="folio-showcase reveal" aria-label="Featured tools">
+      ${featured.map((t, i) => `<a class="folio-tile reveal${i === 0 ? ' lead' : ''}" href="./tools/${t.slug}/index.html">
         <svg class="corner-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 16c6-10 12 8 18-2 3-5 6 2 8 0" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
         <div class="idx">${String(i + 1).padStart(2, '0')}</div>
         <h2>${esc(t.name)}</h2>
@@ -292,13 +306,12 @@ function homePage() {
       </a>`).join('')}
     </section>
     <section class="folio" aria-label="Tool catalog">${chapters}</section>
-    <section class="about-folio" id="about">
+    <section class="about-folio reveal" id="about">
       <h2>Made for curious people</h2>
       <p>Pig Pen is a friendly ink desk for words. You can count a story, tidy a list, or turn a spreadsheet into JSON. Everything happens on your own computer or tablet. Nothing is uploaded, and you do not need an account.</p>
       <p>Younger readers can tap Try a sample, watch the answer appear, and copy it. Grown-up helpers get the same clear buttons, plus extra tools for patterns, files, and hiding private details.</p>
     </section>
-  </main>
-  <script src="./assets/js/home.js"></script>`;
+  </main>`;
   return layout({
     depth: 0,
     title: 'Pig Pen — Private ink-studio text tools in your browser',

@@ -20,6 +20,7 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Readability Score Calculator","url":"https://angadsinghkataria.github.io/PigPen/tools/readability-score/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","description":"Calculate Flesch Reading Ease, Flesch-Kincaid Grade, and Gunning Fog.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does Readability Score Calculator do?","acceptedAnswer":{"@type":"Answer","text":"The Readability Calculator scores how easy your writing is to read. Calculate Flesch Reading Ease, Flesch-Kincaid Grade, and Gunning Fog."}},{"@type":"Question","name":"How do I use Readability Score Calculator?","acceptedAnswer":{"@type":"Answer","text":"Read Flesch Reading Ease, Flesch-Kincaid Grade, and Gunning Fog. Then copy or download the result."}},{"@type":"Question","name":"When is Readability Score Calculator useful?","acceptedAnswer":{"@type":"Answer","text":"Readability Score Calculator helps when you need this exact job: Calculate Flesch Reading Ease, Flesch-Kincaid Grade, and Gunning Fog."}},{"@type":"Question","name":"Does Readability Score Calculator upload my text?","acceptedAnswer":{"@type":"Answer","text":"No. Readability Score Calculator runs only in your browser, so the words stay on this device."}},{"@type":"Question","name":"Can I try Readability Score Calculator with example text?","acceptedAnswer":{"@type":"Answer","text":"Yes. Try a sample loads example text for Readability Score Calculator, then the result updates."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pig Pen","item":"https://angadsinghkataria.github.io/PigPen/"},{"@type":"ListItem","position":2,"name":"Readability Score Calculator","item":"https://angadsinghkataria.github.io/PigPen/tools/readability-score/"}]}]}</script>
 </head>
 <body data-tool="readability-score" data-sample="The pig sat on a mat. The ink was black. The paper was white.">
+  <div class="scroll-ink" aria-hidden="true"></div>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <a class="brand" href="../../index.html"><img src="../../assets/art/pig-seal.webp" alt=""> PIG PEN</a>
@@ -33,7 +34,7 @@
   
   <main id="main">
     <article>
-      <header class="tool-mast">
+      <header class="tool-mast reveal">
         <div>
           <p class="crumb"><a href="../../index.html">Pig Pen</a> / Count &amp; Measure / Readability Score Calculator</p>
           <p class="badge">Count &amp; Measure</p>
@@ -42,7 +43,7 @@
         </div>
         <img class="ink-art" src="../../assets/art/pig-quill.webp" alt="Calligraphic pig for Count &amp; Measure">
       </header>
-      <section class="workbench">
+      <section class="workbench reveal">
         <div class="workbench-toolbar">
           <h2>Workbench</h2>
           <p>Paste, try a sample, and copy the result. Everything stays on this device.</p>
@@ -66,7 +67,7 @@
         <div class="stats-grid" id="stats"></div>
         <div id="extra"></div>
       </section>
-      <section class="guide-band">
+      <section class="guide-band reveal">
         <div>
           <section class="quick-answer"><h2>Quick Answer</h2><p>The Readability Calculator scores how easy your writing is to read.</p></section>
           <section class="how-to"><h2>How to use it</h2><ol><li>Paste your own text into Readability Score Calculator, or tap Try a sample.</li><li>Read Flesch Reading Ease, Flesch-Kincaid Grade, and Gunning Fog.</li><li>Read the live Readability Score Calculator result, then Copy or Download it.</li></ol></section>
@@ -80,8 +81,10 @@
   </main>
   <script type="module" src="../../assets/js/tool.js"></script>
   <footer class="site-footer">
-    <img class="flourish" src="../../assets/svg/ink-flourish.svg" alt="">
+    <img class="flourish ink-divider reveal" src="../../assets/svg/ink-flourish.svg" alt="">
     <p>Pig Pen is a free, private text studio. Every tool runs in your browser with no accounts and no uploads.</p>
   </footer>
+  <script src="../../assets/js/motion.js"></script>
+  
 </body>
 </html>

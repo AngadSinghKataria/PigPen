@@ -26,13 +26,25 @@ function opt(name, fallback = '') {
   return el.value;
 }
 
+function flashButton(id) {
+  const btn = $(id);
+  if (!btn) return;
+  btn.classList.remove('ink-confirm');
+  void btn.offsetWidth;
+  btn.classList.add('ink-confirm');
+}
+
 function setFeedback(msg) {
-  if (feedback) feedback.textContent = msg;
+  if (!feedback) return;
+  feedback.textContent = msg;
+  feedback.classList.remove('status-pulse');
+  void feedback.offsetWidth;
+  feedback.classList.add('status-pulse');
 }
 
 function setStats(pairs) {
   if (!statsEl) return;
-  statsEl.innerHTML = pairs.map(([k, v]) => `<div class="stat"><span>${escapeHtml(String(k))}</span><strong>${escapeHtml(String(v))}</strong></div>`).join('');
+  statsEl.innerHTML = pairs.map(([k, v]) => `<div class="stat"><span>${escapeHtml(String(k))}</span><strong class="stat-pop">${escapeHtml(String(v))}</strong></div>`).join('');
 }
 
 function escapeHtml(s) {
@@ -496,6 +508,7 @@ function bindCommon() {
       if (inputC) inputC.value = 'Alpha paragraph.\n\nBeta changed.\n\nGamma paragraph.';
     }
     if (slug === 'anagram-solver' && inputB) inputB.value = 'silent';
+    flashButton('btn-sample');
     run();
   });
   $('btn-clear')?.addEventListener('click', () => {
@@ -504,10 +517,18 @@ function bindCommon() {
     if (inputC) inputC.value = '';
     if (outputEl) outputEl.value = '';
     if (extraEl) { extraEl.innerHTML = ''; extraEl.dataset.built = ''; }
+    flashButton('btn-clear');
     setFeedback('Cleared.');
   });
-  $('btn-copy')?.addEventListener('click', () => copyText(outputEl?.value || ''));
-  $('btn-download')?.addEventListener('click', () => download(`${slug || 'pig-pen'}.txt`, outputEl?.value || ''));
+  $('btn-copy')?.addEventListener('click', () => {
+    flashButton('btn-copy');
+    copyText(outputEl?.value || '');
+  });
+  $('btn-download')?.addEventListener('click', () => {
+    flashButton('btn-download');
+    download(`${slug || 'pig-pen'}.txt`, outputEl?.value || '');
+    setFeedback('Downloaded.');
+  });
   $('btn-speak')?.addEventListener('click', () => {
     if (!window.speechSynthesis) return setFeedback('This browser cannot speak text aloud.');
     const u = new SpeechSynthesisUtterance(inputEl.value);
@@ -552,7 +573,8 @@ function bindPipeline() {
   const palette = $('pipeline-palette');
   const render = () => {
     const nodes = readPipeline();
-    canvas.innerHTML = nodes.map((n, i) => `${i ? '<img class="pipe-arrow" src="../../assets/svg/pipe-arrow.svg" alt="">' : ''}<article class="pipe-node" draggable="true" data-i="${i}"><div class="pipe-node-head"><span class="pipe-handle" title="Drag to reorder" aria-hidden="true">⋮⋮</span><span class="pipe-step">${i + 1}</span><button class="pipe-remove" data-del="${i}" type="button">Remove</button></div><div class="pipe-node-body">${escapeHtml(n.op)}</div></article>`).join('') || '<p>Tap a step above to begin. Arrows show the order.</p>';
+    const arrow = '<svg class="pipe-arrow" viewBox="0 0 48 24" aria-hidden="true"><path class="pipe-flow" d="M2 12c10-10 18 10 28 0" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round"/><path d="M28 6l12 6-12 6" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    canvas.innerHTML = nodes.map((n, i) => `${i ? arrow : ''}<article class="pipe-node" draggable="true" data-i="${i}"><div class="pipe-node-head"><span class="pipe-handle" title="Drag to reorder" aria-hidden="true">⋮⋮</span><span class="pipe-step">${i + 1}</span><button class="pipe-remove" data-del="${i}" type="button">Remove</button></div><div class="pipe-node-body">${escapeHtml(n.op)}</div></article>`).join('') || '<p>Tap a step above to begin. Arrows show the order.</p>';
     canvas.querySelectorAll('[data-del]').forEach(btn => btn.addEventListener('click', () => {
       const next = nodes.filter((_, i) => i !== Number(btn.dataset.del));
       localStorage.setItem('pigpen-pipeline', JSON.stringify(next));

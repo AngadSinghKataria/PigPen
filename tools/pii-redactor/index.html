@@ -20,6 +20,7 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Context-Aware PII & Secret Redactor","url":"https://angadsinghkataria.github.io/PigPen/tools/pii-redactor/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","description":"Find emails, phones, payment cards, IDs, IPs, IBANs, tokens, and optional heuristic names or addresses, then redact chosen matches.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does Context-Aware PII & Secret Redactor do?","acceptedAnswer":{"@type":"Answer","text":"The Redactor finds private details in text on your device and lets you tick which matches to hide. Find emails, phones, payment cards, IDs, IPs, IBANs, tokens, and optional heuristic names or addresses, then redact chosen matches."}},{"@type":"Question","name":"How do I use Context-Aware PII & Secret Redactor?","acceptedAnswer":{"@type":"Answer","text":"Review each match, tick the ones to hide, and copy the redacted text. Then copy or download the result."}},{"@type":"Question","name":"When is Context-Aware PII & Secret Redactor useful?","acceptedAnswer":{"@type":"Answer","text":"Context-Aware PII & Secret Redactor helps when you need this exact job: Find emails, phones, payment cards, IDs, IPs, IBANs, tokens, and optional heuristic names or addresses, then redact chosen matches."}},{"@type":"Question","name":"Does Context-Aware PII & Secret Redactor upload my text?","acceptedAnswer":{"@type":"Answer","text":"No. Context-Aware PII & Secret Redactor runs only in your browser, so the words stay on this device."}},{"@type":"Question","name":"Can I try Context-Aware PII & Secret Redactor with example text?","acceptedAnswer":{"@type":"Answer","text":"Yes. Try a sample loads example text for Context-Aware PII & Secret Redactor, then the result updates."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pig Pen","item":"https://angadsinghkataria.github.io/PigPen/"},{"@type":"ListItem","position":2,"name":"Context-Aware PII & Secret Redactor","item":"https://angadsinghkataria.github.io/PigPen/tools/pii-redactor/"}]}]}</script>
 </head>
 <body data-tool="pii-redactor" data-sample="Contact pip@example.test or 555-010-0199 from 192.0.2.44. Card 4111111111111111. id 000-00-0000.">
+  <div class="scroll-ink" aria-hidden="true"></div>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <a class="brand" href="../../index.html"><img src="../../assets/art/pig-seal.webp" alt=""> PIG PEN</a>
@@ -33,7 +34,7 @@
   
   <main id="main">
     <article>
-      <header class="tool-mast">
+      <header class="tool-mast reveal">
         <div>
           <p class="crumb"><a href="../../index.html">Pig Pen</a> / Power Ink Tools / Context-Aware PII &amp; Secret Redactor</p>
           <p class="badge">Power Ink Tools</p>
@@ -42,7 +43,7 @@
         </div>
         <img class="ink-art" src="../../assets/art/pig-machine.webp" alt="Calligraphic pig for Power Ink Tools">
       </header>
-      <section class="workbench">
+      <section class="workbench reveal">
         <div class="workbench-toolbar">
           <h2>Workbench</h2>
           <p>Paste, try a sample, and copy the result. Everything stays on this device.</p>
@@ -66,7 +67,7 @@
         <div class="stats-grid" id="stats"></div>
         <div id="extra"></div>
       </section>
-      <section class="guide-band">
+      <section class="guide-band reveal">
         <div>
           <section class="quick-answer"><h2>Quick Answer</h2><p>The Redactor finds private details in text on your device and lets you tick which matches to hide.</p></section>
           <section class="how-to"><h2>How to use it</h2><ol><li>Paste your own text into Context-Aware PII &amp; Secret Redactor, or tap Try a sample.</li><li>Review each match, tick the ones to hide, and copy the redacted text.</li><li>Read the live Context-Aware PII &amp; Secret Redactor result, then Copy or Download it.</li></ol></section>
@@ -80,8 +81,10 @@
   </main>
   <script type="module" src="../../assets/js/tool.js"></script>
   <footer class="site-footer">
-    <img class="flourish" src="../../assets/svg/ink-flourish.svg" alt="">
+    <img class="flourish ink-divider reveal" src="../../assets/svg/ink-flourish.svg" alt="">
     <p>Pig Pen is a free, private text studio. Every tool runs in your browser with no accounts and no uploads.</p>
   </footer>
+  <script src="../../assets/js/motion.js"></script>
+  
 </body>
 </html>

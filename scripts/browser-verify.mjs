@@ -66,6 +66,8 @@ async function main() {
     const page = await cdp(pageInfo.webSocketDebuggerUrl);
     await page.send('Runtime.enable');
     await page.send('Page.enable');
+    await page.send('DOM.enable');
+    await page.send('CSS.enable');
     await page.send('Console.enable').catch(() => {});
 
     const collectErrors = () => {
@@ -104,7 +106,22 @@ async function main() {
     if (!/Pig Pen/.test(title)) throw new Error('Homepage title missing');
     const homeImgs = await evalExpr(`[...document.images].every(img => img.complete && img.naturalWidth > 0)`);
     if (!homeImgs) throw new Error('Homepage images failed to load');
+    const motionReady = await evalExpr(`typeof window.PigPenMotion === 'object' && document.querySelector('.scroll-ink') !== null`);
+    if (!motionReady) throw new Error('Motion runtime missing');
+    await wait(400);
+    const heroVisible = await evalExpr(`getComputedStyle(document.querySelector('.hero-studio')).opacity !== '0'`);
+    if (!heroVisible) throw new Error('Hero stayed hidden after reveal');
     await screenshot('homepage-hero.png', 1280, 900, false);
+
+    const hoverBox = await evalExpr(`(() => { const el = document.querySelector('.pill[data-category="count"]'); const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; })()`);
+    await page.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: hoverBox.x, y: hoverBox.y });
+    await wait(280);
+    const pillHover = await evalExpr(`getComputedStyle(document.querySelector('.pill[data-category="count"]')).transform`);
+    if (!pillHover || pillHover === 'none') throw new Error('Pill hover transform missing');
+    await screenshot('homepage-hover-pill.png', 1280, 900, false);
+    await page.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 8, y: 8 });
+
+    await evalExpr(`document.querySelectorAll('.reveal').forEach(el => el.classList.add('is-in'))`);
     await screenshot('homepage-desktop.png', 1280, 900, true);
     await screenshot('homepage-mobile.png', 390, 844, false);
 
@@ -121,6 +138,19 @@ async function main() {
     await wait(150);
     const powerPainted = await evalExpr(`[...document.querySelectorAll('.tool-card')].filter(c => getComputedStyle(c).display !== 'none').length`);
     if (powerPainted !== 7) throw new Error('Category filter failed; painted=' + powerPainted);
+
+    await evalExpr(`document.querySelector('.pill[data-category="all"]').click(); document.querySelectorAll('.reveal').forEach(el => el.classList.add('is-in'));`);
+    await wait(120);
+    await evalExpr(`[...document.querySelectorAll('.tool-card')].find(c => !c.hidden).scrollIntoView({ block: 'center' })`);
+    await wait(200);
+    const { root } = await page.send('DOM.getDocument');
+    const { nodeId } = await page.send('DOM.querySelector', { nodeId: root.nodeId, selector: '.tool-card' });
+    await page.send('CSS.forcePseudoState', { nodeId, forcedPseudoClasses: ['hover'] });
+    await wait(280);
+    const cardHover = await evalExpr(`(() => { const el = [...document.querySelectorAll('.tool-card')].find(c => !c.hidden); return { match: el.matches(':hover'), shadow: getComputedStyle(el).boxShadow, bg: getComputedStyle(el).backgroundColor, bracket: getComputedStyle(el.querySelector('.card-bracket')).opacity }; })()`);
+    if (!cardHover.match || !/6px 6px 0/.test(cardHover.shadow)) throw new Error('Card hover state missing: ' + JSON.stringify(cardHover));
+    await screenshot('homepage-hover-card.png', 1280, 900, false);
+    await page.send('CSS.forcePseudoState', { nodeId, forcedPseudoClasses: [] });
 
     const checks = [
       ['word-counter', `document.getElementById('btn-sample').click(); document.getElementById('output').value.includes('Words')`],
@@ -146,6 +176,9 @@ async function main() {
 
     await goto(`http://127.0.0.1:${httpPort}/tools/word-counter/index.html`);
     await evalExpr(`document.getElementById('btn-sample').click()`);
+    const sampleFlash = await evalExpr(`document.getElementById('btn-sample').classList.contains('ink-confirm')`);
+    if (!sampleFlash) throw new Error('Sample button confirmation animation missing');
+    await evalExpr(`document.querySelectorAll('.reveal').forEach(el => el.classList.add('is-in'))`);
     await screenshot('classic-tool.png', 1280, 900);
 
     await goto(`http://127.0.0.1:${httpPort}/tools/pipeline-builder/index.html`);
@@ -154,10 +187,12 @@ async function main() {
     const nodeCount = await evalExpr(`document.querySelectorAll('.pipe-node').length`);
     const arrowCount = await evalExpr(`document.querySelectorAll('.pipe-arrow').length`);
     if (nodeCount !== 2 || arrowCount !== 1) throw new Error('Pipeline nodes/arrows missing');
+    await evalExpr(`document.querySelectorAll('.reveal').forEach(el => el.classList.add('is-in'))`);
     await screenshot('pipeline-builder.png', 1280, 900, true);
 
     await goto(`http://127.0.0.1:${httpPort}/tools/unformatter/index.html`);
     await evalExpr(`document.getElementById('btn-sample').click()`);
+    await evalExpr(`document.querySelectorAll('.reveal').forEach(el => el.classList.add('is-in'))`);
     await screenshot('unformatter-tool.png', 1280, 900);
 
     collectErrors();
