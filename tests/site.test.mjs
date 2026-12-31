@@ -211,6 +211,48 @@ test('every tool and category uses a unique existing illustration', () => {
   }
 });
 
+test('generated metadata uses the Frolicking Piggy Pages host', () => {
+  const oldHost = /angadsinghkataria\.github\.io\/PigPen/i;
+  const oldRepo = /AngadSinghKataria\/PigPen/;
+  const newSite = 'https://frolicking-piggy.github.io/PigPen';
+  const files = [
+    'index.html',
+    'sitemap.xml',
+    'robots.txt',
+    'README.md',
+    'scripts/build.mjs',
+    ...TOOLS.map(tool => `tools/${tool.slug}/index.html`)
+  ];
+
+  for (const rel of files) {
+    const text = read(rel);
+    assert.equal(oldHost.test(text), false, `${rel} still uses the old Pages host`);
+    assert.equal(oldRepo.test(text), false, `${rel} still uses the old repo path`);
+  }
+
+  const home = read('index.html');
+  assert.match(home, new RegExp(`<link rel="canonical" href="${newSite}/">`));
+  assert.match(home, new RegExp(`<meta property="og:url" content="${newSite}/">`));
+  assert.match(home, new RegExp(`<meta property="og:image" content="${newSite}/assets/art/og-card\\.png">`));
+  assert.match(home, new RegExp(`<meta name="twitter:image" content="${newSite}/assets/art/og-card\\.png">`));
+  assert.match(home, new RegExp(`"url":"${newSite}/"`));
+  assert.match(read('sitemap.xml'), new RegExp(`<loc>${newSite}/</loc>`));
+  assert.match(read('robots.txt'), new RegExp(`Sitemap: ${newSite}/sitemap\\.xml`));
+  assert.match(read('README.md'), new RegExp(newSite));
+  assert.match(read('scripts/build.mjs'), new RegExp(`const SITE = '${newSite}'`));
+
+  for (const tool of TOOLS) {
+    const html = read(`tools/${tool.slug}/index.html`);
+    const canonical = `${newSite}/tools/${tool.slug}/`;
+    assert.match(html, new RegExp(`<link rel="canonical" href="${canonical}">`), `${tool.slug} canonical`);
+    assert.match(html, new RegExp(`<meta property="og:url" content="${canonical}">`), `${tool.slug} og:url`);
+    assert.match(html, new RegExp(`<meta property="og:image" content="${newSite}/assets/art/og-card\\.png">`), `${tool.slug} og:image`);
+    assert.match(html, new RegExp(`<meta name="twitter:image" content="${newSite}/assets/art/og-card\\.png">`), `${tool.slug} twitter:image`);
+    assert.match(html, new RegExp(`"url":"${canonical}"`), `${tool.slug} JSON-LD url`);
+    assert.match(read('sitemap.xml'), new RegExp(`<loc>${canonical}</loc>`), `${tool.slug} sitemap`);
+  }
+});
+
 test('homepage lists every tool inside eight compact filigree enclosures', () => {
   const home = read('index.html');
   const start = home.indexOf('<section class="tools-cabinet');
