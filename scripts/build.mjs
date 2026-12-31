@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { CATEGORIES, TOOLS } from './catalog.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const SITE = 'https://angadsinghkataria.github.io/PigPen';
+const SITE = 'https://frolicking-piggy.github.io/PigPen';
 
 function esc(s) {
   return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');

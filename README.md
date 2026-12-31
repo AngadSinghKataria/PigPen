@@ -2,6 +2,8 @@
 
 Pig Pen is a free collection of **72 private text utility tools** that run in the browser, built by the Frolicking Piggy team. Every page is plain HTML, CSS, and JavaScript. There is no backend, no account, and no upload.
 
+The live site is at [https://frolicking-piggy.github.io/PigPen/](https://frolicking-piggy.github.io/PigPen/). The source repository is [https://github.com/Frolicking-Piggy/PigPen](https://github.com/Frolicking-Piggy/PigPen).
+
 The look is monochrome: paper grain, engraved double-rule frames, dark bands, and original pig illustrations.
 
 ## What you can do
@@ -37,7 +39,7 @@ npm test
 2. Open **Settings → Pages**.
 3. Set **Source** to **Deploy from a branch**.
 4. Choose the `gh-pages` branch and the `/ (root)` folder.
-5. Save. The site will appear at `https://<user>.github.io/<repo>/`.
+5. Save. The site will appear at `https://frolicking-piggy.github.io/PigPen/`.
 
 Because every asset path is relative, the same files also work on a custom domain at `/`.
 
